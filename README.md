@@ -1,15 +1,17 @@
-# 🧠 ProcureIQ
-### Intelligent Procurement Intelligence System
+# 🌍 EcoScan Pro
+### AI-Powered Green Marketplace Intelligence Platform
 
-> Transforming Oracle ERP procurement workflows with AI-driven supplier scoring,  
-> RAG-powered decision support, demand forecasting, and autonomous agentic orchestration.
+> A two-sided AI platform: **small business owners & kiosk owners** discover what products to stock and what's trending —  
+> while **suppliers & companies** get ML-powered demand forecasting, smart procurement scoring, and carbon-aware supply chain intelligence.  
+> Both sides chat with a RAG-powered AI assistant. All powered by sustainability data.
 
 <br>
 
+[![React Native](https://img.shields.io/badge/React_Native-Expo-61DAFB?style=flat-square&logo=react&logoColor=black)](https://expo.dev)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Azure ML](https://img.shields.io/badge/Azure_ML-Cloud_Native-0089D6?style=flat-square&logo=microsoft-azure&logoColor=white)](https://azure.microsoft.com)
-[![Oracle](https://img.shields.io/badge/Oracle-ERP_Integration-F80000?style=flat-square&logo=oracle&logoColor=white)](https://oracle.com)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 [![LangChain](https://img.shields.io/badge/RAG-LangChain_+_VectorDB-6E40C9?style=flat-square)](https://langchain.com)
+[![Azure ML](https://img.shields.io/badge/Azure_ML-Cloud_Native-0089D6?style=flat-square&logo=microsoft-azure&logoColor=white)](https://azure.microsoft.com)
 [![MLflow](https://img.shields.io/badge/MLflow-Model_Registry-0194E2?style=flat-square&logo=mlflow&logoColor=white)](https://mlflow.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
@@ -20,18 +22,20 @@
 ## 📌 Table of Contents
 
 1. [Project Vision](#-project-vision)
-2. [The Business Case](#-the-business-case)
-3. [System Architecture](#-system-architecture)
-4. [Technology Stack](#-technology-stack)
-5. [Team Roles](#-team-roles)
-6. [Milestone 1 — Data Collection & Exploration](#-milestone-1--data-collection--exploration)
-7. [Milestone 2 — Model Development & Evaluation](#-milestone-2--model-development--evaluation)
-8. [Milestone 3 — Cloud Deployment & Agentic AI](#-milestone-3--cloud-deployment--agentic-ai)
-9. [Milestone 4 — MLOps, Monitoring & Dashboard](#-milestone-4--mlops-monitoring--dashboard)
-10. [Milestone 5 — Final Documentation & Presentation](#-milestone-5--final-documentation--presentation)
-11. [Repository Structure](#-repository-structure)
-12. [Quick Start](#-quick-start)
-13. [Expected Business Impact](#-expected-business-impact)
+2. [The Two User Worlds](#-the-two-user-worlds)
+3. [How the Two Sides Connect](#-how-the-two-sides-connect)
+4. [System Architecture](#-system-architecture)
+5. [ML & AI Components](#-ml--ai-components)
+6. [Technology Stack](#-technology-stack)
+7. [Team Roles](#-team-roles)
+8. [Milestone 1 — Data Collection & Exploration](#-milestone-1--data-collection--exploration)
+9. [Milestone 2 — Model Development & Evaluation](#-milestone-2--model-development--evaluation)
+10. [Milestone 3 — Cloud Deployment & Agentic AI](#-milestone-3--cloud-deployment--agentic-ai)
+11. [Milestone 4 — MLOps, Monitoring & Dashboard](#-milestone-4--mlops-monitoring--dashboard)
+12. [Milestone 5 — Final Documentation & Presentation](#-milestone-5--final-documentation--presentation)
+13. [Repository Structure](#-repository-structure)
+14. [Quick Start](#-quick-start)
+15. [Expected Business Impact](#-expected-business-impact)
 
 <br>
 
@@ -39,33 +43,85 @@
 
 ## 🌟 Project Vision
 
-**ProcureIQ** is a **production-grade intelligent procurement system** built on top of a real **Oracle ERP procurement lifecycle**, solving a genuine business problem:
+**EcoScan Pro** is not just a product scanner — it's a **full AI intelligence layer** for the Egyptian market economy, built for two kinds of people who have never had smart tools built for them:
 
-> *"How do we select the best supplier — intelligently, transparently, and automatically?"*
+> 🛒 **The kiosk owner in Maadi** who doesn't know if he should stock Juhayna or Almarai this month.  
+> 🏭 **The FMCG supplier in 10th of Ramadan** who doesn't know which retailers to prioritize or how to predict demand spikes.
 
-The full procurement cycle — **Purchase Request → Purchase Order → Supplier Selection → Delivery → Payment Memo** — is traditionally manual, slow, and price-biased.
+EcoScan Pro solves both problems — sustainably.
 
-ProcureIQ replaces guesswork with a unified AI platform that:
+The platform merges three powerful ideas:
 
-- 🤖 **Scores & ranks suppliers** using ML models trained on 7+ behavioral KPIs
-- 📦 **Forecasts demand** so teams know *what to order, how much, and when*
-- 💬 **Answers procurement questions** via a RAG chatbot trained on contracts & policies
-- 📊 **Explains every recommendation** with SHAP-powered explainability dashboards
-- 🕵️ **Orchestrates the full workflow** autonomously using an Agentic AI pipeline
+- ♻️ **EcoScan DNA** — carbon footprint scanning, eco-coins gamification, green product alternatives, AI-powered product analysis
+- 🧠 **Market Intelligence** — ML models that predict what products are trending, what to stock, and when demand will spike
+- 🏢 **Supplier Intelligence** — procurement scoring, supplier ranking, demand forecasting, and contract-aware RAG chatbot
+
+The result is a **green, data-driven, AI-native marketplace platform** where sustainability meets smart commerce.
 
 <br>
 
 ---
 
-## 🏆 The Business Case
+## 👥 The Two User Worlds
 
-| Pain Point | Current Reality | ProcureIQ Solution |
-|---|---|---|
-| Supplier Selection | Manual, price-only judgment | ML Scoring Model with 7+ KPIs |
-| Purchase Forecasting | Spreadsheets / guesswork | Time-series + ML demand forecasting |
-| Policy & Contract Queries | Hours of document search | RAG Chatbot — instant answers |
-| Decision Transparency | "Trust the buyer" | SHAP Explainability per recommendation |
-| End-to-End Workflow | Human bottlenecks | Agentic AI orchestration pipeline |
+### 🛒 World 1 — Consumers & Small Business Owners
+
+*"What should I buy? What's selling? What's eco-friendly?"*
+
+| Feature | Description |
+|---|---|
+| **Product Scanner** | Scan any product barcode or image → instant carbon score + eco-tier (A/B/C) |
+| **AI Product Recommendations** | ML model suggests what products to stock based on season, location, and market trends |
+| **Market Trend Feed** | Real-time insights: "Sunflower oil demand is up 34% in Cairo this week" |
+| **Green Swap Suggestions** | AI-powered eco-friendly alternatives with local Egyptian brands |
+| **RAG Chat Assistant** | Ask anything: *"Is Domty better than Almarai for the environment?"* *"What should I stock for Ramadan?"* |
+| **Eco-Coins & Gamification** | Earn coins for choosing greener products, grow your virtual forest |
+| **Streak & Challenges** | Daily eco-challenges with coin rewards |
+
+<br>
+
+### 🏭 World 2 — Suppliers & Companies
+
+*"Where should I sell? Who should I supply? What will be in demand next month?"*
+
+| Feature | Description |
+|---|---|
+| **Demand Forecasting** | ML time-series model predicts demand per product category per region (Prophet + LSTM) |
+| **Retailer Scoring & Ranking** | Score potential retail partners on payment history, order volume, and reliability |
+| **Market Penetration Map** | Visualize which areas are underserved for your product categories |
+| **Carbon Supply Chain Tracker** | Track and report the carbon footprint of your full distribution chain |
+| **RAG Procurement Assistant** | Chat with AI trained on contracts, pricing history, and policy docs |
+| **Agentic AI Pipeline** | Autonomous agents that generate weekly procurement reports and supplier recommendations |
+| **B2B Dashboard** | KPI dashboard: top retailers, demand heatmaps, delivery performance, carbon score |
+
+<br>
+
+---
+
+## 🔗 How the Two Sides Connect
+
+The magic of EcoScan Pro is that **both sides feed each other**:
+
+```
+Small Business Owner scans product
+        │
+        ▼
+Scan data → aggregated (anonymized) across thousands of users
+        │
+        ▼
+ML Model learns: "Almarai Laban sells 3x more in October in Alexandria"
+        │
+        ▼
+Supplier gets demand forecast: "Stock 40% more Almarai Laban in Alex next month"
+        │
+        ▼
+Supplier ships to the right retailers at the right time
+        │
+        ▼
+Small business owner gets a notification: "Almarai Laban is trending near you — stock up now"
+```
+
+> **One platform. Two sides. Powered by real behavior data.**
 
 <br>
 
@@ -74,39 +130,113 @@ ProcureIQ replaces guesswork with a unified AI platform that:
 ## 🧩 System Architecture
 
 ```
-┌──────────────────────────────────────────────────────────┐
-│                   Oracle ERP Data Layer                   │
-│  Purchase Requests · POs · Invoices · Delivery Receipts  │
-└────────────────────────┬─────────────────────────────────┘
-                         │
-               ┌─────────▼─────────┐
-               │  Data Engineering  │
-               │  ETL · Feature     │
-               │  Store · Data Lake │
-               └─────────┬─────────┘
-        ┌────────────────┼────────────────┐
-        │                │                │
-┌───────▼───────┐ ┌──────▼──────┐ ┌──────▼──────┐
-│ ML Supplier   │ │   Demand    │ │     RAG     │
-│ Scoring Model │ │  Forecast   │ │   Chatbot   │
-│ XGBoost / RF  │ │ Prophet /   │ │  LangChain  │
-│               │ │    LSTM     │ │  VectorDB   │
-└───────┬───────┘ └──────┬──────┘ └──────┬──────┘
-        │                │                │
-        └────────────────▼────────────────┘
-                         │
-               ┌─────────▼─────────┐
-               │   Agentic AI      │
-               │  AutoGen /        │
-               │  LangGraph        │
-               └─────────┬─────────┘
-                         │
-               ┌─────────▼─────────┐
-               │  Dashboard & API  │
-               │  Streamlit        │
-               │  FastAPI · PowerBI│
-               └───────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         DATA SOURCES LAYER                               │
+│  Product Scans · Market APIs · Egyptian FMCG Data · Oracle ERP History  │
+└───────────────────────────┬─────────────────────────────────────────────┘
+                            │
+              ┌─────────────▼─────────────┐
+              │     Data Engineering       │
+              │  ETL · Feature Store       │
+              │  Azure Data Lake           │
+              └─────────────┬─────────────┘
+         ┌──────────────────┼──────────────────┐
+         │                  │                  │
+┌────────▼────────┐ ┌───────▼───────┐ ┌───────▼────────┐
+│   Product       │ │    Demand     │ │      RAG       │
+│ Recommendation  │ │  Forecasting  │ │    Chatbot     │
+│  ML Model       │ │  (Prophet +   │ │  (LangChain +  │
+│  (Collab Filter │ │   LSTM)       │ │   VectorDB)    │
+│  + XGBoost)     │ │               │ │                │
+└────────┬────────┘ └───────┬───────┘ └───────┬────────┘
+         │                  │                  │
+         └──────────────────▼──────────────────┘
+                            │
+              ┌─────────────▼─────────────┐
+              │      Agentic AI Layer      │
+              │   AutoGen / LangGraph      │
+              │  Market Trend Agent        │
+              │  Procurement Scout Agent   │
+              │  Eco Report Writer Agent   │
+              └─────────────┬─────────────┘
+                            │
+         ┌──────────────────▼──────────────────┐
+         │              API LAYER               │
+         │    Node.js/Express + FastAPI (ML)    │
+         └────────┬─────────────────┬──────────┘
+                  │                 │
+     ┌────────────▼──┐        ┌─────▼──────────┐
+     │ 📱 Mobile App  │        │ 🖥️  B2B Portal  │
+     │ React Native   │        │ Streamlit /    │
+     │ (Consumer Side)│        │ Power BI       │
+     │ EcoScan UI    │        │ (Supplier Side)│
+     └────────────────┘        └────────────────┘
 ```
+
+<br>
+
+---
+
+## 🤖 ML & AI Components
+
+### 1. 🛍️ Product Recommendation Model
+> *"What should this kiosk owner stock next week?"*
+
+- **Type:** Collaborative Filtering + Content-Based Hybrid
+- **Input:** User scan history, location, season, category preferences, trending scores
+- **Output:** Top-10 recommended products to stock with confidence scores
+- **Algorithm:** Matrix Factorization + XGBoost ranking layer
+
+<br>
+
+### 2. 📈 Market Trend Forecasting Model
+> *"What products will spike in demand in Cairo next month?"*
+
+- **Type:** Time-Series Forecasting
+- **Input:** Aggregated scan data, sales history, seasonal patterns, regional data
+- **Output:** Demand forecast per product category per region (7-day / 30-day / 90-day horizons)
+- **Algorithm:** Prophet (baseline) → LSTM (captures non-linear seasonality)
+
+<br>
+
+### 3. 🏭 Supplier Intelligence Model
+> *"Which retailers should I prioritize for distribution?"*
+
+- **Type:** Multi-KPI Scoring & Ranking
+- **Input:** Payment history, order volume, delivery reliability, return rates, geo-coverage
+- **Output:** Retailer Score (0–100) + Ranking with SHAP explanation per score
+- **Algorithm:** XGBoost + SHAP explainability
+
+<br>
+
+### 4. ♻️ Carbon Footprint ML Model
+> *"What's the carbon score of this product — even without a database entry?"*
+
+- **Type:** Regression / Classification
+- **Input:** Product category, weight, packaging type, origin, ingredients, supply chain distance
+- **Output:** Carbon score in kg CO₂e + Eco-Tier (A/B/C) + Confidence badge
+- **Algorithm:** Gradient Boosting Regressor (replaces/augments current Gemini-only scoring)
+
+<br>
+
+### 5. 💬 RAG AI Assistant (Two Personalities)
+> *Consumer:* "Is Domty Cheese better for the environment than Spreadable President?"  
+> *Supplier:* "What's the average delivery reliability for retailers in Alexandria?"
+
+- **Type:** Retrieval-Augmented Generation
+- **Knowledge Base:** Product database, sustainability reports, Egyptian market data, contracts, pricing history, FMCG trends
+- **Stack:** LangChain + ChromaDB / Azure Cognitive Search + GPT-4o / Gemini
+- **Routing:** System detects user type → routes to Consumer RAG or Supplier RAG persona
+
+<br>
+
+### 6. 🕵️ Agentic AI Pipeline
+> Runs autonomously every week to generate intelligence reports
+
+- **Agent 1 — Market Watcher:** scans aggregated scan data → identifies trending products
+- **Agent 2 — Demand Forecaster:** runs the forecasting model → generates regional demand alerts
+- **Agent 3 — Supplier Scout:** scores and ranks retailers for each supplier → generates target list
+- **Agent 4 — Eco Report Writer:** produces weekly carbon + market intelligence PDF/email report
 
 <br>
 
@@ -116,16 +246,17 @@ ProcureIQ replaces guesswork with a unified AI platform that:
 
 | Layer | Technologies |
 |---|---|
-| **Data Engineering** | Python, Pandas, Azure Data Factory, Azure Data Lake |
-| **Feature Store** | Feast / Azure ML Feature Store |
-| **ML Models** | XGBoost, Random Forest, LightGBM, Prophet, LSTM |
-| **RAG Pipeline** | LangChain, Azure Cognitive Search, OpenAI Embeddings |
-| **Agentic AI** | AutoGen / LangGraph, Tool-use Agents |
-| **Model Tracking** | MLflow, Azure ML Model Registry |
+| **Mobile App** | React Native, Expo, Expo Router, TypeScript |
+| **B2B Web Portal** | Streamlit / Power BI |
+| **Backend API** | Node.js, Express.js, SQLite → PostgreSQL (production) |
+| **ML Services** | Python, FastAPI, XGBoost, LightGBM, Prophet, LSTM |
+| **RAG Pipeline** | LangChain, ChromaDB, Azure Cognitive Search, OpenAI / Gemini |
+| **Agentic AI** | AutoGen / LangGraph |
+| **Model Tracking** | MLflow, Azure ML Registry |
 | **Explainability** | SHAP, LIME |
-| **API Layer** | FastAPI, Docker |
-| **Dashboard** | Streamlit, Power BI, Grafana |
-| **Cloud Platform** | Azure ML, Azure Functions, Azure Monitor |
+| **AI Vision** | Gemini Vision, Groq (key rotation) |
+| **Cloud** | Azure ML, Azure Functions, Azure Data Lake |
+| **Auth** | JWT, bcryptjs, Azure AD (B2B) |
 
 <br>
 
@@ -135,11 +266,11 @@ ProcureIQ replaces guesswork with a unified AI platform that:
 
 | Member | Role | Primary Responsibility |
 |---|---|---|
-| **M1** | Data Engineer | ETL pipelines, Feature Store, Data Lake |
-| **M2** | ML Engineer | Supplier Scoring Model, Demand Forecasting |
-| **M3** | RAG Engineer | Chatbot, Vector Search, LLM Integration |
-| **M4** | MLOps & Cloud | Azure Deployment, CI/CD, Monitoring |
-| **M5** | AI Product & XAI | Dashboard, SHAP Explainability, Agentic AI |
+| **M1** | Data Engineer | Data pipelines, Feature Store, product & market data ingestion |
+| **M2** | ML Engineer | Recommendation model, Demand Forecasting, Carbon ML model |
+| **M3** | RAG Engineer | Dual-persona chatbot, vector search, knowledge base |
+| **M4** | MLOps & Backend | Node.js API, Azure deployment, CI/CD, monitoring |
+| **M5** | Frontend & XAI | React Native app (both user flows), SHAP dashboard, Agentic AI |
 
 <br>
 
@@ -147,57 +278,57 @@ ProcureIQ replaces guesswork with a unified AI platform that:
 
 ## 📍 Milestone 1 — Data Collection & Exploration
 
-> **Goal:** Build the data foundation — ingest Oracle ERP data, clean it, engineer features, and produce a full EDA report.
+> **Goal:** Build the data foundation for both user sides — product data, market signals, supplier history, and the RAG knowledge base.
 
 <br>
 
 ### 👤 M1 — Data Engineer
 
-- [ ] Design the Oracle ERP extraction schema (Purchase Requests, POs, Receipts, Invoices)
-- [ ] Write Python ETL scripts to extract, transform, and load data into Azure Data Lake
-- [ ] Implement data validation rules (null checks, type enforcement, duplicate detection)
-- [ ] Build a **Bronze → Silver → Gold** pipeline (raw → cleaned → enriched)
-- [ ] Create a data dictionary documenting every field and its business meaning
+- [ ] Design the unified data schema for products, scans, users (consumers + suppliers), and market events
+- [ ] Build ETL pipeline: ingest Egyptian FMCG product data (Open Food Facts + custom scrapers)
+- [ ] Aggregate historical scan data from EcoScan hackathon MVP into the new feature store
+- [ ] Collect regional sales signal data: import/export stats, market price indices per category
+- [ ] Build a **Bronze → Silver → Gold** data pipeline (raw → cleaned → feature-enriched)
 
 <br>
 
 ### 👤 M2 — ML Engineer
 
-- [ ] Profile raw supplier data — identify key KPI fields (price, quality, delivery rate, return rate)
-- [ ] Engineer supplier-level features: rolling 30 / 90 / 180-day averages per supplier per category
-- [ ] Handle missing and imbalanced data (imputation strategies, outlier detection)
-- [ ] Create the **Supplier Performance Score** ground-truth label from historical data
-- [ ] Generate a comprehensive EDA report with correlation heatmaps and distribution plots
+- [ ] Profile product scan data: frequency distributions, top-scanned categories, seasonal patterns
+- [ ] Engineer features for the recommendation model: scan frequency, user location, product category affinity
+- [ ] Engineer time-series features for demand forecasting: lag features, rolling means, seasonal decomposition
+- [ ] Create the carbon footprint training dataset: product attributes → CO₂e labels from verified sources
+- [ ] Produce a comprehensive EDA report: scan patterns, market trends, carbon score distributions
 
 <br>
 
 ### 👤 M3 — RAG Engineer
 
-- [ ] Collect the procurement knowledge base: policies, contracts, supplier FAQs, ERP documentation
-- [ ] Preprocess text corpus: tokenization, chunking, metadata tagging
-- [ ] Perform EDA on text data: query frequency, document lengths, topic modeling
-- [ ] Set up Azure Blob Storage for raw document storage with version control
-- [ ] Define a retrieval evaluation dataset (25+ question-answer pairs from domain experts)
+- [ ] Collect Consumer knowledge base: product sustainability reports, Egyptian eco-alternatives database, FAQs
+- [ ] Collect Supplier knowledge base: FMCG market reports, pricing history, retailer profiles, contracts
+- [ ] Preprocess and chunk all text documents with metadata tagging (user_type, category, source)
+- [ ] Perform EDA on text corpus: query frequency, document coverage, topic modeling
+- [ ] Define two evaluation datasets: 20+ consumer Q&A pairs + 20+ supplier Q&A pairs
 
 <br>
 
-### 👤 M4 — MLOps & Cloud
+### 👤 M4 — MLOps & Backend
 
-- [ ] Set up Azure Resource Group, Data Lake Gen2, and Key Vault secrets
-- [ ] Configure Azure Data Factory pipelines for automated Oracle data ingestion
-- [ ] Implement data versioning and lineage tracking using Azure ML datasets
-- [ ] Set up Git repository structure with branching strategy (`main / develop / feature/*`)
-- [ ] Create CI pipeline skeleton (GitHub Actions / Azure DevOps) for linting and testing
+- [ ] Set up Azure Resource Group, Data Lake Gen2, and Key Vault for secrets management
+- [ ] Migrate EcoScan SQLite schema to PostgreSQL for production scalability
+- [ ] Implement user type routing: register as Consumer (email/phone) or Supplier (company + trade license)
+- [ ] Set up Git branching strategy: `main / develop / feature/* / ml/*`
+- [ ] Create GitHub Actions CI pipeline: lint, test, build checks on every PR
 
 <br>
 
-### 👤 M5 — AI Product & XAI
+### 👤 M5 — Frontend & XAI
 
-- [ ] Define business KPIs — what does a "good supplier recommendation" look like?
-- [ ] Map the full procurement process flow and identify all AI decision touchpoints
-- [ ] Design dashboard wireframes (Streamlit / Power BI layout mockups)
-- [ ] Set up project management board (GitHub Projects) and track all team tasks
-- [ ] Write the project proposal document: problem statement, scope, expected outcomes
+- [ ] Design the two app flows: Consumer onboarding vs. Supplier onboarding (different home screens)
+- [ ] Create wireframes for all new screens: Market Trend Feed, Product Recommendations, B2B Dashboard
+- [ ] Map all AI touchpoints in the app: where does ML output appear and how is it explained?
+- [ ] Define gamification system for consumers: eco-coins rules, streak logic, challenge types
+- [ ] Write the project proposal document: problem statement, dual-user model, expected outcomes
 
 <br>
 
@@ -205,57 +336,57 @@ ProcureIQ replaces guesswork with a unified AI platform that:
 
 ## 📍 Milestone 2 — Model Development & Evaluation
 
-> **Goal:** Build, train, and evaluate all core ML models — Supplier Scoring, Demand Forecasting, and RAG Pipeline.
+> **Goal:** Build and evaluate all five AI/ML models — recommendation, forecasting, carbon scoring, supplier intelligence, and RAG pipeline.
 
 <br>
 
 ### 👤 M1 — Data Engineer
 
-- [ ] Build the **Feature Store** — centralized repository for all engineered features (online + offline)
-- [ ] Implement feature pipelines that recompute supplier KPIs on new data weekly
-- [ ] Create train / validation / test splits with temporal awareness (no data leakage)
-- [ ] Build the demand forecasting dataset: aggregate historical PO quantities by category/month
-- [ ] Document all feature definitions, computation logic, and update schedules
+- [ ] Build the **Feature Store** — centralized features for both consumer and supplier models
+- [ ] Implement incremental feature pipelines: recompute scan-based features daily
+- [ ] Create train/validation/test splits with temporal awareness (no data leakage)
+- [ ] Build the demand forecasting dataset: aggregate scan counts by product/category/region/week
+- [ ] Document all feature definitions, computation logic, and freshness SLAs
 
 <br>
 
 ### 👤 M2 — ML Engineer
 
-- [ ] Train **Supplier Scoring Model**: XGBoost, Random Forest, LightGBM — compare all results
-- [ ] Train **Demand Forecasting Model**: Prophet (baseline) → LSTM (seasonality capture)
-- [ ] Evaluate supplier model: Precision@K, NDCG, ranking correlation vs. actual outcomes
-- [ ] Evaluate forecast model: MAPE, RMSE, MAE across item categories
-- [ ] Perform hyperparameter tuning using Optuna / Bayesian optimization
+- [ ] Train **Product Recommendation Model**: Matrix Factorization + XGBoost re-ranking layer
+- [ ] Train **Market Trend Forecasting Model**: Prophet → LSTM — compare MAPE, RMSE, MAE
+- [ ] Train **Carbon Footprint ML Model**: Gradient Boosting Regressor — evaluate MAE vs. verified scores
+- [ ] Train **Supplier/Retailer Scoring Model**: XGBoost with 7 KPIs — Precision@K, NDCG
+- [ ] Perform hyperparameter tuning using Optuna for all models
 
 <br>
 
 ### 👤 M3 — RAG Engineer
 
-- [ ] Create vector embeddings for the knowledge base (OpenAI / Sentence-Transformers)
-- [ ] Set up the vector database: Azure Cognitive Search or ChromaDB / FAISS
-- [ ] Build the RAG pipeline: retriever → re-ranker → LLM generation (LangChain)
-- [ ] Evaluate RAG quality: BLEU, ROUGE, faithfulness score, answer relevance
-- [ ] Fine-tune retrieval: test hybrid search (keyword + semantic) vs. dense-only
+- [ ] Create vector embeddings: OpenAI / Sentence-Transformers for both knowledge bases
+- [ ] Set up vector database: ChromaDB (dev) + Azure Cognitive Search (production)
+- [ ] Build the dual-persona RAG pipeline: Consumer persona + Supplier persona (LangChain)
+- [ ] Implement user-type routing: detect user type from JWT → load correct RAG context
+- [ ] Evaluate both RAG pipelines: BLEU, ROUGE, faithfulness score, answer relevance on test sets
 
 <br>
 
-### 👤 M4 — MLOps & Cloud
+### 👤 M4 — MLOps & Backend
 
-- [ ] Set up **MLflow** tracking server for all experiments (parameters, metrics, artifacts)
-- [ ] Log all model training runs with reproducible YAML-based configurations
-- [ ] Register best model versions in Azure ML Model Registry
-- [ ] Implement cross-validation with proper time-series fold strategy
-- [ ] Write automated tests for feature pipelines (pytest + Great Expectations)
+- [ ] Integrate ML model outputs into Node.js Express API as new endpoints
+- [ ] Set up MLflow tracking server for all Python model experiments
+- [ ] Register best model versions in Azure ML Model Registry with versioned tags
+- [ ] Write automated tests for all new API endpoints (extend existing 18-test suite)
+- [ ] Implement API key rotation system (extend existing Groq/Gemini rotation) for new ML service
 
 <br>
 
-### 👤 M5 — AI Product & XAI
+### 👤 M5 — Frontend & XAI
 
-- [ ] Integrate **SHAP** explanations into the Supplier Scoring Model output
-- [ ] Generate SHAP summary plots, force plots, and waterfall charts per recommendation
-- [ ] Design the "Why this supplier?" explanation card for the dashboard UI
-- [ ] Compare ML supplier ranking vs. historical human decisions — identify bias patterns
-- [ ] Create a **Model Card** documenting fairness, limitations, and intended use
+- [ ] Integrate SHAP into the Carbon Footprint model — show "Why is this product tier B?" breakdown
+- [ ] Integrate SHAP into the Supplier Scoring model — show "Why did we rank this retailer #1?"
+- [ ] Build the "AI Explanation Card" UI component — reusable across consumer and supplier views
+- [ ] Compare ML product recommendations vs. manual buyer decisions — document bias patterns
+- [ ] Create Model Cards for all 4 ML models (fairness, limitations, intended use)
 
 <br>
 
@@ -263,59 +394,65 @@ ProcureIQ replaces guesswork with a unified AI platform that:
 
 ## 📍 Milestone 3 — Cloud Deployment & Agentic AI
 
-> **Goal:** Deploy all models as production-ready Azure APIs and build the Agentic AI orchestration layer.
+> **Goal:** Deploy all models as production APIs, build the dual-user app flows, and launch the Agentic AI pipeline.
 
 <br>
 
 ### 👤 M1 — Data Engineer
 
-- [ ] Productionize feature pipelines with scheduling via Azure Data Factory triggers
-- [ ] Build a real-time feature serving endpoint for online inference (< 100ms supplier lookup)
-- [ ] Implement incremental data loading — only process new transactions since the last run
-- [ ] Set up data quality monitoring alerts (row count drops, null spikes, schema drift)
-- [ ] Create full data lineage documentation from Oracle source to model features
+- [ ] Productionize all feature pipelines with Azure Data Factory scheduled triggers
+- [ ] Build a real-time feature serving endpoint: product recommendation features in < 100ms
+- [ ] Implement incremental scan data ingestion — process only new scans since last run
+- [ ] Set up data quality monitoring: alert on scan count drops, null spikes, schema drift
+- [ ] Create full data lineage documentation: scan → feature → model → recommendation
 
 <br>
 
 ### 👤 M2 — ML Engineer
 
-- [ ] Containerize the Supplier Scoring model with Docker (FastAPI inference server)
-- [ ] Deploy model to **Azure Container Instances** (ACI) as a REST endpoint
-- [ ] Build the forecast API: given item category + horizon → return predicted quantities + confidence intervals
-- [ ] Implement an ensemble approach: combine XGBoost scores with forecast signals for richer ranking
-- [ ] Stress-test the inference API: latency, throughput, and memory profiling
+- [ ] Containerize all ML models with Docker (FastAPI inference servers per model)
+- [ ] Deploy to **Azure Container Instances**: recommendation, forecast, carbon, and scoring APIs
+- [ ] Build the Trend API: `GET /api/trends?region=cairo&category=dairy&horizon=30d`
+- [ ] Build the Recommendation API: `GET /api/recommend?user_id=&location=`
+- [ ] Stress-test all inference APIs: latency < 200ms P99, throughput benchmarks
 
 <br>
 
 ### 👤 M3 — RAG Engineer
 
-- [ ] Deploy the RAG chatbot backend as Azure App Service (FastAPI)
-- [ ] Integrate chatbot with the procurement domain — e.g. *"Which supplier delivered on time for Category X last quarter?"*
-- [ ] Add **tool-use capability**: chatbot can query the live ML scoring API and include live scores in answers
-- [ ] Secure the chatbot endpoint with Azure AD authentication
-- [ ] Implement conversation memory: support multi-turn procurement Q&A sessions
+- [ ] Deploy the dual-persona RAG chatbot backend as Azure App Service (FastAPI)
+- [ ] Add **tool-use capability**: chatbot calls live ML APIs mid-conversation
+  - Consumer: *"What's trending near me?"* → calls Trend API → returns live data in answer
+  - Supplier: *"Score my top 5 retailers"* → calls Scoring API → returns ranked list in answer
+- [ ] Implement conversation memory: multi-turn sessions with user-type context
+- [ ] Secure endpoints: Consumer chatbot via JWT, Supplier chatbot via Azure AD
+- [ ] Add RAG guardrails: hallucination detection, out-of-scope query handling
 
 <br>
 
-### 👤 M4 — MLOps & Cloud
+### 👤 M4 — MLOps & Backend
 
-- [ ] Set up **Azure ML Managed Endpoints** for scalable model serving
-- [ ] Implement blue/green deployment strategy for zero-downtime model updates
-- [ ] Configure auto-scaling rules for inference endpoints (CPU/request-based)
-- [ ] Set up Azure Monitor alerts for endpoint latency, error rates, and throughput
-- [ ] Create Infrastructure-as-Code using ARM templates / Bicep for all Azure resources
+- [ ] Set up **Azure ML Managed Endpoints** for all ML model services
+- [ ] Implement blue/green deployment for zero-downtime model updates
+- [ ] Extend Node.js backend: new routes for trends, recommendations, B2B supplier scoring
+- [ ] Configure auto-scaling rules on inference endpoints (CPU/request-based)
+- [ ] Create Infrastructure-as-Code (Bicep) for all Azure resources
 
 <br>
 
-### 👤 M5 — AI Product & XAI
+### 👤 M5 — Frontend & XAI
 
-- [ ] Build the **Agentic AI Orchestrator** using AutoGen / LangGraph with 4 agents:
-  - [ ] **Agent 1 — Procurement Analyst:** reads new purchase requests from the system
-  - [ ] **Agent 2 — Supplier Scout:** calls ML scoring API and returns top-K ranked suppliers
-  - [ ] **Agent 3 — Forecast Checker:** validates if stock levels require urgent ordering
-  - [ ] **Agent 4 — Report Writer:** synthesizes findings into a procurement recommendation memo
-- [ ] Implement agent-to-agent communication protocol with error handling and retries
-- [ ] Add a human-in-the-loop checkpoint: agent pauses for manager approval before finalizing
+Build the **Consumer Mobile App** new screens (React Native):
+- [ ] 📊 **Market Trend Feed** — trending products in your area with demand change % badges
+- [ ] 🛍️ **Stock Recommendations** — "Top 10 products to stock this week" with AI reasoning
+- [ ] 💬 **EcoScan AI Chat** — consumer RAG chatbot embedded in the app
+- [ ] 🌱 **Eco Score Card** — SHAP breakdown of why a product got its carbon tier
+
+Build the **Agentic AI Pipeline** (AutoGen / LangGraph):
+- [ ] **Agent 1 — Market Watcher:** scans aggregated data weekly → detects trending products
+- [ ] **Agent 2 — Demand Forecaster:** runs forecast model → generates regional alerts
+- [ ] **Agent 3 — Supplier Scout:** scores retailers → generates ranked target list for each supplier
+- [ ] **Agent 4 — Eco Report Writer:** compiles weekly green market intelligence PDF
 
 <br>
 
@@ -323,63 +460,62 @@ ProcureIQ replaces guesswork with a unified AI platform that:
 
 ## 📍 Milestone 4 — MLOps, Monitoring & Dashboard
 
-> **Goal:** Enable continuous monitoring, automated retraining, and deliver the full explainability dashboard.
+> **Goal:** Enable continuous monitoring, automated retraining, and deliver the full B2B supplier dashboard.
 
 <br>
 
 ### 👤 M1 — Data Engineer
 
-- [ ] Implement **data drift detection** on incoming Oracle features using Evidently AI
-- [ ] Build automated data quality report generation (daily HTML reports sent to the team)
-- [ ] Set up archival and retention policy for processed data (Azure lifecycle management)
-- [ ] Monitor feature store freshness — alert if features are stale (> 48h without update)
-- [ ] Document the full data engineering architecture with flow diagrams
+- [ ] Implement **data drift detection** on scan features using Evidently AI
+- [ ] Build automated data quality reports: daily HTML summaries emailed to the team
+- [ ] Monitor feature store freshness — alert if any feature set is stale (> 24h without update)
+- [ ] Set up data archival and retention policy (Azure lifecycle management)
+- [ ] Document the full data architecture with flow diagrams (draw.io / Mermaid)
 
 <br>
 
 ### 👤 M2 — ML Engineer
 
-- [ ] Implement **model performance monitoring**: track prediction vs. actual outcomes monthly
-- [ ] Set up automated retraining pipeline — triggers when model accuracy drops below threshold
-- [ ] Implement concept drift detection for supplier behavior patterns
-- [ ] Build an A/B testing framework: compare new model version vs. current champion model
-- [ ] Document model versioning strategy and rollback procedures
+- [ ] Implement model performance monitoring: track recommendation click-through rates monthly
+- [ ] Set up automated retraining pipelines — triggers when MAPE or NDCG drops below threshold
+- [ ] Implement concept drift detection for product trend patterns (seasonal shifts)
+- [ ] Build A/B testing framework: compare new recommendation model vs. current champion
+- [ ] Document model versioning strategy, retraining schedule, and rollback procedures
 
 <br>
 
 ### 👤 M3 — RAG Engineer
 
-- [ ] Monitor RAG answer quality: track user feedback (thumbs up/down) and relevance scores
-- [ ] Implement embedding refresh pipeline — update vector index weekly with new documents
-- [ ] Add RAG guardrails: hallucination detection and out-of-scope query handling
-- [ ] Build an admin panel for knowledge base management (add / update / delete documents)
-- [ ] Measure business impact: track resolution time reduction vs. pre-RAG baseline
+- [ ] Monitor RAG quality: track user feedback (thumbs up/down) per persona separately
+- [ ] Implement embedding refresh pipeline — weekly update of vector index with new market data
+- [ ] Add admin panel for knowledge base management (add/update/delete documents)
+- [ ] Measure chatbot business impact: response resolution time, user satisfaction score
+- [ ] Fine-tune retrieval for Egyptian market terms and Arabic product names (hybrid search)
 
 <br>
 
-### 👤 M4 — MLOps & Cloud
+### 👤 M4 — MLOps & Backend
 
 - [ ] Deploy **MLflow** on Azure (managed MLflow via Azure ML)
-- [ ] Implement **model lineage** tracking: data version → feature version → model version
-- [ ] Set up Grafana dashboard for real-time system metrics (latency, throughput, error rates)
-- [ ] Configure automated retraining pipelines as Azure ML Pipelines with approval gates
-- [ ] Conduct a full MLOps review and document the entire lifecycle from data to production
+- [ ] Implement full model lineage: data version → feature version → model version → API version
+- [ ] Set up Grafana dashboard: real-time API latency, throughput, error rates, model drift alerts
+- [ ] Configure automated retraining pipelines as Azure ML Pipelines with human approval gates
+- [ ] Conduct a full security audit: auth flows, API rate limits, data privacy compliance
 
 <br>
 
-### 👤 M5 — AI Product & XAI
+### 👤 M5 — Frontend & XAI
 
-Build the **ProcureIQ Streamlit Dashboard** with 5 dedicated pages:
-
-- [ ] 📊 **Supplier Leaderboard** — top-ranked suppliers per category with full score breakdown
-- [ ] 🔍 **Recommendation Explainer** — SHAP waterfall chart + "Why this supplier?" narrative
-- [ ] 📈 **Demand Forecast View** — predicted vs. actual quantities with confidence bands
-- [ ] 💬 **AI Procurement Assistant** — embedded RAG chatbot interface
-- [ ] 🕵️ **Agent Activity Log** — real-time feed of all agentic AI decisions and rationale
+Build the **B2B Supplier Web Dashboard** (Streamlit):
+- [ ] 🏢 **Retailer Leaderboard** — top-ranked retailers per region with score breakdown
+- [ ] 📈 **Demand Forecast View** — predicted demand per category per region + confidence bands
+- [ ] 🔍 **SHAP Retailer Explainer** — "Why did we rank this retailer #3?" waterfall chart
+- [ ] 🕵️ **Agent Activity Log** — weekly agentic AI report feed with download as PDF
+- [ ] 🌍 **Carbon Supply Chain Map** — visualize the carbon footprint of each distribution route
 
 Additional tasks:
-- [ ] Implement role-based access: Buyer view / Manager view / Admin view
-- [ ] Add PDF export of the AI-generated procurement recommendation memo
+- [ ] Role-based access: Consumer (mobile only) / Supplier (web dashboard + mobile) / Admin
+- [ ] Push notifications: "Sunflower oil is trending in your area — consider stocking up 🌻"
 
 <br>
 
@@ -387,57 +523,57 @@ Additional tasks:
 
 ## 📍 Milestone 5 — Final Documentation & Presentation
 
-> **Goal:** Polish, document, and deliver a world-class project demo.
+> **Goal:** Polish, document, and deliver a world-class demo of both user worlds.
 
 <br>
 
 ### 👤 M1 — Data Engineer
 
-- [ ] Write the **Data Engineering Architecture Document** (10+ pages)
-- [ ] Create data flow diagrams (Oracle → ETL → Feature Store → Models) using draw.io
-- [ ] Document all ETL jobs, schedules, dependencies, and failure handling procedures
-- [ ] Prepare a live demo of the data pipeline running end-to-end
+- [ ] Write the **Data Engineering Architecture Document** (10+ pages with diagrams)
+- [ ] Create data flow diagrams: scan → ETL → feature store → model → recommendation
+- [ ] Document all pipelines, schedules, dependencies, and failure handling
+- [ ] Prepare a live demo: data pipeline running end-to-end with real product data
 - [ ] Write the data engineering section of the final project report
 
 <br>
 
 ### 👤 M2 — ML Engineer
 
-- [ ] Write **Model Cards** for the Supplier Scoring and Demand Forecasting models
-- [ ] Prepare the Model Development & Evaluation section of the final report
-- [ ] Create comparison tables: baseline vs. ML model vs. historical human expert decisions
-- [ ] Demo: input a new purchase request → watch the model rank suppliers in real time
-- [ ] Propose future improvements: multi-objective optimization, reinforcement learning
+- [ ] Write **Model Cards** for all 4 ML models (recommendation, forecast, carbon, supplier scoring)
+- [ ] Prepare the Model Development section of the final report with comparison tables
+- [ ] Create benchmark: ML recommendations vs. random suggestion vs. human expert picks
+- [ ] Demo: scan a product → get carbon score → get restock recommendation — live on phone
+- [ ] Propose future improvements: reinforcement learning feedback loop, real-time retraining
 
 <br>
 
 ### 👤 M3 — RAG Engineer
 
-- [ ] Write the **RAG System Architecture Document** with retrieval pipeline diagrams
-- [ ] Evaluate final RAG performance against the 25+ question benchmark dataset
-- [ ] Demo: answer 5 challenging live procurement questions using the chatbot
-- [ ] Document prompt engineering strategies and their impact on answer quality
+- [ ] Write the **RAG Architecture Document** with dual-persona pipeline diagrams
+- [ ] Evaluate final chatbot performance against both evaluation datasets (consumer + supplier)
+- [ ] Demo: 5 live consumer questions + 5 live supplier questions answered by the chatbot
+- [ ] Document prompt engineering strategies for both personas
 - [ ] Write the NLP & RAG section of the final project report
 
 <br>
 
-### 👤 M4 — MLOps & Cloud
+### 👤 M4 — MLOps & Backend
 
-- [ ] Write the **MLOps Runbook**: step-by-step operational guide for the production system
-- [ ] Prepare the Cloud Architecture section of the final report with Azure cost estimates
-- [ ] Document all CI/CD pipelines, deployment procedures, and rollback steps
-- [ ] Create a system reliability report: uptime, latency SLAs, incident logs during testing
-- [ ] Propose a future roadmap: edge deployment, Oracle native integration, multi-tenant SaaS
+- [ ] Write the **MLOps Runbook**: step-by-step operational guide for the full production system
+- [ ] Prepare Cloud Architecture section of the final report with Azure cost estimates
+- [ ] Document all CI/CD pipelines, deployment steps, and rollback procedures
+- [ ] Create system reliability report: uptime, latency SLAs, incident logs during testing
+- [ ] Propose future roadmap: multi-country expansion, Arabic NLP fine-tuning, Oracle ERP native integration
 
 <br>
 
-### 👤 M5 — AI Product & XAI
+### 👤 M5 — Frontend & XAI
 
-- [ ] Write the **Executive Summary** — 2-page business brief for non-technical stakeholders
-- [ ] Prepare the final **10-minute presentation deck** (max 15 slides)
-- [ ] Record a **3-minute demo video** showcasing the full ProcureIQ workflow end-to-end
-- [ ] Document team retrospective: lessons learned, technical challenges, and business impact
-- [ ] Submit all deliverables and tag the final GitHub release `v1.0.0`
+- [ ] Write the **Executive Summary** — 2-page non-technical business brief
+- [ ] Prepare the final **12-minute presentation deck** (max 15 slides, dual-user story)
+- [ ] Record a **4-minute demo video**: Consumer flow (scan → recommend) + Supplier flow (forecast → score)
+- [ ] Document team retrospective: what worked, what didn't, lessons learned
+- [ ] Submit all deliverables and tag the final GitHub release `v2.0.0`
 
 <br>
 
@@ -446,30 +582,52 @@ Additional tasks:
 ## 📁 Repository Structure
 
 ```
-procureiq/
+ecoscan-pro/
+├── mobile/                        # React Native / Expo app
+│   ├── src/
+│   │   ├── app/                   # Expo Router screens
+│   │   │   ├── consumer/          # Consumer-side screens
+│   │   │   └── supplier/          # Supplier-side screens
+│   │   ├── components/            # Reusable UI components
+│   │   ├── services/              # API client, auth, ML service calls
+│   │   └── theme/                 # Colors, typography (dark forest aesthetic)
+│   └── package.json
+│
+├── backend/                       # Node.js / Express REST API (Port 4000)
+│   ├── src/
+│   │   ├── routes/                # Auth, scan, trends, recommendations, B2B
+│   │   ├── services/              # AI vision, key rotation, user routing
+│   │   └── middleware/            # JWT auth, user-type guard
+│   └── package.json
+│
+├── ml/                            # Python ML services
+│   ├── recommendation/            # Product recommendation model (FastAPI)
+│   ├── forecasting/               # Demand forecasting model (FastAPI)
+│   ├── carbon_scoring/            # Carbon footprint ML model (FastAPI)
+│   ├── supplier_scoring/          # Retailer/supplier scoring model (FastAPI)
+│   └── rag_pipeline/              # LangChain dual-persona RAG chatbot
+│
+├── agents/                        # AutoGen / LangGraph agentic pipeline
+│   ├── market_watcher.py
+│   ├── demand_forecaster.py
+│   ├── supplier_scout.py
+│   └── eco_report_writer.py
+│
+├── dashboard/                     # Streamlit B2B supplier dashboard
+│
 ├── data/
-│   ├── raw/                  # Oracle ERP exports
-│   ├── processed/            # Cleaned & feature-engineered data
-│   └── knowledge_base/       # RAG document corpus
+│   ├── raw/                       # Raw product, scan, and market data
+│   ├── processed/                 # Cleaned & feature-engineered datasets
+│   └── knowledge_base/            # RAG document corpus (consumer + supplier)
 │
-├── src/
-│   ├── data_engineering/     # ETL pipelines, feature store logic
-│   ├── models/
-│   │   ├── supplier_scoring/ # XGBoost / RF supplier ranking model
-│   │   ├── demand_forecast/  # Prophet / LSTM forecasting model
-│   │   └── rag_pipeline/     # LangChain RAG chatbot
-│   ├── agents/               # AutoGen / LangGraph agentic layer
-│   ├── api/                  # FastAPI endpoints
-│   └── dashboard/            # Streamlit app (5 pages)
-│
-├── mlflow/                   # MLflow tracking configurations
-├── infra/                    # Azure ARM / Bicep IaC templates
-├── tests/                    # Unit + integration tests
-├── docs/                     # Architecture diagrams, model cards
-├── notebooks/                # EDA + experimentation notebooks
-├── .github/workflows/        # CI/CD pipelines
+├── mlflow/                        # MLflow tracking configs
+├── infra/                         # Azure Bicep / ARM IaC templates
+├── tests/                         # Unit + integration tests (extends 18-test suite)
+├── notebooks/                     # EDA + experimentation notebooks
+├── docs/                          # Architecture diagrams, model cards
+├── .github/workflows/             # CI/CD pipelines
 ├── docker-compose.yml
-├── requirements.txt
+├── requirements.txt               # Python ML dependencies
 └── README.md
 ```
 
@@ -486,49 +644,49 @@ git clone https://github.com/Yosef-Ibrahim/DEPI-Graduation-Project.git
 cd DEPI-Graduation-Project
 ```
 
-**2. Create and activate a virtual environment**
+**2. Start the Backend (Terminal 1)**
 
 ```bash
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# Linux / Mac
-source .venv/bin/activate
-```
-
-**3. Install dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**4. Configure environment variables**
-
-```bash
+cd backend
+npm install
 cp .env.example .env
-# Edit .env and fill in:
-# AZURE_CONNECTION_STRING, OPENAI_API_KEY, ORACLE_DB_URL ...
+# Fill in: JWT_SECRET, GEMINI_API_KEY, GROQ_API_KEY, DATABASE_URL
+npm run seed
+npm run dev
 ```
+✅ Backend running at `http://localhost:4000`
 
-**5. Run the data pipeline**
+**3. Start the ML Services (Terminal 2)**
 
 ```bash
-python src/data_engineering/pipeline.py --mode=full
+cd ml
+python -m venv .venv && .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn recommendation.main:app --port 8001 &
+uvicorn forecasting.main:app --port 8002 &
+uvicorn carbon_scoring.main:app --port 8003 &
+uvicorn supplier_scoring.main:app --port 8004
 ```
+✅ ML APIs running at `http://localhost:800x`
 
-**6. Launch the dashboard**
+**4. Start the Mobile App (Terminal 3)**
 
 ```bash
-streamlit run src/dashboard/app.py
+cd mobile
+npm install
+# Update src/services/api.ts with your local IP
+npm start
 ```
+Scan QR with **Expo Go** on your phone.
 
-**7. Start the API server**
+**5. Start the B2B Dashboard (Terminal 4)**
 
 ```bash
-uvicorn src.api.main:app --reload --port 8000
+cd dashboard
+pip install streamlit
+streamlit run app.py
 ```
+✅ Dashboard at `http://localhost:8501`
 
 <br>
 
@@ -536,28 +694,69 @@ uvicorn src.api.main:app --reload --port 8000
 
 ## 📊 Expected Business Impact
 
-| Metric | Baseline | ProcureIQ Target |
+| Metric | Baseline | EcoScan Pro Target |
 |---|---|---|
-| Supplier Selection Time | 2–4 hours (manual) | < 5 minutes (AI-assisted) |
-| Cost Optimization | Price-only selection | ~8–15% estimated cost reduction via 7-KPI scoring |
-| On-Time Delivery Rate | ~72% (historical avg) | > 85% (ML-guided selection) |
-| Procurement Query Resolution | 30–60 min document search | < 30 seconds (RAG chatbot) |
-| Demand Forecast Accuracy (MAPE) | N/A — no forecasting in use | < 12% MAPE across categories |
-| Decision Explainability | 0% | 100% (SHAP explanation per recommendation) |
+| Product Restock Decision Time | 1–2 hours (gut feeling) | < 2 minutes (AI recommendation) |
+| Demand Forecast Accuracy (MAPE) | No forecasting | < 12% MAPE across categories |
+| Carbon Score Coverage | Gemini AI only | 95% coverage via ML + API |
+| Supplier Query Resolution | 30–60 min search | < 30 seconds (RAG chatbot) |
+| Retailer Scoring | Manual / price-only | 7-KPI ML score with SHAP explanation |
+| Consumer Eco-Engagement | Passive scan | Active eco-coins + streaks + challenges |
 
 <br>
 
 ---
 
-## 🤝 Team Members
+## 🎨 Design Language
+
+EcoScan Pro keeps the original **dark forest premium aesthetic**:
+
+| Element | Value |
+|---|---|
+| **Background** | `#0d1f17` — deep forest night green |
+| **Accent** | `#e8c46a` — warm gold (coins, CTAs) |
+| **Tier A** | `#7fb069` — eco green (low carbon) |
+| **Tier B** | `#e8c46a` — amber (medium carbon) |
+| **Tier C** | `#d9764a` — terracotta (high carbon) |
+| **Typography** | Playfair Display — premium serif |
+
+The B2B supplier dashboard uses the same color palette for brand consistency.
+
+<br>
+
+---
+
+## 🔒 Environment Variables
+
+```env
+# backend/.env
+PORT=4000
+JWT_SECRET=replace_with_long_random_string
+GEMINI_API_KEY=AIzaSy...
+GROQ_API_KEY=gsk_...
+DATABASE_URL=postgresql://...
+
+# ml/.env
+AZURE_ML_ENDPOINT=...
+OPENAI_API_KEY=sk-...
+MLFLOW_TRACKING_URI=...
+```
+
+> ⚠️ **Never commit `.env` files.** Copy from `.env.example` and fill in locally.
+
+<br>
+
+---
+
+## 👥 Team Members
 
 | Name | Role | GitHub |
 |---|---|---|
 | TBD | Data Engineer | — |
 | TBD | ML Engineer | — |
 | TBD | RAG Engineer | — |
-| TBD | MLOps & Cloud | — |
-| TBD | AI Product & XAI | — |
+| TBD | MLOps & Backend | — |
+| TBD | Frontend & XAI | — |
 
 <br>
 
@@ -575,6 +774,8 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 Built with ❤️ as a **Microsoft Machine Learning DEPI Graduation Project**
 
-*Combining Oracle ERP domain expertise with ML · RAG · Data Engineering · Agentic AI*
+*EcoScan Pro — Where Sustainability Meets Marketplace Intelligence*
+
+🌱 **Green choices. Smart commerce. Powered by AI.**
 
 </div>
