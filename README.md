@@ -1,781 +1,516 @@
-# 🌍 EcoScan Pro
-### AI-Powered Green Marketplace Intelligence Platform
+# ProcureIQ — Data Pipeline Documentation
 
-> A two-sided AI platform: **small business owners & kiosk owners** discover what products to stock and what's trending —  
-> while **suppliers & companies** get ML-powered demand forecasting, smart procurement scoring, and carbon-aware supply chain intelligence.  
-> Both sides chat with a RAG-powered AI assistant. All powered by sustainability data.
+**Domain:** grocery sales forecasting (Corporación Favorita, Ecuador)
+**Data window:** 2013-01-01 → 2017-08-31
+**Stack:** Azure Data Lake Storage Gen2 + Databricks (PySpark / Spark Connect)
+**Current stage:** Bronze → Silver complete · Feature Engineering complete · Feature Selection started (relevance only)
 
-<br>
-
-[![React Native](https://img.shields.io/badge/React_Native-Expo-61DAFB?style=flat-square&logo=react&logoColor=black)](https://expo.dev)
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
-[![LangChain](https://img.shields.io/badge/RAG-LangChain_+_VectorDB-6E40C9?style=flat-square)](https://langchain.com)
-[![Azure ML](https://img.shields.io/badge/Azure_ML-Cloud_Native-0089D6?style=flat-square&logo=microsoft-azure&logoColor=white)](https://azure.microsoft.com)
-[![MLflow](https://img.shields.io/badge/MLflow-Model_Registry-0194E2?style=flat-square&logo=mlflow&logoColor=white)](https://mlflow.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
-
-<br>
+This document records **what the three notebooks actually do, why each decision was made, and what is still missing**.
+Every claim below was checked against the notebook cells **and** the HTML result tables stored inside the `.ipynb`
+files, so the numbers quoted here are the numbers the notebooks produced.
 
 ---
 
-## 📌 Table of Contents
+## Table of contents
 
-1. [Project Vision](#-project-vision)
-2. [The Two User Worlds](#-the-two-user-worlds)
-3. [How the Two Sides Connect](#-how-the-two-sides-connect)
-4. [System Architecture](#-system-architecture)
-5. [ML & AI Components](#-ml--ai-components)
-6. [Technology Stack](#-technology-stack)
-7. [Team Roles](#-team-roles)
-8. [Milestone 1 — Data Collection & Exploration](#-milestone-1--data-collection--exploration)
-9. [Milestone 2 — Model Development & Evaluation](#-milestone-2--model-development--evaluation)
-10. [Milestone 3 — Cloud Deployment & Agentic AI](#-milestone-3--cloud-deployment--agentic-ai)
-11. [Milestone 4 — MLOps, Monitoring & Dashboard](#-milestone-4--mlops-monitoring--dashboard)
-12. [Milestone 5 — Final Documentation & Presentation](#-milestone-5--final-documentation--presentation)
-13. [Repository Structure](#-repository-structure)
-14. [Quick Start](#-quick-start)
-15. [Expected Business Impact](#-expected-business-impact)
-
-<br>
+1. [Repository status](#1-repository-status)
+2. [Original data source (file by file)](#2-original-data-source-file-by-file)
+3. [Storage / runtime layout](#3-storage--runtime-layout)
+4. [Notebook 1 — `Data Preprocessing.ipynb`](#4-notebook-1--data-preprocessingipynb)
+5. [Notebook 2 — `Data Integation.ipynb`](#5-notebook-2--data-integationipynb)
+6. [Notebook 3 — `Prepared Data(Machine) (1).ipynb`](#6-notebook-3--prepared-datamachine-1ipynb)
+7. [Progress review against the checklist](#7-progress-review-against-the-checklist)
+8. [Known issues / technical debt](#8-known-issues--technical-debt)
+9. [Next Steps (prioritised)](#9-next-steps-prioritised)
+10. [How to reproduce](#10-how-to-reproduce)
 
 ---
 
-## 🌟 Project Vision
+## 1. Repository status
 
-**EcoScan Pro** is not just a product scanner — it's a **full AI intelligence layer** for the Egyptian market economy, built for two kinds of people who have never had smart tools built for them:
-
-> 🛒 **The kiosk owner in Maadi** who doesn't know if he should stock Juhayna or Almarai this month.  
-> 🏭 **The FMCG supplier in 10th of Ramadan** who doesn't know which retailers to prioritize or how to predict demand spikes.
-
-EcoScan Pro solves both problems — sustainably.
-
-The platform merges three powerful ideas:
-
-- ♻️ **EcoScan DNA** — carbon footprint scanning, eco-coins gamification, green product alternatives, AI-powered product analysis
-- 🧠 **Market Intelligence** — ML models that predict what products are trending, what to stock, and when demand will spike
-- 🏢 **Supplier Intelligence** — procurement scoring, supplier ranking, demand forecasting, and contract-aware RAG chatbot
-
-The result is a **green, data-driven, AI-native marketplace platform** where sustainability meets smart commerce.
-
-<br>
-
----
-
-## 👥 The Two User Worlds
-
-### 🛒 World 1 — Consumers & Small Business Owners
-
-*"What should I buy? What's selling? What's eco-friendly?"*
-
-| Feature | Description |
-|---|---|
-| **Product Scanner** | Scan any product barcode or image → instant carbon score + eco-tier (A/B/C) |
-| **AI Product Recommendations** | ML model suggests what products to stock based on season, location, and market trends |
-| **Market Trend Feed** | Real-time insights: "Sunflower oil demand is up 34% in Cairo this week" |
-| **Green Swap Suggestions** | AI-powered eco-friendly alternatives with local Egyptian brands |
-| **RAG Chat Assistant** | Ask anything: *"Is Domty better than Almarai for the environment?"* *"What should I stock for Ramadan?"* |
-| **Eco-Coins & Gamification** | Earn coins for choosing greener products, grow your virtual forest |
-| **Streak & Challenges** | Daily eco-challenges with coin rewards |
-
-<br>
-
-### 🏭 World 2 — Suppliers & Companies
-
-*"Where should I sell? Who should I supply? What will be in demand next month?"*
-
-| Feature | Description |
-|---|---|
-| **Demand Forecasting** | ML time-series model predicts demand per product category per region (Prophet + LSTM) |
-| **Retailer Scoring & Ranking** | Score potential retail partners on payment history, order volume, and reliability |
-| **Market Penetration Map** | Visualize which areas are underserved for your product categories |
-| **Carbon Supply Chain Tracker** | Track and report the carbon footprint of your full distribution chain |
-| **RAG Procurement Assistant** | Chat with AI trained on contracts, pricing history, and policy docs |
-| **Agentic AI Pipeline** | Autonomous agents that generate weekly procurement reports and supplier recommendations |
-| **B2B Dashboard** | KPI dashboard: top retailers, demand heatmaps, delivery performance, carbon score |
-
-<br>
-
----
-
-## 🔗 How the Two Sides Connect
-
-The magic of EcoScan Pro is that **both sides feed each other**:
+`main` now contains only the working data assets:
 
 ```
-Small Business Owner scans product
-        │
-        ▼
-Scan data → aggregated (anonymized) across thousands of users
-        │
-        ▼
-ML Model learns: "Almarai Laban sells 3x more in October in Alexandria"
-        │
-        ▼
-Supplier gets demand forecast: "Stock 40% more Almarai Laban in Alex next month"
-        │
-        ▼
-Supplier ships to the right retailers at the right time
-        │
-        ▼
-Small business owner gets a notification: "Almarai Laban is trending near you — stock up now"
+README.md
+Data Preprocessing.ipynb
+Data Integation.ipynb
+Prepared Data(Machine) (1).ipynb
 ```
 
-> **One platform. Two sides. Powered by real behavior data.**
+The previous EcoScan MVP (Express backend, Expo app, product PDFs, roadmap docs and agent guides) was moved
+**as-is** to the branch `archive/ecoscan-legacy` and is frozen there. Nothing in that branch should be edited.
 
-<br>
-
----
-
-## 🧩 System Architecture
+The three notebooks form one sequential pipeline and must be run in this order:
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         DATA SOURCES LAYER                               │
-│  Product Scans · Market APIs · Egyptian FMCG Data · Oracle ERP History  │
-└───────────────────────────┬─────────────────────────────────────────────┘
-                            │
-              ┌─────────────▼─────────────┐
-              │     Data Engineering       │
-              │  ETL · Feature Store       │
-              │  Azure Data Lake           │
-              └─────────────┬─────────────┘
-         ┌──────────────────┼──────────────────┐
-         │                  │                  │
-┌────────▼────────┐ ┌───────▼───────┐ ┌───────▼────────┐
-│   Product       │ │    Demand     │ │      RAG       │
-│ Recommendation  │ │  Forecasting  │ │    Chatbot     │
-│  ML Model       │ │  (Prophet +   │ │  (LangChain +  │
-│  (Collab Filter │ │   LSTM)       │ │   VectorDB)    │
-│  + XGBoost)     │ │               │ │                │
-└────────┬────────┘ └───────┬───────┘ └───────┬────────┘
-         │                  │                  │
-         └──────────────────▼──────────────────┘
-                            │
-              ┌─────────────▼─────────────┐
-              │      Agentic AI Layer      │
-              │   AutoGen / LangGraph      │
-              │  Market Trend Agent        │
-              │  Procurement Scout Agent   │
-              │  Eco Report Writer Agent   │
-              └─────────────┬─────────────┘
-                            │
-         ┌──────────────────▼──────────────────┐
-         │              API LAYER               │
-         │    Node.js/Express + FastAPI (ML)    │
-         └────────┬─────────────────┬──────────┘
-                  │                 │
-     ┌────────────▼──┐        ┌─────▼──────────┐
-     │ 📱 Mobile App  │        │ 🖥️  B2B Portal  │
-     │ React Native   │        │ Streamlit /    │
-     │ (Consumer Side)│        │ Power BI       │
-     │ EcoScan UI    │        │ (Supplier Side)│
-     └────────────────┘        └────────────────┘
+bronze CSVs
+   │  Data Preprocessing.ipynb      (profile + oil imputation)
+   ▼
+silver/data_cleaned/{train,items,stores,transactions,oil,holidays}
+   │  Data Integation.ipynb         (joins + calendar + holiday flags + oil + transactions)
+   ▼
+silver/data_integrated/sales_integrated
+   │  Prepared Data(Machine) (1).ipynb   (lags + rolling stats + relevance analysis)
+   ▼
+feature table  ✗ no gold write, ✗ no split, ✗ no model
 ```
 
-<br>
-
 ---
 
-## 🤖 ML & AI Components
+## 2. Original data source (file by file)
 
-### 1. 🛍️ Product Recommendation Model
-> *"What should this kiosk owner stock next week?"*
+**Source:** Google Drive folder **“Machine Learning Project” → “Data” → `favorita-grocery-sales-forecasting1.zip`**
+This is the Kaggle competition dataset *Corporación Favorita Grocery Sales Forecasting* (Ecuador, 54 stores,
+2013-01-01 → 2017-08-31). The zip was extracted into the `bronze` container of the storage account, and the
+notebooks read it from there (`abfss://bronze@machinestorge.dfs.core.windows.net/`).
 
-- **Type:** Collaborative Filtering + Content-Based Hybrid
-- **Input:** User scan history, location, season, category preferences, trending scores
-- **Output:** Top-10 recommended products to stock with confidence scores
-- **Algorithm:** Matrix Factorization + XGBoost ranking layer
+The cell that lists the bronze container (Preprocessing, cell 1) returned **8 files**:
 
-<br>
+| File | Size in bronze | Rows reported by the notebooks | What it represents | Used by |
+|---|---|---|---|---|
+| `train.csv` | 4,997,452,288 B (≈4.99 GB) | 125,497,040 | Daily `unit_sales` per `(date, store_nbr, item_nbr)` — the target table — plus `onpromotion` and a row `id` | Preprocessing → Integration → Prepared Data |
+| `test.csv` | 126,163,026 B (≈126 MB) | not read | The 15 days to predict (2017-08-16 → 2017-08-31) with `date, store_nbr, item_nbr, onpromotion, id` | **never used** |
+| `sample_submission.csv` | 40,445,582 B (≈40 MB) | not read | Submission template (`id, unit_sales`) | **never used** |
+| `items.csv` | 101,841 B | 4,100 | Item metadata: `item_nbr, family, class, perishable` | Preprocessing (profile) → Integration (join) |
+| `stores.csv` | 1,387 B | 54 | Store metadata: `store_nbr, city, state, type, cluster` | Preprocessing (profile) → Integration (join + holiday mapping) |
+| `transactions.csv` | 1,552,637 B | 83,488 | Daily transaction (receipt) count per `(date, store_nbr)` | Preprocessing (profile) → Prepared Data (features) |
+| `oil.csv` | 20,580 B | 1,218 | Daily WTI oil price `dcoilwtico` | Preprocessing (imputation) → Integration (join) → Prepared Data (features) |
+| `holidays_events.csv` | 22,309 B | 350 | Holidays/events with `type, locale, locale_name, description, transferred` | Preprocessing (profile) → Integration (flags) |
 
-### 2. 📈 Market Trend Forecasting Model
-> *"What products will spike in demand in Cairo next month?"*
+### Raw-data facts that drove the decisions
 
-- **Type:** Time-Series Forecasting
-- **Input:** Aggregated scan data, sales history, seasonal patterns, regional data
-- **Output:** Demand forecast per product category per region (7-day / 30-day / 90-day horizons)
-- **Algorithm:** Prophet (baseline) → LSTM (captures non-linear seasonality)
+These are the properties of the original data that every cleaning/integration/feature decision refers to:
 
-<br>
+1. **`unit_sales` can be negative** — the competition defines negative values as **returns**, not errors.
+   Profile: 7,795 negative rows (0.006 %), min −15,372, mean −18.42.
+2. **There are no zero-sales rows** — the profile found `zero_sales = 0`. Absence of a `(date, store, item)` row
+   therefore means “nothing sold or unknown”, which matters for lag features.
+3. **`unit_sales` is fractional** for weighed goods (cheese, deli) — the column is `double`, not integer.
+4. **`onpromotion` is missing for 21,657,651 rows (17.26 %)** of the training window, concentrated at the start
+   of 2013. `True` = 7,810,622 rows, `False` = 96,028,767.
+5. **The training grain is one row per `(date, store, item)`** — 54 stores, ~3,877–4,100 items, 4.5 years of daily data.
+6. **`holidays_events.csv` has no store key** — only `locale` (`Local`/`Regional`/`National`) and `locale_name`
+   (a city, a state, or `Ecuador`). It must be mapped to stores through `stores.city` / `stores.state`.
+7. **`transferred = True` marks a holiday that the government moved** — the original date is not a real holiday;
+   the celebration happens on the `type = Transfer` row’s date.
+8. **`oil.csv` is a daily series with calendar gaps** — 43 of 1,218 rows have a null price, and dates are missing
+   on weekends/holidays.
+9. **`transactions.csv` covers only the training window** (2013-01-01 → 2017-08-15) — it cannot be used as a
+   same-day feature for the forecast horizon, only lagged.
+10. **Date ranges are not aligned** — see the table below.
 
-### 3. 🏭 Supplier Intelligence Model
-> *"Which retailers should I prioritize for distribution?"*
-
-- **Type:** Multi-KPI Scoring & Ranking
-- **Input:** Payment history, order volume, delivery reliability, return rates, geo-coverage
-- **Output:** Retailer Score (0–100) + Ranking with SHAP explanation per score
-- **Algorithm:** XGBoost + SHAP explainability
-
-<br>
-
-### 4. ♻️ Carbon Footprint ML Model
-> *"What's the carbon score of this product — even without a database entry?"*
-
-- **Type:** Regression / Classification
-- **Input:** Product category, weight, packaging type, origin, ingredients, supply chain distance
-- **Output:** Carbon score in kg CO₂e + Eco-Tier (A/B/C) + Confidence badge
-- **Algorithm:** Gradient Boosting Regressor (replaces/augments current Gemini-only scoring)
-
-<br>
-
-### 5. 💬 RAG AI Assistant (Two Personalities)
-> *Consumer:* "Is Domty Cheese better for the environment than Spreadable President?"  
-> *Supplier:* "What's the average delivery reliability for retailers in Alexandria?"
-
-- **Type:** Retrieval-Augmented Generation
-- **Knowledge Base:** Product database, sustainability reports, Egyptian market data, contracts, pricing history, FMCG trends
-- **Stack:** LangChain + ChromaDB / Azure Cognitive Search + GPT-4o / Gemini
-- **Routing:** System detects user type → routes to Consumer RAG or Supplier RAG persona
-
-<br>
-
-### 6. 🕵️ Agentic AI Pipeline
-> Runs autonomously every week to generate intelligence reports
-
-- **Agent 1 — Market Watcher:** scans aggregated scan data → identifies trending products
-- **Agent 2 — Demand Forecaster:** runs the forecasting model → generates regional demand alerts
-- **Agent 3 — Supplier Scout:** scores and ranks retailers for each supplier → generates target list
-- **Agent 4 — Eco Report Writer:** produces weekly carbon + market intelligence PDF/email report
-
-<br>
-
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technologies |
-|---|---|
-| **Mobile App** | React Native, Expo, Expo Router, TypeScript |
-| **B2B Web Portal** | Streamlit / Power BI |
-| **Backend API** | Node.js, Express.js, SQLite → PostgreSQL (production) |
-| **ML Services** | Python, FastAPI, XGBoost, LightGBM, Prophet, LSTM |
-| **RAG Pipeline** | LangChain, ChromaDB, Azure Cognitive Search, OpenAI / Gemini |
-| **Agentic AI** | AutoGen / LangGraph |
-| **Model Tracking** | MLflow, Azure ML Registry |
-| **Explainability** | SHAP, LIME |
-| **AI Vision** | Gemini Vision, Groq (key rotation) |
-| **Cloud** | Azure ML, Azure Functions, Azure Data Lake |
-| **Auth** | JWT, bcryptjs, Azure AD (B2B) |
-
-<br>
-
----
-
-## 👥 Team Roles
-
-| Member | Role | Primary Responsibility |
+| Dataset | min date | max date |
 |---|---|---|
-| **M1** | Data Engineer | Data pipelines, Feature Store, product & market data ingestion |
-| **M2** | ML Engineer | Recommendation model, Demand Forecasting, Carbon ML model |
-| **M3** | RAG Engineer | Dual-persona chatbot, vector search, knowledge base |
-| **M4** | MLOps & Backend | Node.js API, Azure deployment, CI/CD, monitoring |
-| **M5** | Frontend & XAI | React Native app (both user flows), SHAP dashboard, Agentic AI |
-
-<br>
+| train | 2013-01-01 | 2017-08-15 |
+| transactions | 2013-01-01 | 2017-08-15 |
+| oil | 2013-01-01 | 2017-08-31 |
+| holidays_events | 2012-03-02 | 2017-12-26 |
 
 ---
 
-## 📍 Milestone 1 — Data Collection & Exploration
+## 3. Storage / runtime layout
 
-> **Goal:** Build the data foundation for both user sides — product data, market signals, supplier history, and the RAG knowledge base.
-
-<br>
-
-### 👤 M1 — Data Engineer
-
-- [ ] Design the unified data schema for products, scans, users (consumers + suppliers), and market events
-- [ ] Build ETL pipeline: ingest Egyptian FMCG product data (Open Food Facts + custom scrapers)
-- [ ] Aggregate historical scan data from EcoScan hackathon MVP into the new feature store
-- [ ] Collect regional sales signal data: import/export stats, market price indices per category
-- [ ] Build a **Bronze → Silver → Gold** data pipeline (raw → cleaned → feature-enriched)
-
-<br>
-
-### 👤 M2 — ML Engineer
-
-- [ ] Profile product scan data: frequency distributions, top-scanned categories, seasonal patterns
-- [ ] Engineer features for the recommendation model: scan frequency, user location, product category affinity
-- [ ] Engineer time-series features for demand forecasting: lag features, rolling means, seasonal decomposition
-- [ ] Create the carbon footprint training dataset: product attributes → CO₂e labels from verified sources
-- [ ] Produce a comprehensive EDA report: scan patterns, market trends, carbon score distributions
-
-<br>
-
-### 👤 M3 — RAG Engineer
-
-- [ ] Collect Consumer knowledge base: product sustainability reports, Egyptian eco-alternatives database, FAQs
-- [ ] Collect Supplier knowledge base: FMCG market reports, pricing history, retailer profiles, contracts
-- [ ] Preprocess and chunk all text documents with metadata tagging (user_type, category, source)
-- [ ] Perform EDA on text corpus: query frequency, document coverage, topic modeling
-- [ ] Define two evaluation datasets: 20+ consumer Q&A pairs + 20+ supplier Q&A pairs
-
-<br>
-
-### 👤 M4 — MLOps & Backend
-
-- [ ] Set up Azure Resource Group, Data Lake Gen2, and Key Vault for secrets management
-- [ ] Migrate EcoScan SQLite schema to PostgreSQL for production scalability
-- [ ] Implement user type routing: register as Consumer (email/phone) or Supplier (company + trade license)
-- [ ] Set up Git branching strategy: `main / develop / feature/* / ml/*`
-- [ ] Create GitHub Actions CI pipeline: lint, test, build checks on every PR
-
-<br>
-
-### 👤 M5 — Frontend & XAI
-
-- [ ] Design the two app flows: Consumer onboarding vs. Supplier onboarding (different home screens)
-- [ ] Create wireframes for all new screens: Market Trend Feed, Product Recommendations, B2B Dashboard
-- [ ] Map all AI touchpoints in the app: where does ML output appear and how is it explained?
-- [ ] Define gamification system for consumers: eco-coins rules, streak logic, challenge types
-- [ ] Write the project proposal document: problem statement, dual-user model, expected outcomes
-
-<br>
-
----
-
-## 📍 Milestone 2 — Model Development & Evaluation
-
-> **Goal:** Build and evaluate all five AI/ML models — recommendation, forecasting, carbon scoring, supplier intelligence, and RAG pipeline.
-
-<br>
-
-### 👤 M1 — Data Engineer
-
-- [ ] Build the **Feature Store** — centralized features for both consumer and supplier models
-- [ ] Implement incremental feature pipelines: recompute scan-based features daily
-- [ ] Create train/validation/test splits with temporal awareness (no data leakage)
-- [ ] Build the demand forecasting dataset: aggregate scan counts by product/category/region/week
-- [ ] Document all feature definitions, computation logic, and freshness SLAs
-
-<br>
-
-### 👤 M2 — ML Engineer
-
-- [ ] Train **Product Recommendation Model**: Matrix Factorization + XGBoost re-ranking layer
-- [ ] Train **Market Trend Forecasting Model**: Prophet → LSTM — compare MAPE, RMSE, MAE
-- [ ] Train **Carbon Footprint ML Model**: Gradient Boosting Regressor — evaluate MAE vs. verified scores
-- [ ] Train **Supplier/Retailer Scoring Model**: XGBoost with 7 KPIs — Precision@K, NDCG
-- [ ] Perform hyperparameter tuning using Optuna for all models
-
-<br>
-
-### 👤 M3 — RAG Engineer
-
-- [ ] Create vector embeddings: OpenAI / Sentence-Transformers for both knowledge bases
-- [ ] Set up vector database: ChromaDB (dev) + Azure Cognitive Search (production)
-- [ ] Build the dual-persona RAG pipeline: Consumer persona + Supplier persona (LangChain)
-- [ ] Implement user-type routing: detect user type from JWT → load correct RAG context
-- [ ] Evaluate both RAG pipelines: BLEU, ROUGE, faithfulness score, answer relevance on test sets
-
-<br>
-
-### 👤 M4 — MLOps & Backend
-
-- [ ] Integrate ML model outputs into Node.js Express API as new endpoints
-- [ ] Set up MLflow tracking server for all Python model experiments
-- [ ] Register best model versions in Azure ML Model Registry with versioned tags
-- [ ] Write automated tests for all new API endpoints (extend existing 18-test suite)
-- [ ] Implement API key rotation system (extend existing Groq/Gemini rotation) for new ML service
-
-<br>
-
-### 👤 M5 — Frontend & XAI
-
-- [ ] Integrate SHAP into the Carbon Footprint model — show "Why is this product tier B?" breakdown
-- [ ] Integrate SHAP into the Supplier Scoring model — show "Why did we rank this retailer #1?"
-- [ ] Build the "AI Explanation Card" UI component — reusable across consumer and supplier views
-- [ ] Compare ML product recommendations vs. manual buyer decisions — document bias patterns
-- [ ] Create Model Cards for all 4 ML models (fairness, limitations, intended use)
-
-<br>
-
----
-
-## 📍 Milestone 3 — Cloud Deployment & Agentic AI
-
-> **Goal:** Deploy all models as production APIs, build the dual-user app flows, and launch the Agentic AI pipeline.
-
-<br>
-
-### 👤 M1 — Data Engineer
-
-- [ ] Productionize all feature pipelines with Azure Data Factory scheduled triggers
-- [ ] Build a real-time feature serving endpoint: product recommendation features in < 100ms
-- [ ] Implement incremental scan data ingestion — process only new scans since last run
-- [ ] Set up data quality monitoring: alert on scan count drops, null spikes, schema drift
-- [ ] Create full data lineage documentation: scan → feature → model → recommendation
-
-<br>
-
-### 👤 M2 — ML Engineer
-
-- [ ] Containerize all ML models with Docker (FastAPI inference servers per model)
-- [ ] Deploy to **Azure Container Instances**: recommendation, forecast, carbon, and scoring APIs
-- [ ] Build the Trend API: `GET /api/trends?region=cairo&category=dairy&horizon=30d`
-- [ ] Build the Recommendation API: `GET /api/recommend?user_id=&location=`
-- [ ] Stress-test all inference APIs: latency < 200ms P99, throughput benchmarks
-
-<br>
-
-### 👤 M3 — RAG Engineer
-
-- [ ] Deploy the dual-persona RAG chatbot backend as Azure App Service (FastAPI)
-- [ ] Add **tool-use capability**: chatbot calls live ML APIs mid-conversation
-  - Consumer: *"What's trending near me?"* → calls Trend API → returns live data in answer
-  - Supplier: *"Score my top 5 retailers"* → calls Scoring API → returns ranked list in answer
-- [ ] Implement conversation memory: multi-turn sessions with user-type context
-- [ ] Secure endpoints: Consumer chatbot via JWT, Supplier chatbot via Azure AD
-- [ ] Add RAG guardrails: hallucination detection, out-of-scope query handling
-
-<br>
-
-### 👤 M4 — MLOps & Backend
-
-- [ ] Set up **Azure ML Managed Endpoints** for all ML model services
-- [ ] Implement blue/green deployment for zero-downtime model updates
-- [ ] Extend Node.js backend: new routes for trends, recommendations, B2B supplier scoring
-- [ ] Configure auto-scaling rules on inference endpoints (CPU/request-based)
-- [ ] Create Infrastructure-as-Code (Bicep) for all Azure resources
-
-<br>
-
-### 👤 M5 — Frontend & XAI
-
-Build the **Consumer Mobile App** new screens (React Native):
-- [ ] 📊 **Market Trend Feed** — trending products in your area with demand change % badges
-- [ ] 🛍️ **Stock Recommendations** — "Top 10 products to stock this week" with AI reasoning
-- [ ] 💬 **EcoScan AI Chat** — consumer RAG chatbot embedded in the app
-- [ ] 🌱 **Eco Score Card** — SHAP breakdown of why a product got its carbon tier
-
-Build the **Agentic AI Pipeline** (AutoGen / LangGraph):
-- [ ] **Agent 1 — Market Watcher:** scans aggregated data weekly → detects trending products
-- [ ] **Agent 2 — Demand Forecaster:** runs forecast model → generates regional alerts
-- [ ] **Agent 3 — Supplier Scout:** scores retailers → generates ranked target list for each supplier
-- [ ] **Agent 4 — Eco Report Writer:** compiles weekly green market intelligence PDF
-
-<br>
-
----
-
-## 📍 Milestone 4 — MLOps, Monitoring & Dashboard
-
-> **Goal:** Enable continuous monitoring, automated retraining, and deliver the full B2B supplier dashboard.
-
-<br>
-
-### 👤 M1 — Data Engineer
-
-- [ ] Implement **data drift detection** on scan features using Evidently AI
-- [ ] Build automated data quality reports: daily HTML summaries emailed to the team
-- [ ] Monitor feature store freshness — alert if any feature set is stale (> 24h without update)
-- [ ] Set up data archival and retention policy (Azure lifecycle management)
-- [ ] Document the full data architecture with flow diagrams (draw.io / Mermaid)
-
-<br>
-
-### 👤 M2 — ML Engineer
-
-- [ ] Implement model performance monitoring: track recommendation click-through rates monthly
-- [ ] Set up automated retraining pipelines — triggers when MAPE or NDCG drops below threshold
-- [ ] Implement concept drift detection for product trend patterns (seasonal shifts)
-- [ ] Build A/B testing framework: compare new recommendation model vs. current champion
-- [ ] Document model versioning strategy, retraining schedule, and rollback procedures
-
-<br>
-
-### 👤 M3 — RAG Engineer
-
-- [ ] Monitor RAG quality: track user feedback (thumbs up/down) per persona separately
-- [ ] Implement embedding refresh pipeline — weekly update of vector index with new market data
-- [ ] Add admin panel for knowledge base management (add/update/delete documents)
-- [ ] Measure chatbot business impact: response resolution time, user satisfaction score
-- [ ] Fine-tune retrieval for Egyptian market terms and Arabic product names (hybrid search)
-
-<br>
-
-### 👤 M4 — MLOps & Backend
-
-- [ ] Deploy **MLflow** on Azure (managed MLflow via Azure ML)
-- [ ] Implement full model lineage: data version → feature version → model version → API version
-- [ ] Set up Grafana dashboard: real-time API latency, throughput, error rates, model drift alerts
-- [ ] Configure automated retraining pipelines as Azure ML Pipelines with human approval gates
-- [ ] Conduct a full security audit: auth flows, API rate limits, data privacy compliance
-
-<br>
-
-### 👤 M5 — Frontend & XAI
-
-Build the **B2B Supplier Web Dashboard** (Streamlit):
-- [ ] 🏢 **Retailer Leaderboard** — top-ranked retailers per region with score breakdown
-- [ ] 📈 **Demand Forecast View** — predicted demand per category per region + confidence bands
-- [ ] 🔍 **SHAP Retailer Explainer** — "Why did we rank this retailer #3?" waterfall chart
-- [ ] 🕵️ **Agent Activity Log** — weekly agentic AI report feed with download as PDF
-- [ ] 🌍 **Carbon Supply Chain Map** — visualize the carbon footprint of each distribution route
-
-Additional tasks:
-- [ ] Role-based access: Consumer (mobile only) / Supplier (web dashboard + mobile) / Admin
-- [ ] Push notifications: "Sunflower oil is trending in your area — consider stocking up 🌻"
-
-<br>
-
----
-
-## 📍 Milestone 5 — Final Documentation & Presentation
-
-> **Goal:** Polish, document, and deliver a world-class demo of both user worlds.
-
-<br>
-
-### 👤 M1 — Data Engineer
-
-- [ ] Write the **Data Engineering Architecture Document** (10+ pages with diagrams)
-- [ ] Create data flow diagrams: scan → ETL → feature store → model → recommendation
-- [ ] Document all pipelines, schedules, dependencies, and failure handling
-- [ ] Prepare a live demo: data pipeline running end-to-end with real product data
-- [ ] Write the data engineering section of the final project report
-
-<br>
-
-### 👤 M2 — ML Engineer
-
-- [ ] Write **Model Cards** for all 4 ML models (recommendation, forecast, carbon, supplier scoring)
-- [ ] Prepare the Model Development section of the final report with comparison tables
-- [ ] Create benchmark: ML recommendations vs. random suggestion vs. human expert picks
-- [ ] Demo: scan a product → get carbon score → get restock recommendation — live on phone
-- [ ] Propose future improvements: reinforcement learning feedback loop, real-time retraining
-
-<br>
-
-### 👤 M3 — RAG Engineer
-
-- [ ] Write the **RAG Architecture Document** with dual-persona pipeline diagrams
-- [ ] Evaluate final chatbot performance against both evaluation datasets (consumer + supplier)
-- [ ] Demo: 5 live consumer questions + 5 live supplier questions answered by the chatbot
-- [ ] Document prompt engineering strategies for both personas
-- [ ] Write the NLP & RAG section of the final project report
-
-<br>
-
-### 👤 M4 — MLOps & Backend
-
-- [ ] Write the **MLOps Runbook**: step-by-step operational guide for the full production system
-- [ ] Prepare Cloud Architecture section of the final report with Azure cost estimates
-- [ ] Document all CI/CD pipelines, deployment steps, and rollback procedures
-- [ ] Create system reliability report: uptime, latency SLAs, incident logs during testing
-- [ ] Propose future roadmap: multi-country expansion, Arabic NLP fine-tuning, Oracle ERP native integration
-
-<br>
-
-### 👤 M5 — Frontend & XAI
-
-- [ ] Write the **Executive Summary** — 2-page non-technical business brief
-- [ ] Prepare the final **12-minute presentation deck** (max 15 slides, dual-user story)
-- [ ] Record a **4-minute demo video**: Consumer flow (scan → recommend) + Supplier flow (forecast → score)
-- [ ] Document team retrospective: what worked, what didn't, lessons learned
-- [ ] Submit all deliverables and tag the final GitHub release `v2.0.0`
-
-<br>
-
----
-
-## 📁 Repository Structure
-
-```
-ecoscan-pro/
-├── mobile/                        # React Native / Expo app
-│   ├── src/
-│   │   ├── app/                   # Expo Router screens
-│   │   │   ├── consumer/          # Consumer-side screens
-│   │   │   └── supplier/          # Supplier-side screens
-│   │   ├── components/            # Reusable UI components
-│   │   ├── services/              # API client, auth, ML service calls
-│   │   └── theme/                 # Colors, typography (dark forest aesthetic)
-│   └── package.json
-│
-├── backend/                       # Node.js / Express REST API (Port 4000)
-│   ├── src/
-│   │   ├── routes/                # Auth, scan, trends, recommendations, B2B
-│   │   ├── services/              # AI vision, key rotation, user routing
-│   │   └── middleware/            # JWT auth, user-type guard
-│   └── package.json
-│
-├── ml/                            # Python ML services
-│   ├── recommendation/            # Product recommendation model (FastAPI)
-│   ├── forecasting/               # Demand forecasting model (FastAPI)
-│   ├── carbon_scoring/            # Carbon footprint ML model (FastAPI)
-│   ├── supplier_scoring/          # Retailer/supplier scoring model (FastAPI)
-│   └── rag_pipeline/              # LangChain dual-persona RAG chatbot
-│
-├── agents/                        # AutoGen / LangGraph agentic pipeline
-│   ├── market_watcher.py
-│   ├── demand_forecaster.py
-│   ├── supplier_scout.py
-│   └── eco_report_writer.py
-│
-├── dashboard/                     # Streamlit B2B supplier dashboard
-│
-├── data/
-│   ├── raw/                       # Raw product, scan, and market data
-│   ├── processed/                 # Cleaned & feature-engineered datasets
-│   └── knowledge_base/            # RAG document corpus (consumer + supplier)
-│
-├── mlflow/                        # MLflow tracking configs
-├── infra/                         # Azure Bicep / ARM IaC templates
-├── tests/                         # Unit + integration tests (extends 18-test suite)
-├── notebooks/                     # EDA + experimentation notebooks
-├── docs/                          # Architecture diagrams, model cards
-├── .github/workflows/             # CI/CD pipelines
-├── docker-compose.yml
-├── requirements.txt               # Python ML dependencies
-└── README.md
-```
-
-<br>
-
----
-
-## 🚀 Quick Start
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/Yosef-Ibrahim/DEPI-Graduation-Project.git
-cd DEPI-Graduation-Project
-```
-
-**2. Start the Backend (Terminal 1)**
-
-```bash
-cd backend
-npm install
-cp .env.example .env
-# Fill in: JWT_SECRET, GEMINI_API_KEY, GROQ_API_KEY, DATABASE_URL
-npm run seed
-npm run dev
-```
-✅ Backend running at `http://localhost:4000`
-
-**3. Start the ML Services (Terminal 2)**
-
-```bash
-cd ml
-python -m venv .venv && .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn recommendation.main:app --port 8001 &
-uvicorn forecasting.main:app --port 8002 &
-uvicorn carbon_scoring.main:app --port 8003 &
-uvicorn supplier_scoring.main:app --port 8004
-```
-✅ ML APIs running at `http://localhost:800x`
-
-**4. Start the Mobile App (Terminal 3)**
-
-```bash
-cd mobile
-npm install
-# Update src/services/api.ts with your local IP
-npm start
-```
-Scan QR with **Expo Go** on your phone.
-
-**5. Start the B2B Dashboard (Terminal 4)**
-
-```bash
-cd dashboard
-pip install streamlit
-streamlit run app.py
-```
-✅ Dashboard at `http://localhost:8501`
-
-<br>
-
----
-
-## 📊 Expected Business Impact
-
-| Metric | Baseline | EcoScan Pro Target |
+| Layer | Path | Written by |
 |---|---|---|
-| Product Restock Decision Time | 1–2 hours (gut feeling) | < 2 minutes (AI recommendation) |
-| Demand Forecast Accuracy (MAPE) | No forecasting | < 12% MAPE across categories |
-| Carbon Score Coverage | Gemini AI only | 95% coverage via ML + API |
-| Supplier Query Resolution | 30–60 min search | < 30 seconds (RAG chatbot) |
-| Retailer Scoring | Manual / price-only | 7-KPI ML score with SHAP explanation |
-| Consumer Eco-Engagement | Passive scan | Active eco-coins + streaks + challenges |
+| Bronze | `abfss://bronze@machinestorge.dfs.core.windows.net/` | manual upload of the extracted zip |
+| Silver (cleaned) | `abfss://silver@machinestorge.dfs.core.windows.net/data_cleaned/<name>/` | Preprocessing, cell 37 |
+| Silver (integrated) | `abfss://silver@machinestorge.dfs.core.windows.net/data_integrated/sales_integrated/` | Integration, cell 11 |
+| Gold | **does not exist** | — |
 
-<br>
+All writes are `parquet` with `mode("overwrite")`. Bronze is only ever read.
+The storage account is `machinestorge`; the notebooks run on Databricks (Spark Connect, Python 3.12) and use
+`display()`, whose output is stored in the `.ipynb` as HTML tables — that is the evidence used in this review.
 
 ---
 
-## 🎨 Design Language
+## 4. Notebook 1 — `Data Preprocessing.ipynb`
 
-EcoScan Pro keeps the original **dark forest premium aesthetic**:
+### 4.1 What it does, cell by cell
 
-| Element | Value |
+| Cells | Step |
 |---|---|
-| **Background** | `#0d1f17` — deep forest night green |
-| **Accent** | `#e8c46a` — warm gold (coins, CTAs) |
-| **Tier A** | `#7fb069` — eco green (low carbon) |
-| **Tier B** | `#e8c46a` — amber (medium carbon) |
-| **Tier C** | `#d9764a` — terracotta (high carbon) |
-| **Typography** | Playfair Display — premium serif |
+| 4–10 | Read `train.csv`, print schema, row count, a full profiling aggregation, distinct `id`s, sales percentiles, IQR bounds, negative-sales statistics |
+| 12–14 | Read `items.csv`; profile rows, distinct items, nulls, `perishable` range; check `perishable ∈ {0,1}` |
+| 16–19 | Read `stores.csv`; profile nulls; check `type ∈ {A..E}`; left-anti joins prove every sales row has a known store and item |
+| 21–23 | Read `transactions.csv`; profile nulls/min; check duplicate `(date, store_nbr)` |
+| 25–30 | Read `oil.csv`; profile nulls/price range; check duplicate dates; **impute nulls**; verify 0 nulls remain |
+| 33–36 | Read `holidays_events.csv`; profile nulls/types/locales; validate `type`/`locale` domains; compare date ranges across datasets |
+| 37 | Write all six datasets to `silver/data_cleaned/` as parquet |
 
-The B2B supplier dashboard uses the same color palette for brand consistency.
+### 4.2 Actual profiling results
 
-<br>
+**train.csv**
 
----
+| Metric | Value |
+|---|---|
+| rows | 125,497,040 |
+| columns | 6 (`id, date, store_nbr, item_nbr, unit_sales, onpromotion`) |
+| date range | 2013-01-01 → 2017-08-15 |
+| unit_sales min / max | −15,372 / 89,440 |
+| unit_sales mean / std | 8.5549 / 23.6052 |
+| negative sales | 7,795 rows (mean −18.42, min −15,372, max −0.002) |
+| zero sales | 0 |
+| positive sales | 125,489,245 |
+| onpromotion True / False | 7,810,622 / 96,028,767 |
+| onpromotion null | 21,657,651 (17.26 %) |
+| distinct stores / items (approx.) | 54 / 3,877 |
+| distinct `id` | 125,497,040 (= row count) |
+| nulls in other columns | 0 |
 
-## 🔒 Environment Variables
+**Percentiles of `unit_sales`** (p25, p50, p75, p95, p99) = **2, 4, 9, 29, 71**
+→ IQR bounds computed as `q1=2`, `q3=9`, `IQR=7`, lower **−8.5**, upper **19.5**.
 
-```env
-# backend/.env
-PORT=4000
-JWT_SECRET=replace_with_long_random_string
-GEMINI_API_KEY=AIzaSy...
-GROQ_API_KEY=gsk_...
-DATABASE_URL=postgresql://...
+**Dimension tables**
 
-# ml/.env
-AZURE_ML_ENDPOINT=...
-OPENAI_API_KEY=sk-...
-MLFLOW_TRACKING_URI=...
-```
-
-> ⚠️ **Never commit `.env` files.** Copy from `.env.example` and fill in locally.
-
-<br>
-
----
-
-## 👥 Team Members
-
-| Name | Role | GitHub |
+| Table | Rows | Findings |
 |---|---|---|
-| TBD | Data Engineer | — |
-| TBD | ML Engineer | — |
-| TBD | RAG Engineer | — |
-| TBD | MLOps & Backend | — |
-| TBD | Frontend & XAI | — |
+| items | 4,100 | unique `item_nbr`, no nulls, `perishable ∈ {0,1}` |
+| stores | 54 | unique `store_nbr`, no nulls, 22 city/state pairs, `type ∈ {A..E}` |
+| transactions | 83,488 | no nulls, min `transactions` = 5, **no duplicate `(date, store_nbr)`** |
+| oil | 1,218 | **43 null prices**, min 26.19, max 110.62, no non-positive prices, no duplicate dates → 0 nulls after imputation |
+| holidays | 350 | no nulls, 6 `type` values, 3 `locale` values |
 
-<br>
+**Referential integrity:** `train ⋈ items` and `train ⋈ stores` anti-joins both returned **0** rows — every sale
+points at a known item and a known store.
+
+### 4.3 Decisions and the evidence behind them
+
+| Decision | Why — evidence from the original data | Cell |
+|---|---|---|
+| Read every CSV with `header=true, inferSchema=true` | all eight files are headered CSVs; inference produced the expected types (`date`, `double`, `boolean`) | 4, 12, 16, 21, 25, 33 |
+| Keep bronze immutable; write only to silver | bronze is the only copy of the 5 GB source | 37 |
+| **Impute oil with forward-fill, then backward-fill** | 43/1,218 prices are null (3.5 %) because the oil series has no weekend/holiday quotes; the feature is joined on `date`, so 43 nulls would spread into 125.5 M sales rows. Forward-fill keeps the last known price (no invented trend); backward-fill only covers the leading null `2013-01-01`, which the integration preview confirms becomes 93.14 (the 2013-01-02 price). | 30 |
+| **Do not drop negative sales** | 7,795 rows (0.006 %) with mean −18.42 — these are product returns, a real business signal; deleting them would bias the target upward. The decision on how to treat them was left open (see §8). | 10 |
+| **Do not filter outliers** | p99 = 71 but max = 89,440; the IQR upper bound 19.5 would cut far more than the tail (mean is 8.55). No clipping rule was applied; the bounds were printed only. | 8–9 |
+| No imputation for items/stores/transactions/holidays | every profile reports 0 nulls | 13, 17, 22, 26, 34 |
+| Leave `onpromotion` nulls untouched | 21.66 M nulls (17.26 %) sit in the first part of 2013 — a genuine “promotion data was not recorded yet” block, not a random gap; no rule was chosen. | 6 |
+| No dedupe on train | `id` is unique (125,497,040 distinct = row count) so there are no exact duplicate rows; a duplicate `(date, store, item)` check was never run. | 6–7 |
+| Name the output folder `data_cleaned` | it is a typed parquet copy of bronze plus the oil fix — **no other cleaning is applied** | 37 |
+
+### 4.4 Why this section is **Incomplete**
+
+The notebook **profiles** the data thoroughly but only **changes one thing** (oil). Not done:
+
+* negative `unit_sales` (returns) — no rule (clip to 0 / keep / separate flag);
+* `onpromotion` nulls (17.26 %) — no imputation and no `onpromotion_missing` flag;
+* outlier treatment — IQR bounds computed, never applied;
+* duplicate `(date, store_nbr, item_nbr)` check on `train`;
+* no cast/cleanup of `id` (a 125 M-row surrogate key that must not reach the model);
+* no validation that the six “cleaned” datasets are row-for-row identical to bronze (except oil).
 
 ---
 
-## 📜 License
+## 5. Notebook 2 — `Data Integation.ipynb`
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+### 5.1 What it does
 
-<br>
+1. Reads the six parquet datasets from `silver/data_cleaned/`.
+2. `train ⋈ items` on `item_nbr` (broadcast, left) → `⋈ stores` on `store_nbr` (broadcast, left).
+3. Adds calendar columns: `year, quarter, month, day, day_of_week, week_of_year, is_weekend`.
+4. Inspects `holidays.locale/locale_name` against `stores.city/state` to design the mapping.
+5. Builds per-store holiday rows (Local → city, Regional → state, National → all stores), excluding
+   `transferred = True`.
+6. Aggregates them into nine 0/1 flags per `(date, store_nbr)` and left-joins with `fillna(0)`.
+7. Left-joins `oil` on `date`, then `transactions` on `(date, store_nbr)`.
+8. Writes `silver/data_integrated/sales_integrated`.
+
+### 5.2 Decisions and the evidence behind them
+
+| Decision | Why — evidence from the original data | Cell |
+|---|---|---|
+| **Left joins** onto the sales fact table | the anti-joins in Preprocessing proved every sale has a matching item/store (0 orphans), so a left join cannot drop sales; using inner joins would silently lose rows if a dimension were incomplete | 2 |
+| **Broadcast** the dimension tables | items = 4,100 rows (101 KB), stores = 54 rows (1.4 KB), oil = 1,218 rows, transactions = 83,488 rows, vs 125,497,040 fact rows — broadcasting avoids shuffling the fact table | 2, 5, 9, 10 |
+| Derive calendar features from `date` | the raw fact table has no calendar columns and the grain is one row per store/item/day; retail demand is weekly and seasonal | 3 |
+| `is_weekend = day_of_week ∈ {1,7}` | Spark’s `dayofweek` starts at Sunday = 1, so Sunday and Saturday are the weekend | 3 |
+| Map holidays through `locale` | `holidays_events.csv` has no `store_nbr`; only `locale` + `locale_name`, so Local must be matched to `stores.city`, Regional to `stores.state`, National to every store (`locale_name = 'Ecuador'`) | 4–5 |
+| **Exclude `transferred = True`** | a transferred holiday was moved by the government; the original date is a normal working day, so keeping it would label a normal day as a holiday. The celebration stays on the `type = Transfer` row, which is captured by `is_transfer`. | 5 |
+| Inner joins for Local/Regional | only holiday rows whose city/state actually hosts a store are usable; the 19 local cities and 4 regional states are all present in `stores` | 5 |
+| Aggregate flags with `max()` | several holiday rows can land on the same `(date, store)`; max collapses them to one 0/1 value. The duplicate check on `(date, store)` returned an empty table. | 6, 8 |
+| `fillna(0)` on the nine flags | no holiday row for a store-day means “not a holiday”, not “unknown” | 7 |
+| Join oil on `date` | daily macro series; Ecuador is oil-dependent, so the price is a demand driver | 9 |
+| Join transactions on `(date, store_nbr)` | the table is store-day grain; the join spreads the store traffic down to every item row | 10 |
+| Keep `id` | it is the Kaggle row key; it must be dropped before training | 2 |
+
+### 5.3 Verified output
+
+The preview after every join shows the expected columns and values, e.g. store 25 / item 103665 / 2013-01-01:
+`unit_sales = 7.0`, `onpromotion = null`, `family = BREAD/BAKERY`, `city = Salinas`, `state = Santa Elena`,
+`is_national_holiday = 1` (New Year), `dcoilwtico = 93.14` (back-filled from 2013-01-02), `transactions = 770`.
+That row confirms the holiday mapping, the oil imputation and the transactions join all work end to end.
+
+### 5.4 Gaps in this step
+
+* **No row-count validation after the joins** — fan-out is not measured. Duplicate `(date, store, item)` rows in
+  `train` would multiply rows silently.
+* `onpromotion` is still `boolean` with 17.26 % nulls.
+* `id` is still in the table.
+* City/state matching is exact string equality (case-sensitive); any spelling mismatch would drop a holiday.
+* Local holidays whose city has no store are dropped by the inner join (expected, but undocumented in the notebook).
+* `transactions` is joined for the whole history — it is **not available for the Kaggle test window**, so it must
+  only be used in lagged form (which the next notebook does).
 
 ---
 
-<div align="center">
+## 6. Notebook 3 — `Prepared Data(Machine) (1).ipynb`
 
-Built with ❤️ as a **Microsoft Machine Learning DEPI Graduation Project**
+### 6.1 Feature engineering (cells 4–11)
 
-*EcoScan Pro — Where Sustainability Meets Marketplace Intelligence*
+| Feature group | Definition | Why |
+|---|---|---|
+| `lag_1, lag_7, lag_14` | the same store/item sale shifted 1, 7 and 14 days (`date_add(date, k)` then join back) | grocery demand has a weekday cycle (7) and a promotion cycle (≈14); `lag_1` captures short-term momentum |
+| `rolling_mean_7/14`, `rolling_max_7/14`, `rolling_std_7/14` | window `rangeBetween(−7d, −1d)` / `(−14d, −1d)` **excluding the current day** | level, peak demand and volatility of the recent history, with no same-day leakage |
+| `transactions_lag_1/7`, `transactions_rolling_mean_7/14` | the same windows on the store-day transaction count | store traffic is a leading indicator of item sales; lagged because same-day traffic is unknown at forecast time |
+| `oil_lag_1/7`, `oil_rolling_mean_7/14` | the same windows on the daily oil price | macro driver of consumer spending; lagged for the same reason |
 
-🌱 **Green choices. Smart commerce. Powered by AI.**
+**Correctness check.** The printed series for store 16 / item 208384 / 2014-07-02 → 2014-07-16 shows
+`lag_1` on 07-03 = 5 = `unit_sales` on 07-02, `lag_7` on 07-16 = 7 = `unit_sales` on 07-09,
+`lag_14` on 07-16 = 2 = `unit_sales` on 07-02. The shift direction is **correct** (past only).
 
-</div>
+**Sparse-series behaviour (important).** Because `train.csv` has **no zero-sales rows**, a lag is null whenever
+the previous day has no row for that store/item. The preview shows this directly: for store 1 / item 157956 on
+2013-01-08, `lag_1`, `lag_7`, `lag_14` and all rolling statistics are null. So “no row” currently becomes “null”,
+not “0 sales”.
+
+### 6.2 Feature relevance (cell 14–15) — section 7.1
+
+Features were grouped into eight business groups (Product, Store, Calendar, Holiday, Promotion, Historical Sales,
+Historical Transactions, Historical Oil), then each numeric feature was correlated with `unit_sales` on a **1 %
+sample** (`seed = 42`, ≈1.25 M rows), with booleans cast to integer.
+
+**Actual correlation results (Pearson, |r| descending):**
+
+| Feature | r |
+|---|---|
+| rolling_mean_14 | 0.6815 |
+| rolling_mean_7 | 0.6527 |
+| lag_7 | 0.5259 |
+| lag_1 | 0.5187 |
+| lag_14 | 0.5106 |
+| rolling_max_7 | 0.4989 |
+| rolling_max_14 | 0.4610 |
+| rolling_std_7 | 0.4270 |
+| rolling_std_14 | 0.4224 |
+| transactions_lag_7 | 0.1595 |
+| transactions_lag_1 | 0.1514 |
+| transactions_rolling_mean_14 | 0.1486 |
+| transactions_rolling_mean_7 | 0.1462 |
+| perishable | 0.0643 |
+| onpromotion | 0.0598 |
+| is_weekend | 0.0531 |
+| oil_rolling_mean_7 | −0.0384 |
+| oil_rolling_mean_14 | −0.0364 |
+| oil_lag_7 | −0.0353 |
+| oil_lag_1 | −0.0348 |
+| year | −0.0166 |
+| is_additional | 0.0154 |
+| day_of_week | −0.0145 |
+| day | −0.0135 |
+| quarter / month | ≈0.0091 |
+| week_of_year | 0.0063 |
+| is_holiday / is_work_day / is_event | ≈0.005 |
+| is_national_holiday / is_bridge / is_local_holiday / is_transfer | ≤0.0033 |
+| is_regional_holiday | −0.0014 |
+
+**Interpretation**
+
+* History dominates: the two rolling means and the three lags carry almost all the linear signal.
+* Store traffic (`transactions_*`) is a weak but consistent secondary signal (r ≈ 0.15).
+* `perishable` and `onpromotion` are almost flat (r ≈ 0.06). For `onpromotion` this is partly an artefact:
+  17.26 % of rows are null (excluded pairwise) and the promotion lift varies strongly by item/family, so a single
+  global Pearson coefficient understates it.
+* Oil is very weak (r ≈ −0.04), consistent with a macro effect diluted across 4,100 items.
+* Holiday flags and calendar components are ≈0 individually — expected, since their effect is concentrated on a
+  handful of dates and the linear coefficient averages over the whole year.
+
+**Caveats**
+
+* Pearson only measures **linear** association; tree models can exploit non-linear and interaction effects that
+  this table cannot see.
+* Only numeric features were tested — `family`, `city`, `state`, `type` and `class` were never assessed.
+* A 1 % sample gives approximate coefficients; no confidence intervals were computed.
+* This is **relevance**, not **importance**: it is a univariate screen, and it does not account for
+  multicollinearity (the lags and rolling means are strongly correlated with each other).
+* The result table is stored as an HTML cell output, so it is reproducible only by re-running the notebook.
+
+### 6.3 What is missing from this notebook
+
+The notebook stops at cell 16 (an empty cell) right after the correlation table. There is no feature importance,
+no selection, no leakage audit, no frozen feature list/target, no encoding, no gold write and no model.
+
+---
+
+## 7. Progress review against the checklist
+
+Legend: ✅ **Verified** = implemented in the notebooks and confirmed against their outputs ·
+⚠️ **Incomplete** = partially implemented, with the missing part named ·
+⬜ **Not done** = no implementation found.
+
+### Section 1 — Azure Infrastructure Setup — ✅ Verified
+
+Evidence: ADLS Gen2 storage account `machinestorge` with `bronze` and `silver` containers, accessed over `abfss://`
+from Databricks; parquet writes on both layers.
+Scope note: there is **no `gold` container/path anywhere** in the notebooks (that belongs to Section 9), and no
+Key Vault / ML workspace evidence in these files.
+
+### Section 2 — Data Collection — ✅ Verified
+
+Evidence: the bronze listing returns the 8 Favorita files (train, test, sample_submission, items, stores,
+transactions, oil, holidays_events).
+
+### Section 3 — Data Profiling — ✅ Verified
+
+Evidence: row counts, schema, nulls per column, distinct keys, percentiles, negative/zero/positive splits,
+referential-integrity anti-joins, duplicate checks on transactions/oil/holiday, and cross-dataset date ranges —
+all with stored results (see §4.2).
+
+### Section 4 — Data Preprocessing — ⚠️ Incomplete
+
+Verified parts: type inference, null profiling, referential integrity, duplicate checks on the side tables,
+oil imputation with post-check (0 nulls), and the silver write.
+Missing exactly:
+* no rule for the 7,795 negative `unit_sales` (returns);
+* no handling of the 21,657,651 null `onpromotion` values (17.26 %) and no missing-flag;
+* IQR bounds computed (−8.5 / 19.5) but **never applied** — outliers untouched;
+* no duplicate `(date, store_nbr, item_nbr)` check on `train`;
+* no removal of the `id` surrogate key;
+* `data_cleaned/` contains an unchanged copy of train/items/stores/transactions/holidays (only oil differs), so the
+  folder name overstates the work.
+
+### Section 5 — Data Integration — ✅ Verified
+
+Evidence: items → stores → holiday flags → oil → transactions joins are implemented, the holiday mapping is
+locale-aware, transferred holidays are excluded, and the previews confirm correct values.
+Minor gaps: no post-join row-count assertion and no explicit fan-out check.
+
+### Section 6 — Feature Engineering — ✅ Verified
+
+Evidence: `lag_1/7/14`, rolling mean/max/std over 7 and 14 days with a strictly backward window,
+transaction features (lag + rolling) and oil features (lag + rolling); lag correctness verified on a real
+store/item series (see §6.1).
+Gaps (carried into Section 7): sparse-series lags/rolling are null rather than 0, and no feature-store/gold write.
+
+### Section 7 — Feature Selection
+
+| Item | Status | Detail |
+|---|---|---|
+| Analyze Feature Relevance | ✅ Verified | 8 feature groups + Pearson correlation against `unit_sales` on a 1 % sample; results stored (rolling_mean_14 = 0.68 … is_regional_holiday = −0.001). Caveats: numeric features only, 1 % sample, linear only. |
+| Analyze Feature Importance | ⬜ Not Done | No mutual information, permutation importance, SHAP or model-based importance. |
+| Select Relevant Features | ⬜ Not Done | No threshold, no drop list, no final column set. |
+| Prevent Data Leakage | ⬜ Not Done | The lag/rolling windows are leakage-safe by construction (backward-only), but there is no formal audit, no split and no check that every feature is known at prediction time. |
+| Define Final ML Features & Target (`unit_sales`) | ⬜ Not Done | Only a `target_column = "unit_sales"` variable exists; the feature list is not frozen and transformations (log1p, clipping) are not defined. |
+
+### Section 8 — Categorical Encoding — ⬜ Not Done
+
+Current state: `family`, `city`, `state`, `type`, `class`, `cluster` are still strings/ints as loaded;
+`onpromotion` is boolean; the nine holiday flags are integers.
+* Handle Categorical Features — ⬜
+* Handle Boolean Features & Missing Values — ⬜ (`onpromotion` stays boolean with nulls)
+* Analyze Outliers — ⬜ (bounds computed in preprocessing, never acted on)
+* Choose Encoding Method (One-Hot / Label / Target) — ⬜
+* Apply Categorical Encoding — ⬜
+* Verify Encoded Features — ⬜
+
+### Section 9 — Gold Layer — ⬜ Not Done
+
+* Prepare ML-Ready Dataset — ⬜ (feature table exists only in memory / parquet under `silver/data_integrated`);
+* Validate Final Dataset — ⬜ (no null/dtype/cardinality/leakage report);
+* Save Final Dataset in Gold — ⬜ (no gold container or path exists).
+
+### Section 10 — Machine Learning — ⬜ Not Done
+
+* Chronological Train/Validation/Test Split — ⬜
+* Baseline Model — ⬜
+* Train Forecasting Models — ⬜
+* Hyperparameter Tuning — ⬜
+* Evaluation & Comparison — ⬜
+* Error Analysis — ⬜
+* Select & Save Best Model — ⬜
+
+### Section 11 — RAG & Model Integration — ⬜ Not Done
+
+### Section 12 — Final Delivery — ⬜ Not Done
+
+---
+
+## 8. Known issues / technical debt
+
+1. **Sparse-series nulls.** `train.csv` has no zero-sales rows, so `lag_*` and `rolling_*` are null whenever the
+   previous days had no row. The preview shows a row with every history feature null. Modelling needs an explicit
+   policy (reindex to a dense grid, fill with 0, or forward-fill per store/item).
+2. **`onpromotion` nulls (17.26 %).** Left as null; a model will either drop 17 % of rows or need imputation plus a
+   `onpromotion_missing` flag.
+3. **Returns.** 7,795 negative sales flow into every lag and rolling mean; the target itself must be handled before
+   using a log metric.
+4. **No split yet, but features were computed on the full history.** The windows are backward-only, so no future
+   value leaks; however, a chronological split and a leakage audit are still required before training.
+5. **No post-join validation.** A duplicate `(date, store, item)` in `train` would silently multiply rows in the
+   lag joins.
+6. **`transactions` is train-only.** It is a valid lagged feature for training/validation but unavailable for the
+   Kaggle test window.
+7. **`id` is still in the table** (125 M-row surrogate key) and must be dropped.
+8. **`data_cleaned/` naming** — the folder holds an unchanged copy of most datasets; only oil was changed.
+9. **`class` is stored as an integer** but is a categorical code (337 levels) — it must not be treated as a
+   continuous feature.
+10. **Correlation table is a univariate, sample-based screen** — not a substitute for feature importance.
+
+---
+
+## 9. Next Steps (prioritised)
+
+### P0 — finish preprocessing and freeze the dataset (blocks everything else)
+
+1. **Decide and implement the returns rule.** Recommended: clip `unit_sales` at 0 for training and add an
+   `is_return` flag, documenting the 7,795 affected rows.
+2. **Handle `onpromotion` nulls.** Impute by item/store promotion history or default to False **plus** an
+   `onpromotion_unknown` flag; verify the null share drops from 17.26 % to 0.
+3. **Treat outliers.** Apply the already-computed IQR bound or a p99.9 cap; store the row counts removed.
+4. **Check duplicates** on `(date, store_nbr, item_nbr)` in `train` and drop them if any exist.
+5. **Fix the sparse-series problem**: build a dense `(store × item × date)` grid or explicitly fill missing history
+   with 0 and add an `has_history` flag; re-verify the lag example (store 16 / item 208384).
+6. **Chronological split**: train 2013-01-01 → 2017-03-31, validation 2017-04-01 → 2017-06-30, holdout
+   2017-07-01 → 2017-08-15; use `test.csv` (2017-08-16 → 2017-08-31) as the final submission set. No shuffling.
+7. **Leakage audit**: assert every feature timestamp < target date; drop same-day `transactions` from the test
+   path.
+
+### P1 — feature selection, encoding and the gold layer
+
+8. **Analyze feature importance** with a tree model / permutation importance / SHAP on the validation window and
+   replace the univariate screen with a model-based ranking.
+9. **Select the final feature set** (also test the categorical features that the correlation step skipped).
+10. **Define the final target**: `log1p(unit_sales)` for training, **NWRMSLE** for evaluation, with the competition
+    weight 1.25 for `perishable = 1` and 1.0 otherwise.
+11. **Encode categoricals**: one-hot for `type` (5), `city` (22), `state` (16), `cluster` (17); label/target
+    encoding for `family` (33) and `class` (337) depending on the chosen model; cast booleans to `int8`.
+12. **Verify encoded features**: no nulls, correct dtypes, expected cardinality, and no constant columns.
+13. **Write the gold dataset** (`gold/ml_ready/`, partitioned by year/month) with a validation report (row counts,
+    null %, target distribution, split boundaries) and a frozen schema version.
+
+### P2 — modelling
+
+14. **Baselines**: last-value (`lag_1`) and seasonal naive (`lag_7`) scored with NWRMSLE on the validation window.
+15. **Train LightGBM/XGBoost** on `log1p(unit_sales)` with perishable sample weights and early stopping.
+16. **Hyperparameter tuning** (Optuna) against the validation window.
+17. **Evaluation & comparison** table (NWRMSLE / RMSE / MAE per model and per family), then **error analysis**
+    by family, store, promotion status and holiday.
+18. **Save the best model** and its feature importance; retrain on train + validation for the final 15-day forecast
+    on `test.csv` and produce a submission.
+
+### P3 — RAG and delivery
+
+19. Build the RAG knowledge base (product families, stores, holidays/events, forecast outputs) and the retrieval
+    layer.
+20. Integrate the forecasting model into the RAG assistant (tool/function call returning forecasts on demand).
+21. Final delivery: architecture document, model card, dashboard, and the presentation.
+
+---
+
+## 10. How to reproduce
+
+1. Upload `favorita-grocery-sales-forecasting1.zip` from the Drive “Data” folder, extract it, and copy the eight
+   CSVs into `abfss://bronze@machinestorge.dfs.core.windows.net/`.
+2. Run `Data Preprocessing.ipynb` → writes `silver/data_cleaned/` (train, items, stores, transactions, oil, holidays).
+3. Run `Data Integation.ipynb` → writes `silver/data_integrated/sales_integrated/`.
+4. Run `Prepared Data(Machine) (1).ipynb` → builds the lag/rolling/transaction/oil features and prints the
+   correlation table.
+5. The result tables (row counts, percentiles, correlation coefficients) are embedded as HTML outputs in the
+   `.ipynb` files, so the numbers in this document can be re-checked without re-running the cluster.
