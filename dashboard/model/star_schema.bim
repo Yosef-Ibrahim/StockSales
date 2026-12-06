@@ -1,0 +1,473 @@
+{
+  "name": "ProcureIQ",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_nbr",
+            "dataType": "int64",
+            "sourceColumn": "store_nbr",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "item_nbr",
+            "dataType": "int64",
+            "sourceColumn": "item_nbr",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_sales",
+            "dataType": "double",
+            "sourceColumn": "unit_sales",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "onpromotion",
+            "dataType": "boolean",
+            "sourceColumn": "onpromotion",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:/Self Study programming/DEPI/graduation project/dashboard/data/sales.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"date\", type date}, {\"store_nbr\", Int64.Type}, {\"item_nbr\", Int64.Type}, {\"unit_sales\", type number}}),\n    Flags = Table.TransformColumns(Typed, {{\"onpromotion\", each if Text.Trim(Text.From(_)) = \"\" then null else List.Contains({\"true\", \"1\", \"yes\"}, Text.Lower(Text.Trim(Text.From(_)))), type logical}})",
+                "in",
+                "    Flags"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net Units",
+            "expression": "SUM ( Sales[unit_sales] )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Promo Units",
+            "expression": "CALCULATE ( [Net Units], Sales[onpromotion] = TRUE )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Promo Share %",
+            "expression": "DIVIDE ( [Promo Units], [Net Units] )",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Average Unit Sales",
+            "expression": "AVERAGE ( Sales[unit_sales] )",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Units per Transaction",
+            "expression": "DIVIDE ( [Net Units], [Total Transactions] )",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Net Units YoY %",
+            "expression": "VAR CurrentUnits = [Net Units]\nVAR PreviousUnits = CALCULATE ( [Net Units], SAMEPERIODLASTYEAR ( DimDate[Date] ) )\nRETURN DIVIDE ( CurrentUnits - PreviousUnits, PreviousUnits )",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "Items",
+        "columns": [
+          {
+            "name": "item_nbr",
+            "dataType": "int64",
+            "sourceColumn": "item_nbr",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "family",
+            "dataType": "string",
+            "sourceColumn": "family",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "class",
+            "dataType": "int64",
+            "sourceColumn": "class",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "perishable",
+            "dataType": "int64",
+            "sourceColumn": "perishable",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Items",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:/Self Study programming/DEPI/graduation project/dashboard/data/items.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"item_nbr\", Int64.Type}, {\"family\", type text}, {\"class\", Int64.Type}, {\"perishable\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stores",
+        "columns": [
+          {
+            "name": "store_nbr",
+            "dataType": "int64",
+            "sourceColumn": "store_nbr",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cluster",
+            "dataType": "int64",
+            "sourceColumn": "cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stores",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:/Self Study programming/DEPI/graduation project/dashboard/data/stores.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"store_nbr\", Int64.Type}, {\"city\", type text}, {\"state\", type text}, {\"type\", type text}, {\"cluster\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Transactions",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_nbr",
+            "dataType": "int64",
+            "sourceColumn": "store_nbr",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "transactions",
+            "dataType": "int64",
+            "sourceColumn": "transactions",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Transactions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:/Self Study programming/DEPI/graduation project/dashboard/data/transactions.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"date\", type date}, {\"store_nbr\", Int64.Type}, {\"transactions\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Transactions",
+            "expression": "SUM ( Transactions[transactions] )",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Oil",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dcoilwtico",
+            "dataType": "double",
+            "sourceColumn": "dcoilwtico",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Oil",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:/Self Study programming/DEPI/graduation project/dashboard/data/oil.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"date\", type date}, {\"dcoilwtico\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Holidays",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "locale",
+            "dataType": "string",
+            "sourceColumn": "locale",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "locale_name",
+            "dataType": "string",
+            "sourceColumn": "locale_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "description",
+            "dataType": "string",
+            "sourceColumn": "description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "transferred",
+            "dataType": "boolean",
+            "sourceColumn": "transferred",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Holidays",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:/Self Study programming/DEPI/graduation project/dashboard/data/holidays.csv\"), [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"date\", type date}, {\"type\", type text}, {\"locale\", type text}, {\"locale_name\", type text}, {\"description\", type text}}),\n    Flags = Table.TransformColumns(Typed, {{\"transferred\", each if Text.Trim(Text.From(_)) = \"\" then null else List.Contains({\"true\", \"1\", \"yes\"}, Text.Lower(Text.Trim(Text.From(_)))), type logical}})",
+                "in",
+                "    Flags"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "[Date]",
+            "type": "calculatedTableColumn",
+            "formatString": "Short Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "[Year]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "[Quarter]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none",
+            "formatString": "\"Q\"0"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "[Month]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Name",
+            "dataType": "string",
+            "sourceColumn": "[Month Name]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none",
+            "sortByColumn": "Month"
+          },
+          {
+            "name": "Day Of Week",
+            "dataType": "int64",
+            "sourceColumn": "[Day Of Week]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Day Name",
+            "dataType": "string",
+            "sourceColumn": "[Day Name]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none",
+            "sortByColumn": "Day Of Week"
+          },
+          {
+            "name": "Week Of Year",
+            "dataType": "int64",
+            "sourceColumn": "[Week Of Year]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year Month",
+            "dataType": "int64",
+            "sourceColumn": "[Year Month]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Is Weekend",
+            "dataType": "boolean",
+            "sourceColumn": "[Is Weekend]",
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "ADDCOLUMNS (\n    CALENDAR ( DATE ( 2013, 1, 1 ), DATE ( 2017, 8, 31 ) ),\n    \"Year\", YEAR ( [Date] ),\n    \"Quarter\", QUARTER ( [Date] ),\n    \"Month\", MONTH ( [Date] ),\n    \"Month Name\", FORMAT ( [Date], \"MMM\" ),\n    \"Day Of Week\", WEEKDAY ( [Date], 2 ),\n    \"Day Name\", FORMAT ( [Date], \"DDD\" ),\n    \"Week Of Year\", WEEKNUM ( [Date], 2 ),\n    \"Year Month\", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),\n    \"Is Weekend\", WEEKDAY ( [Date], 2 ) >= 6\n)"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Sales_Items",
+        "fromTable": "Sales",
+        "fromColumn": "item_nbr",
+        "toTable": "Items",
+        "toColumn": "item_nbr",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Sales_Stores",
+        "fromTable": "Sales",
+        "fromColumn": "store_nbr",
+        "toTable": "Stores",
+        "toColumn": "store_nbr",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Sales_DimDate",
+        "fromTable": "Sales",
+        "fromColumn": "date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Transactions_Stores",
+        "fromTable": "Transactions",
+        "fromColumn": "store_nbr",
+        "toTable": "Stores",
+        "toColumn": "store_nbr",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Transactions_DimDate",
+        "fromTable": "Transactions",
+        "fromColumn": "date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Oil_DimDate",
+        "fromTable": "Oil",
+        "fromColumn": "date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Holidays_DimDate",
+        "fromTable": "Holidays",
+        "fromColumn": "date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+let
+    Source = Csv.Document(File.Contents("D:/Self Study programming/DEPI/graduation project/dashboard/exports/Table.csv"), [Delimiter = ",", Encoding = 65001]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+    Typed = Table.TransformColumnTypes(Promoted, {{"ID", Int64.Type}, {"ModelID", Int64.Type}, {"Name", type text}, {"DataCategory", type text}, {"Description", type text}, {"IsHidden", type text}, {"TableStorageID", Int64.Type}, {"ModifiedTime", type text}, {"StructureModifiedTime", type text}, {"SystemFlags", type text}, {"ShowAsVariationsOnly", type text}, {"IsPrivate", type text}, {"DefaultDetailRowsDefinitionID", Int64.Type}, {"AlternateSourcePrecedence", type text}, {"RefreshPolicyID", Int64.Type}, {"CalculationGroupID", Int64.Type}, {"ExcludeFromModelRefresh", type text}, {"LineageTag", type text}, {"SourceLineageTag", type text}, {"SystemManaged", type text}, {"ExcludeFromAutomaticAggregations", type text}, {"DirectLakeIndexingBehavior", type text}})
+in
+    Typed

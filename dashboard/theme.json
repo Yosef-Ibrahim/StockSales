@@ -1,0 +1,70 @@
+{
+  "name": "ProcureIQ Dark",
+  "dataColors": [
+    "#35E0A1",
+    "#FFC53D",
+    "#FF5D8F",
+    "#5B3DF0",
+    "#0FB5A0",
+    "#8FB3FF",
+    "#FF9F43",
+    "#C9D3F5"
+  ],
+  "background": "#07101F",
+  "foreground": "#E8ECFF",
+  "tableAccent": "#35E0A1",
+  "good": "#35E0A1",
+  "neutral": "#FFC53D",
+  "bad": "#FF5D8F",
+  "maximum": "#35E0A1",
+  "center": "#FFC53D",
+  "minimum": "#FF5D8F",
+  "textClasses": {
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 30, "color": "#E8ECFF" },
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#E8ECFF" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#E8ECFF" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#93A1CC" }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#07101F" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#07101F" } }, "transparency": 0 }]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#0F1730" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#1C2740" } }, "radius": 8 }],
+        "visualHeader": [{ "show": false }],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#E8ECFF" } },
+            "background": { "solid": { "color": "#0F1730" } },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#93A1CC" } }, "fontSize": 10 }],
+        "categoryLabels": [{ "show": true, "color": { "solid": { "color": "#93A1CC" } } }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{ "show": true, "fontColor": { "solid": { "color": "#93A1CC" } } }],
+        "items": [{ "fontColor": { "solid": { "color": "#E8ECFF" } }, "background": { "solid": { "color": "#12182B" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [{ "gridVertical": false, "gridHorizontal": true, "gridHorizontalColor": { "solid": { "color": "#1C2740" } } }]
+      }
+    }
+  }
+}

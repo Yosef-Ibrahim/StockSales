@@ -1,0 +1,11 @@
+store_nbr,city,state,type,cluster
+9,Quito,Pichincha,B,6
+11,Cayambe,Pichincha,B,6
+16,Santo Domingo,Santo Domingo de los Tsachilas,C,3
+24,Guayaquil,Guayas,D,1
+25,Salinas,Santa Elena,D,1
+28,Guayaquil,Guayas,E,10
+29,Guayaquil,Guayas,E,10
+30,Guayaquil,Guayas,C,3
+44,Quito,Pichincha,A,5
+45,Quito,Pichincha,A,11

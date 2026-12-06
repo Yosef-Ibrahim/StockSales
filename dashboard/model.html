@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موديل بيانات Dashboard.pbix</title>
+<style>
+  :root {
+    --bg:#0f1524; --panel:#161f33; --panel-2:#1b2740; --line:#26334d;
+    --text:#e8eefc; --muted:#93a3c0; --accent:#4f8cff; --accent-2:#23d3a6;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:"Segoe UI","Tahoma",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:1240px; margin:0 auto; padding:32px 20px 64px; }
+  header.page { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:28px; }
+  header.page h1 { margin:0 0 6px; font-size:28px; }
+  header.page p { margin:0; color:var(--muted); font-size:14px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:22px 0 34px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .stat b { display:block; font-size:26px; font-weight:700; }
+  .stat span { color:var(--muted); font-size:13px; }
+  h2 { font-size:18px; margin:34px 0 12px; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; width:6px; height:18px; border-radius:3px; background:var(--accent); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; overflow:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; position:sticky; top:0; background:var(--panel); }
+  tr:last-child td { border-bottom:none; }
+  code { font-family:"Cascadia Code",Consolas,monospace; font-size:12.5px; color:#bcd3ff; }
+  .hubs { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .hubs li { display:grid; grid-template-columns:160px 1fr 40px; align-items:center; gap:10px; font-size:13px; }
+  .bar { background:var(--panel-2); border-radius:6px; height:10px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); }
+  .hub-value { color:var(--muted); text-align:left; }
+  .filled-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
+  .filled-list li { background:var(--panel-2); border:1px solid var(--line); border-radius:10px;
+    padding:6px 12px; font-size:13px; display:flex; gap:10px; }
+  .filled-list span { color:var(--accent-2); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card.has-data { border-color:#2f6d5a; box-shadow:0 0 0 1px rgba(35,211,166,.18) inset; }
+  .card header { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .card h3 { margin:0; font-size:15px; }
+  .rows { font-size:12px; color:var(--muted); background:var(--panel-2); border-radius:8px; padding:2px 8px; }
+  .rows.filled { color:#0b1a16; background:var(--accent-2); font-weight:700; }
+  .count { color:var(--muted); font-size:12px; margin:4px 0 10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .chip { font-size:11.5px; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }
+  .links { list-style:none; margin:0; padding:8px 0 0; border-top:1px dashed var(--line); display:grid; gap:4px; }
+  .links li { display:flex; align-items:center; gap:8px; font-size:12.5px; }
+  .from { color:var(--muted); }
+  .arrow { color:var(--accent); }
+  .muted { color:var(--muted); font-size:12.5px; }
+  footer { margin-top:40px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <h1>موديل بيانات <code>Dashboard.pbix</code></h1>
+    <p>العلاقات مستنتجة من أسماء الأعمدة في الـ metadata: العمود اللي بآخره <code>ID</code> بيربط على الجدول اللي اسمه مطابق لاسم العمود من غير <code>ID</code>. المصدر: <code>dashboard/exports/</code> — والموديل مربوط بـ <code>model/model.bim</code>.</p>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><b>73</b><span>جدول metadata</span></div>
+    <div class="stat"><b>120</b><span>علاقة بينهم</span></div>
+    <div class="stat"><b>673</b><span>عمود</span></div>
+    <div class="stat"><b>4</b><span>جداول فيها بيانات</span></div>
+  </section>
+
+  <h2>أكتر الجداول ارتباطًا بيها</h2>
+  <div class="panel"><ul class="hubs"><li><span class="hub-name">Model</span><span class="bar"><i style="width:100%"></i></span><span class="hub-value">12</span></li><li><span class="hub-name">Column</span><span class="bar"><i style="width:92%"></i></span><span class="hub-value">11</span></li><li><span class="hub-name">Table</span><span class="bar"><i style="width:92%"></i></span><span class="hub-value">11</span></li><li><span class="hub-name">StorageFile</span><span class="bar"><i style="width:67%"></i></span><span class="hub-value">8</span></li><li><span class="hub-name">ColumnStorage</span><span class="bar"><i style="width:50%"></i></span><span class="hub-value">6</span></li><li><span class="hub-name">PartitionStorage</span><span class="bar"><i style="width:33%"></i></span><span class="hub-value">4</span></li><li><span class="hub-name">PerspectiveTable</span><span class="bar"><i style="width:33%"></i></span><span class="hub-value">4</span></li><li><span class="hub-name">StorageFolder</span><span class="bar"><i style="width:33%"></i></span><span class="hub-value">4</span></li></ul></div>
+
+  <h2>الجداول اللي فيها بيانات فعلًا</h2>
+  <div class="panel"><ul class="filled-list"><li><code>Annotation</code><span>1 صف</span></li><li><code>Culture</code><span>1 صف</span></li><li><code>DBPROPERTIES</code><span>12 صف</span></li><li><code>Model</code><span>1 صف</span></li></ul></div>
+
+  <h2>كل العلاقات (120)</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>الجدول</th><th>العمود</th><th>بيربط على</th><th>العمود الهدف</th></tr></thead>
+      <tbody><tr><td><code>AlternateOf</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>AnalyticsAIMetadata</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>AttributeHierarchy</code></td><td>AttributeHierarchyStorageID</td><td><code>AttributeHierarchyStorage</code></td><td>ID</td></tr><tr><td><code>AttributeHierarchy</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>AttributeHierarchyStorage</code></td><td>AttributeHierarchyID</td><td><code>AttributeHierarchy</code></td><td>ID</td></tr><tr><td><code>AttributeHierarchyStorage</code></td><td>StorageFileID</td><td><code>StorageFile</code></td><td>ID</td></tr><tr><td><code>BindingInfo</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>CalculationExpression</code></td><td>CalculationGroupID</td><td><code>CalculationGroup</code></td><td>ID</td></tr><tr><td><code>CalculationExpression</code></td><td>FormatStringDefinitionID</td><td><code>FormatStringDefinition</code></td><td>ID</td></tr><tr><td><code>CalculationGroup</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>CalculationItem</code></td><td>CalculationGroupID</td><td><code>CalculationGroup</code></td><td>ID</td></tr><tr><td><code>CalculationItem</code></td><td>FormatStringDefinitionID</td><td><code>FormatStringDefinition</code></td><td>ID</td></tr><tr><td><code>Calendar</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>CalendarColumnGroup</code></td><td>CalendarID</td><td><code>Calendar</code></td><td>ID</td></tr><tr><td><code>CalendarColumnReference</code></td><td>CalendarColumnGroupID</td><td><code>CalendarColumnGroup</code></td><td>ID</td></tr><tr><td><code>CalendarColumnReference</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>Column</code></td><td>AlternateOfID</td><td><code>AlternateOf</code></td><td>ID</td></tr><tr><td><code>Column</code></td><td>AttributeHierarchyID</td><td><code>AttributeHierarchy</code></td><td>ID</td></tr><tr><td><code>Column</code></td><td>ColumnStorageID</td><td><code>ColumnStorage</code></td><td>ID</td></tr><tr><td><code>Column</code></td><td>FullTextIndexID</td><td><code>FullTextIndex</code></td><td>ID</td></tr><tr><td><code>Column</code></td><td>RelatedColumnDetailsID</td><td><code>RelatedColumnDetails</code></td><td>ID</td></tr><tr><td><code>Column</code></td><td>StringIndexID</td><td><code>StringIndex</code></td><td>ID</td></tr><tr><td><code>Column</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>ColumnIndexStorage</code></td><td>ColumnStorageID</td><td><code>ColumnStorage</code></td><td>ID</td></tr><tr><td><code>ColumnIndexStorage</code></td><td>StorageFileID</td><td><code>StorageFile</code></td><td>ID</td></tr><tr><td><code>ColumnPartitionStorage</code></td><td>ColumnStorageID</td><td><code>ColumnStorage</code></td><td>ID</td></tr><tr><td><code>ColumnPartitionStorage</code></td><td>PartitionStorageID</td><td><code>PartitionStorage</code></td><td>ID</td></tr><tr><td><code>ColumnPartitionStorage</code></td><td>SegmentStorageID</td><td><code>SegmentStorage</code></td><td>ID</td></tr><tr><td><code>ColumnPartitionStorage</code></td><td>StorageFileID</td><td><code>StorageFile</code></td><td>ID</td></tr><tr><td><code>ColumnPermission</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>ColumnPermission</code></td><td>TablePermissionID</td><td><code>TablePermission</code></td><td>ID</td></tr><tr><td><code>ColumnStorage</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>ColumnStorage</code></td><td>ColumnIndexStorageID</td><td><code>ColumnIndexStorage</code></td><td>ID</td></tr><tr><td><code>ColumnStorage</code></td><td>DeltaTableColumnStorageID</td><td><code>DeltaTableColumnStorage</code></td><td>ID</td></tr><tr><td><code>ColumnStorage</code></td><td>DictionaryStorageID</td><td><code>DictionaryStorage</code></td><td>ID</td></tr><tr><td><code>ColumnStorage</code></td><td>StringIndexStorageID</td><td><code>StringIndexStorage</code></td><td>ID</td></tr><tr><td><code>Culture</code></td><td>LinguisticMetadataID</td><td><code>LinguisticMetadata</code></td><td>ID</td></tr><tr><td><code>Culture</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>DataCoverageDefinition</code></td><td>PartitionID</td><td><code>Partition</code></td><td>ID</td></tr><tr><td><code>DataSource</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>DeltaTableColumnStorage</code></td><td>ColumnStorageID</td><td><code>ColumnStorage</code></td><td>ID</td></tr><tr><td><code>DeltaTableMetadataStorage</code></td><td>PartitionStorageID</td><td><code>PartitionStorage</code></td><td>ID</td></tr><tr><td><code>DictionaryStorage</code></td><td>ColumnStorageID</td><td><code>ColumnStorage</code></td><td>ID</td></tr><tr><td><code>DictionaryStorage</code></td><td>StorageFileID</td><td><code>StorageFile</code></td><td>ID</td></tr><tr><td><code>Expression</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>Expression</code></td><td>QueryGroupID</td><td><code>QueryGroup</code></td><td>ID</td></tr><tr><td><code>FullTextIndex</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>FullTextIndex</code></td><td>FullTextIndexStorageID</td><td><code>FullTextIndexStorage</code></td><td>ID</td></tr><tr><td><code>FullTextIndexStorage</code></td><td>FullTextIndexID</td><td><code>FullTextIndex</code></td><td>ID</td></tr><tr><td><code>FullTextIndexStorage</code></td><td>StorageFileID</td><td><code>StorageFile</code></td><td>ID</td></tr><tr><td><code>Function</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>GeneralSegmentMapSegmentMetadataStorage</code></td><td>SegmentMapStorageID</td><td><code>SegmentMapStorage</code></td><td>ID</td></tr><tr><td><code>GroupByColumn</code></td><td>RelatedColumnDetailsID</td><td><code>RelatedColumnDetails</code></td><td>ID</td></tr><tr><td><code>Hierarchy</code></td><td>HierarchyStorageID</td><td><code>HierarchyStorage</code></td><td>ID</td></tr><tr><td><code>Hierarchy</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>HierarchyStorage</code></td><td>HierarchyID</td><td><code>Hierarchy</code></td><td>ID</td></tr><tr><td><code>KPI</code></td><td>MeasureID</td><td><code>Measure</code></td><td>ID</td></tr><tr><td><code>Level</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>Level</code></td><td>HierarchyID</td><td><code>Hierarchy</code></td><td>ID</td></tr><tr><td><code>LinguisticMetadata</code></td><td>CultureID</td><td><code>Culture</code></td><td>ID</td></tr><tr><td><code>Measure</code></td><td>DetailRowsDefinitionID</td><td><code>DetailRowsDefinition</code></td><td>ID</td></tr><tr><td><code>Measure</code></td><td>FormatStringDefinitionID</td><td><code>FormatStringDefinition</code></td><td>ID</td></tr><tr><td><code>Measure</code></td><td>KPIID</td><td><code>KPI</code></td><td>ID</td></tr><tr><td><code>Measure</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>ObjectTranslation</code></td><td>CultureID</td><td><code>Culture</code></td><td>ID</td></tr><tr><td><code>Package</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>PackageObjectReference</code></td><td>PackageID</td><td><code>Package</code></td><td>ID</td></tr><tr><td><code>ParquetFileStorage</code></td><td>DeltaTableMetadataStorageID</td><td><code>DeltaTableMetadataStorage</code></td><td>ID</td></tr><tr><td><code>Partition</code></td><td>DataCoverageDefinitionID</td><td><code>DataCoverageDefinition</code></td><td>ID</td></tr><tr><td><code>Partition</code></td><td>DataSourceID</td><td><code>DataSource</code></td><td>ID</td></tr><tr><td><code>Partition</code></td><td>PartitionStorageID</td><td><code>PartitionStorage</code></td><td>ID</td></tr><tr><td><code>Partition</code></td><td>QueryGroupID</td><td><code>QueryGroup</code></td><td>ID</td></tr><tr><td><code>Partition</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>PartitionStorage</code></td><td>DeltaTableMetadataStorageID</td><td><code>DeltaTableMetadataStorage</code></td><td>ID</td></tr><tr><td><code>PartitionStorage</code></td><td>PartitionID</td><td><code>Partition</code></td><td>ID</td></tr><tr><td><code>PartitionStorage</code></td><td>SegmentMapStorageID</td><td><code>SegmentMapStorage</code></td><td>ID</td></tr><tr><td><code>PartitionStorage</code></td><td>StorageFolderID</td><td><code>StorageFolder</code></td><td>ID</td></tr><tr><td><code>Perspective</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>PerspectiveColumn</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>PerspectiveColumn</code></td><td>PerspectiveTableID</td><td><code>PerspectiveTable</code></td><td>ID</td></tr><tr><td><code>PerspectiveHierarchy</code></td><td>HierarchyID</td><td><code>Hierarchy</code></td><td>ID</td></tr><tr><td><code>PerspectiveHierarchy</code></td><td>PerspectiveTableID</td><td><code>PerspectiveTable</code></td><td>ID</td></tr><tr><td><code>PerspectiveMeasure</code></td><td>MeasureID</td><td><code>Measure</code></td><td>ID</td></tr><tr><td><code>PerspectiveMeasure</code></td><td>PerspectiveTableID</td><td><code>PerspectiveTable</code></td><td>ID</td></tr><tr><td><code>PerspectiveSet</code></td><td>PerspectiveTableID</td><td><code>PerspectiveTable</code></td><td>ID</td></tr><tr><td><code>PerspectiveSet</code></td><td>SetID</td><td><code>Set</code></td><td>ID</td></tr><tr><td><code>PerspectiveTable</code></td><td>PerspectiveID</td><td><code>Perspective</code></td><td>ID</td></tr><tr><td><code>PerspectiveTable</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>QueryGroup</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>RefreshPolicy</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>RelatedColumnDetails</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>Relationship</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>Relationship</code></td><td>RelationshipStorageID</td><td><code>RelationshipStorage</code></td><td>ID</td></tr><tr><td><code>RelationshipIndexStorage</code></td><td>RelationshipStorageID</td><td><code>RelationshipStorage</code></td><td>ID</td></tr><tr><td><code>RelationshipIndexStorage</code></td><td>StorageFileID</td><td><code>StorageFile</code></td><td>ID</td></tr><tr><td><code>RelationshipIndexStorage</code></td><td>StorageFolderID</td><td><code>StorageFolder</code></td><td>ID</td></tr><tr><td><code>RelationshipStorage</code></td><td>RelationshipID</td><td><code>Relationship</code></td><td>ID</td></tr><tr><td><code>RelationshipStorage</code></td><td>RelationshipIndexStorageID</td><td><code>RelationshipIndexStorage</code></td><td>ID</td></tr><tr><td><code>Role</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>RoleMembership</code></td><td>RoleID</td><td><code>Role</code></td><td>ID</td></tr><tr><td><code>SegmentMapStorage</code></td><td>PartitionStorageID</td><td><code>PartitionStorage</code></td><td>ID</td></tr><tr><td><code>SegmentStorage</code></td><td>ColumnPartitionStorageID</td><td><code>ColumnPartitionStorage</code></td><td>ID</td></tr><tr><td><code>SegmentStorage</code></td><td>StorageFileID</td><td><code>StorageFile</code></td><td>ID</td></tr><tr><td><code>Set</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>StorageFile</code></td><td>StorageFolderID</td><td><code>StorageFolder</code></td><td>ID</td></tr><tr><td><code>StringIndex</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>StringIndex</code></td><td>StringIndexStorageID</td><td><code>StringIndexStorage</code></td><td>ID</td></tr><tr><td><code>StringIndexStorage</code></td><td>ColumnStorageID</td><td><code>ColumnStorage</code></td><td>ID</td></tr><tr><td><code>StringIndexStorage</code></td><td>StorageFileID</td><td><code>StorageFile</code></td><td>ID</td></tr><tr><td><code>StringIndexStorage</code></td><td>StringIndexID</td><td><code>StringIndex</code></td><td>ID</td></tr><tr><td><code>Table</code></td><td>CalculationGroupID</td><td><code>CalculationGroup</code></td><td>ID</td></tr><tr><td><code>Table</code></td><td>ModelID</td><td><code>Model</code></td><td>ID</td></tr><tr><td><code>Table</code></td><td>RefreshPolicyID</td><td><code>RefreshPolicy</code></td><td>ID</td></tr><tr><td><code>Table</code></td><td>TableStorageID</td><td><code>TableStorage</code></td><td>ID</td></tr><tr><td><code>TablePermission</code></td><td>RoleID</td><td><code>Role</code></td><td>ID</td></tr><tr><td><code>TablePermission</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>TableStorage</code></td><td>StorageFolderID</td><td><code>StorageFolder</code></td><td>ID</td></tr><tr><td><code>TableStorage</code></td><td>TableID</td><td><code>Table</code></td><td>ID</td></tr><tr><td><code>Variation</code></td><td>ColumnID</td><td><code>Column</code></td><td>ID</td></tr><tr><td><code>Variation</code></td><td>RelationshipID</td><td><code>Relationship</code></td><td>ID</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>كل الجداول والأعمدة</h2>
+  <div class="grid">
+      <article class="card">
+        <header><h3>AlternateOf</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnID</span><span class="chip">BaseColumnID</span><span class="chip">BaseTableID</span><span class="chip">Summarization</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>AnalyticsAIMetadata</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">MeasureAnalysisDefinition</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card has-data">
+        <header><h3>Annotation</h3><span class="rows filled">1 صف</span></header>
+        <div class="count">6 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ObjectID</span><span class="chip">ObjectType</span><span class="chip">Name</span><span class="chip">Value</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>AttributeHierarchy</h3><span class="rows">فاضي</span></header>
+        <div class="count">6 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnID</span><span class="chip">State</span><span class="chip">AttributeHierarchyStorageID</span><span class="chip">ModifiedTime</span><span class="chip">RefreshedTime</span></div>
+        <ul class="links"><li><span class="from">AttributeHierarchyStorageID</span><span class="arrow">→</span><code>AttributeHierarchyStorage</code></li><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>AttributeHierarchyStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">15 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">AttributeHierarchyID</span><span class="chip">SortOrder</span><span class="chip">OptimizationLevel</span><span class="chip">MaterializationType</span><span class="chip">ColumnPositionToData</span><span class="chip">ColumnDataToPosition</span><span class="chip">DistinctDataCount</span><span class="chip">DataVersion</span><span class="chip">StorageFileID</span><span class="chip">SystemTableID</span><span class="chip">HasStatistics</span><span class="chip">MinValue</span><span class="chip">MaxValue</span><span class="chip">StringValueMaxLength</span></div>
+        <ul class="links"><li><span class="from">AttributeHierarchyID</span><span class="arrow">→</span><code>AttributeHierarchy</code></li><li><span class="from">StorageFileID</span><span class="arrow">→</span><code>StorageFile</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>BindingInfo</h3><span class="rows">فاضي</span></header>
+        <div class="count">6 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">Type</span><span class="chip">ConnectionId</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>CalculationExpression</h3><span class="rows">فاضي</span></header>
+        <div class="count">9 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">CalculationGroupID</span><span class="chip">FormatStringDefinitionID</span><span class="chip">Description</span><span class="chip">Expression</span><span class="chip">ModifiedTime</span><span class="chip">State</span><span class="chip">ErrorMessage</span><span class="chip">SelectionMode</span></div>
+        <ul class="links"><li><span class="from">CalculationGroupID</span><span class="arrow">→</span><code>CalculationGroup</code></li><li><span class="from">FormatStringDefinitionID</span><span class="arrow">→</span><code>FormatStringDefinition</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>CalculationGroup</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">Description</span><span class="chip">ModifiedTime</span><span class="chip">Precedence</span></div>
+        <ul class="links"><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>CalculationItem</h3><span class="rows">فاضي</span></header>
+        <div class="count">10 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">CalculationGroupID</span><span class="chip">FormatStringDefinitionID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">ModifiedTime</span><span class="chip">State</span><span class="chip">ErrorMessage</span><span class="chip">Expression</span><span class="chip">Ordinal</span></div>
+        <ul class="links"><li><span class="from">CalculationGroupID</span><span class="arrow">→</span><code>CalculationGroup</code></li><li><span class="from">FormatStringDefinitionID</span><span class="arrow">→</span><code>FormatStringDefinition</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Calendar</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">LineageTag</span><span class="chip">SourceLineageTag</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>CalendarColumnGroup</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">CalendarID</span><span class="chip">TimeUnit</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">CalendarID</span><span class="arrow">→</span><code>Calendar</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>CalendarColumnReference</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">CalendarColumnGroupID</span><span class="chip">ColumnID</span><span class="chip">IsPrimaryColumn</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">CalendarColumnGroupID</span><span class="arrow">→</span><code>CalendarColumnGroup</code></li><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ChangedProperty</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ObjectID</span><span class="chip">ObjectType</span><span class="chip">Property</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Column</h3><span class="rows">فاضي</span></header>
+        <div class="count">46 عمود · 7 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">ExplicitName</span><span class="chip">InferredName</span><span class="chip">ExplicitDataType</span><span class="chip">InferredDataType</span><span class="chip">DataCategory</span><span class="chip">Description</span><span class="chip">IsHidden</span><span class="chip">State</span><span class="chip">IsUnique</span><span class="chip">IsKey</span><span class="chip">IsNullable</span><span class="chip">Alignment</span><span class="chip">TableDetailPosition</span><span class="chip">IsDefaultLabel</span><span class="chip">IsDefaultImage</span><span class="chip">SummarizeBy</span><span class="chip">ColumnStorageID</span><span class="chip">Type</span><span class="chip">SourceColumn</span><span class="chip">ColumnOriginID</span><span class="chip">Expression</span><span class="chip">FormatString</span><span class="chip">IsAvailableInMDX</span><span class="chip">SortByColumnID</span><span class="chip">AttributeHierarchyID</span><span class="chip">ModifiedTime</span><span class="chip">StructureModifiedTime</span><span class="chip">RefreshedTime</span><span class="chip">SystemFlags</span><span class="chip">KeepUniqueRows</span><span class="chip">DisplayOrdinal</span><span class="chip">ErrorMessage</span><span class="chip">SourceProviderType</span><span class="chip">DisplayFolder</span><span class="chip">EncodingHint</span><span class="chip">RelatedColumnDetailsID</span><span class="chip">AlternateOfID</span><span class="chip">LineageTag</span><span class="chip">SourceLineageTag</span><span class="chip">ExpressionContext</span><span class="chip">StringIndexingBehavior</span><span class="chip">FullTextIndexingBehavior</span><span class="chip">StringIndexID</span><span class="chip">FullTextIndexID</span></div>
+        <ul class="links"><li><span class="from">AlternateOfID</span><span class="arrow">→</span><code>AlternateOf</code></li><li><span class="from">AttributeHierarchyID</span><span class="arrow">→</span><code>AttributeHierarchy</code></li><li><span class="from">ColumnStorageID</span><span class="arrow">→</span><code>ColumnStorage</code></li><li><span class="from">FullTextIndexID</span><span class="arrow">→</span><code>FullTextIndex</code></li><li><span class="from">RelatedColumnDetailsID</span><span class="arrow">→</span><code>RelatedColumnDetails</code></li><li><span class="from">StringIndexID</span><span class="arrow">→</span><code>StringIndex</code></li><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ColumnIndexStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">9 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnStorageID</span><span class="chip">StorageFileID</span><span class="chip">DataVersion</span><span class="chip">DeltaVersion</span><span class="chip">LastId</span><span class="chip">IsNullable</span><span class="chip">IsOperatingOn32</span><span class="chip">LineageETag</span></div>
+        <ul class="links"><li><span class="from">ColumnStorageID</span><span class="arrow">→</span><code>ColumnStorage</code></li><li><span class="from">StorageFileID</span><span class="arrow">→</span><code>StorageFile</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ColumnPartitionStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 4 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnStorageID</span><span class="chip">PartitionStorageID</span><span class="chip">DataVersion</span><span class="chip">State</span><span class="chip">SegmentStorageID</span><span class="chip">StorageFileID</span></div>
+        <ul class="links"><li><span class="from">ColumnStorageID</span><span class="arrow">→</span><code>ColumnStorage</code></li><li><span class="from">PartitionStorageID</span><span class="arrow">→</span><code>PartitionStorage</code></li><li><span class="from">SegmentStorageID</span><span class="arrow">→</span><code>SegmentStorage</code></li><li><span class="from">StorageFileID</span><span class="arrow">→</span><code>StorageFile</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ColumnPermission</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TablePermissionID</span><span class="chip">ColumnID</span><span class="chip">ModifiedTime</span><span class="chip">MetadataPermission</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li><li><span class="from">TablePermissionID</span><span class="arrow">→</span><code>TablePermission</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ColumnStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">34 عمود · 5 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnID</span><span class="chip">Name</span><span class="chip">StoragePosition</span><span class="chip">DictionaryStorageID</span><span class="chip">Settings</span><span class="chip">ColumnFlags</span><span class="chip">Collation</span><span class="chip">OrderByColumn</span><span class="chip">Locale</span><span class="chip">BinaryCharacters</span><span class="chip">Statistics_DistinctStates</span><span class="chip">Statistics_MinDataID</span><span class="chip">Statistics_MaxDataID</span><span class="chip">Statistics_OriginalMinSegmentDataID</span><span class="chip">Statistics_RLESortOrder</span><span class="chip">Statistics_RowCount</span><span class="chip">Statistics_HasNulls</span><span class="chip">Statistics_RLERuns</span><span class="chip">Statistics_OthersRLERuns</span><span class="chip">Statistics_Usage</span><span class="chip">Statistics_DBType</span><span class="chip">Statistics_XMType</span><span class="chip">Statistics_CompressionType</span><span class="chip">Statistics_CompressionParam</span><span class="chip">Statistics_EncodingHint</span><span class="chip">IsDeltaPartitionColumn</span><span class="chip">DeltaColumnMappingPhysicalName</span><span class="chip">DeltaColumnMappingId</span><span class="chip">FramedSourceColumn</span><span class="chip">DeltaColumnPrimitiveType</span><span class="chip">DeltaTableColumnStorageID</span><span class="chip">StringIndexStorageID</span><span class="chip">ColumnIndexStorageID</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li><li><span class="from">ColumnIndexStorageID</span><span class="arrow">→</span><code>ColumnIndexStorage</code></li><li><span class="from">DeltaTableColumnStorageID</span><span class="arrow">→</span><code>DeltaTableColumnStorage</code></li><li><span class="from">DictionaryStorageID</span><span class="arrow">→</span><code>DictionaryStorage</code></li><li><span class="from">StringIndexStorageID</span><span class="arrow">→</span><code>StringIndexStorage</code></li></ul>
+      </article>
+      <article class="card has-data">
+        <header><h3>Culture</h3><span class="rows filled">1 صف</span></header>
+        <div class="count">6 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">LinguisticMetadataID</span><span class="chip">ModifiedTime</span><span class="chip">StructureModifiedTime</span></div>
+        <ul class="links"><li><span class="from">LinguisticMetadataID</span><span class="arrow">→</span><code>LinguisticMetadata</code></li><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card has-data">
+        <header><h3>DBPROPERTIES</h3><span class="rows filled">12 صف</span></header>
+        <div class="count">2 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">NAME</span><span class="chip">VALUE</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>DataCoverageDefinition</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PartitionID</span><span class="chip">Description</span><span class="chip">Expression</span><span class="chip">ModifiedTime</span><span class="chip">State</span><span class="chip">ErrorMessage</span></div>
+        <ul class="links"><li><span class="from">PartitionID</span><span class="arrow">→</span><code>Partition</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>DataSource</h3><span class="rows">فاضي</span></header>
+        <div class="count">18 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">Type</span><span class="chip">ConnectionString</span><span class="chip">ImpersonationMode</span><span class="chip">Account</span><span class="chip">Password</span><span class="chip">MaxConnections</span><span class="chip">Isolation</span><span class="chip">Timeout</span><span class="chip">Provider</span><span class="chip">ModifiedTime</span><span class="chip">ConnectionDetails</span><span class="chip">Options</span><span class="chip">Credential</span><span class="chip">ContextExpression</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>DeltaTableColumnStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnStorageID</span><span class="chip">UncompressedSize</span><span class="chip">MinCardinality</span><span class="chip">MaxCardinality</span></div>
+        <ul class="links"><li><span class="from">ColumnStorageID</span><span class="arrow">→</span><code>ColumnStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>DeltaTableMetadataStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">15 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PartitionStorageID</span><span class="chip">DataSourceReference</span><span class="chip">TableName</span><span class="chip">RootLocation</span><span class="chip">CurrentVersion</span><span class="chip">TableObjectID</span><span class="chip">DatamartObjectID</span><span class="chip">FramedSchemaName</span><span class="chip">FallbackReason</span><span class="chip">DeltaColumnMappingMode</span><span class="chip">DeltaLogETag</span><span class="chip">ArtifactObjectId</span><span class="chip">ArtifactSecurityVersion</span><span class="chip">LineageETag</span></div>
+        <ul class="links"><li><span class="from">PartitionStorageID</span><span class="arrow">→</span><code>PartitionStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>DetailRowsDefinition</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ObjectID</span><span class="chip">ObjectType</span><span class="chip">Expression</span><span class="chip">ModifiedTime</span><span class="chip">State</span><span class="chip">ErrorMessage</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>DictionaryStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">14 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnStorageID</span><span class="chip">Type</span><span class="chip">DataType</span><span class="chip">DataVersion</span><span class="chip">BaseId</span><span class="chip">Magnitude</span><span class="chip">LastId</span><span class="chip">IsNullable</span><span class="chip">IsUnique</span><span class="chip">IsOperatingOn32</span><span class="chip">DictionaryFlags</span><span class="chip">StorageFileID</span><span class="chip">Size</span></div>
+        <ul class="links"><li><span class="from">ColumnStorageID</span><span class="arrow">→</span><code>ColumnStorage</code></li><li><span class="from">StorageFileID</span><span class="arrow">→</span><code>StorageFile</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ExcludedArtifact</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ObjectID</span><span class="chip">ObjectType</span><span class="chip">ArtifactType</span><span class="chip">Reference</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Expression</h3><span class="rows">فاضي</span></header>
+        <div class="count">14 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">Kind</span><span class="chip">Expression</span><span class="chip">ModifiedTime</span><span class="chip">QueryGroupID</span><span class="chip">ParameterValuesColumnID</span><span class="chip">MAttributes</span><span class="chip">LineageTag</span><span class="chip">SourceLineageTag</span><span class="chip">RemoteParameterName</span><span class="chip">ExpressionSourceID</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li><li><span class="from">QueryGroupID</span><span class="arrow">→</span><code>QueryGroup</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ExtendedProperty</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ObjectID</span><span class="chip">ObjectType</span><span class="chip">Name</span><span class="chip">Type</span><span class="chip">Value</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>FormatStringDefinition</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ObjectID</span><span class="chip">ObjectType</span><span class="chip">Expression</span><span class="chip">ModifiedTime</span><span class="chip">State</span><span class="chip">ErrorMessage</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>FullTextIndex</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnID</span><span class="chip">State</span><span class="chip">ErrorMessage</span><span class="chip">FullTextIndexStorageID</span><span class="chip">ModifiedTime</span><span class="chip">RefreshedTime</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li><li><span class="from">FullTextIndexStorageID</span><span class="arrow">→</span><code>FullTextIndexStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>FullTextIndexStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">6 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">FullTextIndexID</span><span class="chip">StorageFileID</span><span class="chip">DataVersion</span><span class="chip">ImplementationVersion</span><span class="chip">SourceDictionaryDataVersion</span></div>
+        <ul class="links"><li><span class="from">FullTextIndexID</span><span class="arrow">→</span><code>FullTextIndex</code></li><li><span class="from">StorageFileID</span><span class="arrow">→</span><code>StorageFile</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Function</h3><span class="rows">فاضي</span></header>
+        <div class="count">12 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">Expression</span><span class="chip">IsHidden</span><span class="chip">State</span><span class="chip">ErrorMessage</span><span class="chip">ModifiedTime</span><span class="chip">StructureModifiedTime</span><span class="chip">LineageTag</span><span class="chip">SourceLineageTag</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>GeneralSegmentMapSegmentMetadataStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">SegmentMapStorageID</span><span class="chip">RecordCount</span><span class="chip">Ordinal</span></div>
+        <ul class="links"><li><span class="from">SegmentMapStorageID</span><span class="arrow">→</span><code>SegmentMapStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>GroupByColumn</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">RelatedColumnDetailsID</span><span class="chip">GroupingColumnID</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">RelatedColumnDetailsID</span><span class="arrow">→</span><code>RelatedColumnDetails</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Hierarchy</h3><span class="rows">فاضي</span></header>
+        <div class="count">14 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">IsHidden</span><span class="chip">State</span><span class="chip">HierarchyStorageID</span><span class="chip">ModifiedTime</span><span class="chip">StructureModifiedTime</span><span class="chip">RefreshedTime</span><span class="chip">DisplayFolder</span><span class="chip">HideMembers</span><span class="chip">LineageTag</span><span class="chip">SourceLineageTag</span></div>
+        <ul class="links"><li><span class="from">HierarchyStorageID</span><span class="arrow">→</span><code>HierarchyStorage</code></li><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>HierarchyStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">HierarchyID</span><span class="chip">Name</span><span class="chip">LevelDefinition</span><span class="chip">MaterializationType</span><span class="chip">StructureType</span><span class="chip">SystemTableID</span></div>
+        <ul class="links"><li><span class="from">HierarchyID</span><span class="arrow">→</span><code>Hierarchy</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>KPI</h3><span class="rows">فاضي</span></header>
+        <div class="count">13 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">MeasureID</span><span class="chip">Description</span><span class="chip">TargetDescription</span><span class="chip">TargetExpression</span><span class="chip">TargetFormatString</span><span class="chip">StatusGraphic</span><span class="chip">StatusDescription</span><span class="chip">StatusExpression</span><span class="chip">TrendGraphic</span><span class="chip">TrendDescription</span><span class="chip">TrendExpression</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">MeasureID</span><span class="arrow">→</span><code>Measure</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Level</h3><span class="rows">فاضي</span></header>
+        <div class="count">9 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">HierarchyID</span><span class="chip">Ordinal</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">ColumnID</span><span class="chip">ModifiedTime</span><span class="chip">LineageTag</span><span class="chip">SourceLineageTag</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li><li><span class="from">HierarchyID</span><span class="arrow">→</span><code>Hierarchy</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>LinguisticMetadata</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">CultureID</span><span class="chip">Content</span><span class="chip">ModifiedTime</span><span class="chip">ContentType</span></div>
+        <ul class="links"><li><span class="from">CultureID</span><span class="arrow">→</span><code>Culture</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Measure</h3><span class="rows">فاضي</span></header>
+        <div class="count">20 عمود · 4 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">DataType</span><span class="chip">Expression</span><span class="chip">FormatString</span><span class="chip">IsHidden</span><span class="chip">State</span><span class="chip">ModifiedTime</span><span class="chip">StructureModifiedTime</span><span class="chip">KPIID</span><span class="chip">IsSimpleMeasure</span><span class="chip">ErrorMessage</span><span class="chip">DisplayFolder</span><span class="chip">DetailRowsDefinitionID</span><span class="chip">DataCategory</span><span class="chip">FormatStringDefinitionID</span><span class="chip">LineageTag</span><span class="chip">SourceLineageTag</span></div>
+        <ul class="links"><li><span class="from">DetailRowsDefinitionID</span><span class="arrow">→</span><code>DetailRowsDefinition</code></li><li><span class="from">FormatStringDefinitionID</span><span class="arrow">→</span><code>FormatStringDefinition</code></li><li><span class="from">KPIID</span><span class="arrow">→</span><code>KPI</code></li><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card has-data">
+        <header><h3>Model</h3><span class="rows filled">1 صف</span></header>
+        <div class="count">31 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">StorageLocation</span><span class="chip">DefaultMode</span><span class="chip">DefaultDataView</span><span class="chip">Culture</span><span class="chip">Collation</span><span class="chip">ModifiedTime</span><span class="chip">StructureModifiedTime</span><span class="chip">DataAccessOptions</span><span class="chip">DefaultMeasureID</span><span class="chip">DefaultPowerBIDataSourceVersion</span><span class="chip">ForceUniqueNames</span><span class="chip">DiscourageImplicitMeasures</span><span class="chip">DiscourageReportMeasures</span><span class="chip">DataSourceVariablesOverrideBehavior</span><span class="chip">DataSourceDefaultMaxConnections</span><span class="chip">SourceQueryCulture</span><span class="chip">MAttributes</span><span class="chip">DiscourageCompositeModels</span><span class="chip">AutomaticAggregationOptions</span><span class="chip">DisableAutoExists</span><span class="chip">MaxParallelismPerRefresh</span><span class="chip">MaxParallelismPerQuery</span><span class="chip">DisableSystemDefaultExpression</span><span class="chip">DirectLakeBehavior</span><span class="chip">ValueFilterBehavior</span><span class="chip">SelectionExpressionBehavior</span><span class="chip">MetadataAccessPolicy</span><span class="chip">DefaultDirectLakeIndexingBehavior</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ObjectTranslation</h3><span class="rows">فاضي</span></header>
+        <div class="count">8 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">CultureID</span><span class="chip">ObjectID</span><span class="chip">ObjectType</span><span class="chip">Property</span><span class="chip">Value</span><span class="chip">ModifiedTime</span><span class="chip">Altered</span></div>
+        <ul class="links"><li><span class="from">CultureID</span><span class="arrow">→</span><code>Culture</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Package</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Source</span><span class="chip">LastSyncedVersion</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>PackageObjectReference</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PackageID</span><span class="chip">ObjectID</span><span class="chip">ObjectType</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">PackageID</span><span class="arrow">→</span><code>Package</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>ParquetFileStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">14 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">DeltaTableMetadataStorageID</span><span class="chip">Size</span><span class="chip">Location</span><span class="chip">CreatedVersion</span><span class="chip">DeletedVersion</span><span class="chip">RowgroupCount</span><span class="chip">Ordinal</span><span class="chip">ETag</span><span class="chip">DeletionVectorFileLocation</span><span class="chip">DeletionVectorBitmapOffset</span><span class="chip">DeletionVectorBitmapSize</span><span class="chip">DeletionVectorInlineBitmap</span><span class="chip">DeletionVectorFileETag</span></div>
+        <ul class="links"><li><span class="from">DeltaTableMetadataStorageID</span><span class="arrow">→</span><code>DeltaTableMetadataStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Partition</h3><span class="rows">فاضي</span></header>
+        <div class="count">25 عمود · 5 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">DataSourceID</span><span class="chip">QueryDefinition</span><span class="chip">State</span><span class="chip">Type</span><span class="chip">PartitionStorageID</span><span class="chip">Mode</span><span class="chip">DataView</span><span class="chip">ModifiedTime</span><span class="chip">RefreshedTime</span><span class="chip">SystemFlags</span><span class="chip">ErrorMessage</span><span class="chip">RetainDataTillForceCalculate</span><span class="chip">RangeStart</span><span class="chip">RangeEnd</span><span class="chip">RangeGranularity</span><span class="chip">RefreshBookmark</span><span class="chip">QueryGroupID</span><span class="chip">ExpressionSourceID</span><span class="chip">MAttributes</span><span class="chip">DataCoverageDefinitionID</span><span class="chip">SchemaName</span></div>
+        <ul class="links"><li><span class="from">DataCoverageDefinitionID</span><span class="arrow">→</span><code>DataCoverageDefinition</code></li><li><span class="from">DataSourceID</span><span class="arrow">→</span><code>DataSource</code></li><li><span class="from">PartitionStorageID</span><span class="arrow">→</span><code>PartitionStorage</code></li><li><span class="from">QueryGroupID</span><span class="arrow">→</span><code>QueryGroup</code></li><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>PartitionStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">8 عمود · 4 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PartitionID</span><span class="chip">Name</span><span class="chip">StoragePosition</span><span class="chip">SegmentMapStorageID</span><span class="chip">DataObjectId</span><span class="chip">StorageFolderID</span><span class="chip">DeltaTableMetadataStorageID</span></div>
+        <ul class="links"><li><span class="from">DeltaTableMetadataStorageID</span><span class="arrow">→</span><code>DeltaTableMetadataStorage</code></li><li><span class="from">PartitionID</span><span class="arrow">→</span><code>Partition</code></li><li><span class="from">SegmentMapStorageID</span><span class="arrow">→</span><code>SegmentMapStorage</code></li><li><span class="from">StorageFolderID</span><span class="arrow">→</span><code>StorageFolder</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Perspective</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>PerspectiveColumn</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PerspectiveTableID</span><span class="chip">ColumnID</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li><li><span class="from">PerspectiveTableID</span><span class="arrow">→</span><code>PerspectiveTable</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>PerspectiveHierarchy</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PerspectiveTableID</span><span class="chip">HierarchyID</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">HierarchyID</span><span class="arrow">→</span><code>Hierarchy</code></li><li><span class="from">PerspectiveTableID</span><span class="arrow">→</span><code>PerspectiveTable</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>PerspectiveMeasure</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PerspectiveTableID</span><span class="chip">MeasureID</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">MeasureID</span><span class="arrow">→</span><code>Measure</code></li><li><span class="from">PerspectiveTableID</span><span class="arrow">→</span><code>PerspectiveTable</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>PerspectiveSet</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PerspectiveTableID</span><span class="chip">SetID</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">PerspectiveTableID</span><span class="arrow">→</span><code>PerspectiveTable</code></li><li><span class="from">SetID</span><span class="arrow">→</span><code>Set</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>PerspectiveTable</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PerspectiveID</span><span class="chip">TableID</span><span class="chip">IncludeAll</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">PerspectiveID</span><span class="arrow">→</span><code>Perspective</code></li><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>QueryGroup</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Folder</span><span class="chip">Description</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>RefreshPolicy</h3><span class="rows">فاضي</span></header>
+        <div class="count">11 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">PolicyType</span><span class="chip">RollingWindowGranularity</span><span class="chip">RollingWindowPeriods</span><span class="chip">IncrementalGranularity</span><span class="chip">IncrementalPeriods</span><span class="chip">IncrementalPeriodsOffset</span><span class="chip">PollingExpression</span><span class="chip">SourceExpression</span><span class="chip">Mode</span></div>
+        <ul class="links"><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>RelatedColumnDetails</h3><span class="rows">فاضي</span></header>
+        <div class="count">3 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnID</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Relationship</h3><span class="rows">فاضي</span></header>
+        <div class="count">20 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">IsActive</span><span class="chip">Type</span><span class="chip">CrossFilteringBehavior</span><span class="chip">JoinOnDateBehavior</span><span class="chip">RelyOnReferentialIntegrity</span><span class="chip">FromTableID</span><span class="chip">FromColumnID</span><span class="chip">FromCardinality</span><span class="chip">ToTableID</span><span class="chip">ToColumnID</span><span class="chip">ToCardinality</span><span class="chip">State</span><span class="chip">RelationshipStorageID</span><span class="chip">RelationshipStorage2ID</span><span class="chip">ModifiedTime</span><span class="chip">RefreshedTime</span><span class="chip">SecurityFilteringBehavior</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li><li><span class="from">RelationshipStorageID</span><span class="arrow">→</span><code>RelationshipStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>RelationshipIndexStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">10 عمود · 3 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">RelationshipStorageID</span><span class="chip">IndexType</span><span class="chip">Flags</span><span class="chip">RecordCount</span><span class="chip">SecondaryRecordCount</span><span class="chip">StorageFolderID</span><span class="chip">StorageFileID</span><span class="chip">SystemTableID</span><span class="chip">SecondarySystemTableID</span></div>
+        <ul class="links"><li><span class="from">RelationshipStorageID</span><span class="arrow">→</span><code>RelationshipStorage</code></li><li><span class="from">StorageFileID</span><span class="arrow">→</span><code>StorageFile</code></li><li><span class="from">StorageFolderID</span><span class="arrow">→</span><code>StorageFolder</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>RelationshipStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">RelationshipID</span><span class="chip">Name</span><span class="chip">DefinitionType</span><span class="chip">Cardinality</span><span class="chip">Flags</span><span class="chip">RelationshipIndexStorageID</span></div>
+        <ul class="links"><li><span class="from">RelationshipID</span><span class="arrow">→</span><code>Relationship</code></li><li><span class="from">RelationshipIndexStorageID</span><span class="arrow">→</span><code>RelationshipIndexStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Role</h3><span class="rows">فاضي</span></header>
+        <div class="count">6 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">ModelPermission</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>RoleMembership</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">RoleID</span><span class="chip">MemberName</span><span class="chip">MemberID</span><span class="chip">IdentityProvider</span><span class="chip">MemberType</span><span class="chip">ModifiedTime</span></div>
+        <ul class="links"><li><span class="from">RoleID</span><span class="arrow">→</span><code>Role</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>SegmentMapStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">6 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">PartitionStorageID</span><span class="chip">Type</span><span class="chip">RecordCount</span><span class="chip">SegmentCount</span><span class="chip">RecordsPerSegment</span></div>
+        <ul class="links"><li><span class="from">PartitionStorageID</span><span class="arrow">→</span><code>PartitionStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>SegmentStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnPartitionStorageID</span><span class="chip">SegmentCount</span><span class="chip">StorageFileID</span></div>
+        <ul class="links"><li><span class="from">ColumnPartitionStorageID</span><span class="arrow">→</span><code>ColumnPartitionStorage</code></li><li><span class="from">StorageFileID</span><span class="arrow">→</span><code>StorageFile</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Set</h3><span class="rows">فاضي</span></header>
+        <div class="count">12 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">Expression</span><span class="chip">IsDynamic</span><span class="chip">IsHidden</span><span class="chip">State</span><span class="chip">ModifiedTime</span><span class="chip">StructureModifiedTime</span><span class="chip">ErrorMessage</span><span class="chip">DisplayFolder</span></div>
+        <ul class="links"><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>StorageFile</h3><span class="rows">فاضي</span></header>
+        <div class="count">5 عمود · 1 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">OwnerID</span><span class="chip">OwnerType</span><span class="chip">StorageFolderID</span><span class="chip">FileName</span></div>
+        <ul class="links"><li><span class="from">StorageFolderID</span><span class="arrow">→</span><code>StorageFolder</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>StorageFolder</h3><span class="rows">فاضي</span></header>
+        <div class="count">4 عمود · 0 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">OwnerID</span><span class="chip">OwnerType</span><span class="chip">Path</span></div>
+        <ul class="links"><li class="muted">مفيش علاقات صادرة</li></ul>
+      </article>
+      <article class="card">
+        <header><h3>StringIndex</h3><span class="rows">فاضي</span></header>
+        <div class="count">6 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnID</span><span class="chip">State</span><span class="chip">StringIndexStorageID</span><span class="chip">ModifiedTime</span><span class="chip">RefreshedTime</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li><li><span class="from">StringIndexStorageID</span><span class="arrow">→</span><code>StringIndexStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>StringIndexStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 3 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">StringIndexID</span><span class="chip">StorageFileID</span><span class="chip">DataVersion</span><span class="chip">ImplementationVersion</span><span class="chip">SourceDictionaryDataVersion</span><span class="chip">ColumnStorageID</span></div>
+        <ul class="links"><li><span class="from">ColumnStorageID</span><span class="arrow">→</span><code>ColumnStorage</code></li><li><span class="from">StorageFileID</span><span class="arrow">→</span><code>StorageFile</code></li><li><span class="from">StringIndexID</span><span class="arrow">→</span><code>StringIndex</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Table</h3><span class="rows">فاضي</span></header>
+        <div class="count">22 عمود · 4 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ModelID</span><span class="chip">Name</span><span class="chip">DataCategory</span><span class="chip">Description</span><span class="chip">IsHidden</span><span class="chip">TableStorageID</span><span class="chip">ModifiedTime</span><span class="chip">StructureModifiedTime</span><span class="chip">SystemFlags</span><span class="chip">ShowAsVariationsOnly</span><span class="chip">IsPrivate</span><span class="chip">DefaultDetailRowsDefinitionID</span><span class="chip">AlternateSourcePrecedence</span><span class="chip">RefreshPolicyID</span><span class="chip">CalculationGroupID</span><span class="chip">ExcludeFromModelRefresh</span><span class="chip">LineageTag</span><span class="chip">SourceLineageTag</span><span class="chip">SystemManaged</span><span class="chip">ExcludeFromAutomaticAggregations</span><span class="chip">DirectLakeIndexingBehavior</span></div>
+        <ul class="links"><li><span class="from">CalculationGroupID</span><span class="arrow">→</span><code>CalculationGroup</code></li><li><span class="from">ModelID</span><span class="arrow">→</span><code>Model</code></li><li><span class="from">RefreshPolicyID</span><span class="arrow">→</span><code>RefreshPolicy</code></li><li><span class="from">TableStorageID</span><span class="arrow">→</span><code>TableStorage</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>TablePermission</h3><span class="rows">فاضي</span></header>
+        <div class="count">8 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">RoleID</span><span class="chip">TableID</span><span class="chip">FilterExpression</span><span class="chip">ModifiedTime</span><span class="chip">State</span><span class="chip">ErrorMessage</span><span class="chip">MetadataPermission</span></div>
+        <ul class="links"><li><span class="from">RoleID</span><span class="arrow">→</span><code>Role</code></li><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>TableStorage</h3><span class="rows">فاضي</span></header>
+        <div class="count">7 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">TableID</span><span class="chip">Name</span><span class="chip">Version</span><span class="chip">Settings</span><span class="chip">RIViolationCount</span><span class="chip">StorageFolderID</span></div>
+        <ul class="links"><li><span class="from">StorageFolderID</span><span class="arrow">→</span><code>StorageFolder</code></li><li><span class="from">TableID</span><span class="arrow">→</span><code>Table</code></li></ul>
+      </article>
+      <article class="card">
+        <header><h3>Variation</h3><span class="rows">فاضي</span></header>
+        <div class="count">8 عمود · 2 علاقة</div>
+        <div class="chips"><span class="chip">ID</span><span class="chip">ColumnID</span><span class="chip">Name</span><span class="chip">Description</span><span class="chip">RelationshipID</span><span class="chip">DefaultHierarchyID</span><span class="chip">DefaultColumnID</span><span class="chip">IsDefault</span></div>
+        <ul class="links"><li><span class="from">ColumnID</span><span class="arrow">→</span><code>Column</code></li><li><span class="from">RelationshipID</span><span class="arrow">→</span><code>Relationship</code></li></ul>
+      </article></div>
+
+  <footer>
+    الموديل ده هو schema الـ metadata بتاع Analysis Services (المخزّن في قاعدة SQLite جوّه الـ DataModel المضغوط بـ XPress9). جداول حقيقة البيانات (<code>Table</code>, <code>Column</code>, <code>Partition</code>, <code>Measure</code>, <code>Relationship</code>) فاضية في الملف ده، علشان كده شكل الموديل هنا هو هيكل الـ metadata مش ستار-سكيما مبيعات.
+  </footer>
+</div>
+</body>
+</html>

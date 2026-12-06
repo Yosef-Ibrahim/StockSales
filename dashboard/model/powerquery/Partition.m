@@ -1,0 +1,6 @@
+let
+    Source = Csv.Document(File.Contents("D:/Self Study programming/DEPI/graduation project/dashboard/exports/Partition.csv"), [Delimiter = ",", Encoding = 65001]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+    Typed = Table.TransformColumnTypes(Promoted, {{"ID", Int64.Type}, {"TableID", Int64.Type}, {"Name", type text}, {"Description", type text}, {"DataSourceID", Int64.Type}, {"QueryDefinition", type text}, {"State", type text}, {"Type", type text}, {"PartitionStorageID", Int64.Type}, {"Mode", type text}, {"DataView", type text}, {"ModifiedTime", type text}, {"RefreshedTime", type text}, {"SystemFlags", type text}, {"ErrorMessage", type text}, {"RetainDataTillForceCalculate", type text}, {"RangeStart", type text}, {"RangeEnd", type text}, {"RangeGranularity", type text}, {"RefreshBookmark", type text}, {"QueryGroupID", Int64.Type}, {"ExpressionSourceID", Int64.Type}, {"MAttributes", type text}, {"DataCoverageDefinitionID", Int64.Type}, {"SchemaName", type text}})
+in
+    Typed
