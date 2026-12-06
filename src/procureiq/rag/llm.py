@@ -2,13 +2,16 @@
 
 Settings (environment or .env in the project root):
     GEMINI_API_KEY   required (GOOGLE_API_KEY is also accepted)
-    GEMINI_MODEL     optional, default "gemini-2.5-flash"
+    GEMINI_MODEL     optional, default "gemini-3.5-flash-lite"
+
+Note: gemini-2.5-flash is deprecated (it is routed to gemini-3.5-flash-lite since 2026-12-01), and Gemini 3.x
+models deprecate temperature/top_p/top_k, so no sampling parameters are sent. Determinism comes from the prompts.
 """
 import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 def _load_env():
@@ -30,10 +33,9 @@ def get_llm():
     client = genai.Client(api_key=api_key)
     model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
 
-    def chat(system, user, temperature=0.1):
+    def chat(system, user, temperature=None):  # temperature is accepted for compatibility but not sent
         r = client.models.generate_content(
-            model=model, contents=user,
-            config=types.GenerateContentConfig(system_instruction=system, temperature=temperature))
+            model=model, contents=user, config=types.GenerateContentConfig(system_instruction=system))
         if not r.text:  # blocked or empty reply: let the assistant fall back to the extractive answer
             raise RuntimeError("Gemini returned no text")
         return r.text.strip()

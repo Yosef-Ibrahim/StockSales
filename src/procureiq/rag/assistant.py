@@ -1,4 +1,5 @@
 """ProcureAssistant: guardrails -> retrieval over the knowledge-base PDF -> optional SQL -> a plain answer."""
+import logging
 import re
 from pathlib import Path
 
@@ -8,6 +9,8 @@ from .pdf_loader import load_chunks
 from .prompts import SYSTEM, answer_prompt
 from .retriever import BM25Retriever, tok
 from .text_to_sql import TextToSQL
+
+log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULTS = {"knowledge_base_pdf": "docs/knowledge_base/ProcureIQ_Knowledge_Base.pdf",
@@ -108,7 +111,8 @@ class ProcureAssistant:
         if self.sql.available and DATA_Q.search(question):
             try:
                 data = self.sql.run(question)
-            except Exception:
+            except Exception as e:
+                log.warning("text-to-SQL failed: %s", e)
                 data = None
         if not hits and not data:
             return self.reply(NOT_FOUND, "no-answer")
@@ -116,7 +120,8 @@ class ProcureAssistant:
         if self.llm:
             try:
                 answer, mode = self.llm(SYSTEM, answer_prompt(question, hits, history, data)), "gemini"
-            except Exception:
+            except Exception as e:  # key/model/quota problems show up here: log them, then answer extractively
+                log.warning("Gemini call failed, using the extractive answer: %s", e)
                 answer = extractive(question, hits)
         else:
             answer = extractive(question, hits)
