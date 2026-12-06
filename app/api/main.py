@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from fastapi import FastAPI, HTTPException  # noqa: E402
 from fastapi.responses import FileResponse  # noqa: E402
+from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from procureiq.rag import ProcureAssistant  # noqa: E402
 
@@ -21,6 +22,7 @@ from .schemas import (AskRequest, AskResponse, ForecastRequest, ProcurementReque
 
 app = FastAPI(title="ProcureIQ", version="0.4.0")
 assistant = ProcureAssistant()  # also loads .env, so model and LLM settings are available below
+app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
 
 
 @app.get("/")

@@ -63,7 +63,7 @@ class ProcureAssistant:
 
     def info(self):
         return {"pages": max(c["page"] for c in self.chunks), "passages": len(self.chunks),
-                "mode": "azure-openai" if self.llm else "extractive", "sql": self.sql.available}
+                "mode": "gemini" if self.llm else "extractive", "sql": self.sql.available}
 
     @staticmethod
     def reply(answer, mode, sources=()):
@@ -115,7 +115,7 @@ class ProcureAssistant:
         mode = "extractive"
         if self.llm:
             try:
-                answer, mode = self.llm(SYSTEM, answer_prompt(question, hits, history, data)), "azure-openai"
+                answer, mode = self.llm(SYSTEM, answer_prompt(question, hits, history, data)), "gemini"
             except Exception:
                 answer = extractive(question, hits)
         else:
