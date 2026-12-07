@@ -6,6 +6,7 @@
 [![Forecast Horizon](https://img.shields.io/badge/Forecast_Horizon-16_Days_Direct-059669)](#5-demand-forecasting-model-single-model-lightgbm)
 [![Validation NWRMSLE](https://img.shields.io/badge/Validation_NWRMSLE-0.5925-059669)](#6-model-benchmark--validation-results)
 [![Test Predictions](https://img.shields.io/badge/16--Day_Test_Rows-3%2C370%2C464_Scored-2563EB)](#8-16-day-test-forecast-2017-08-16--2017-08-31)
+[![Promo Uplift](https://img.shields.io/badge/Model_2-LightGBM_T--Learner_Uplift-7C3AED)](#9-promotion-impact--discount-decision-model-model-2)
 
 ---
 
@@ -23,6 +24,8 @@ Supermarkets generate millions of daily point-of-sale records yet often rely on 
 | **Unit Error (WAPE)** | **`53.14%`** vs. `62.14%` (`rolling_mean_7`) | **−9.0 percentage points** reduction in daily SKU-level unit error |
 | **Volume Calibration** | Leak-free `×1.2712` / `×1.2904` multiplier → **`-6.18%` Bias** (from `-26.20%`) | Eliminates `expm1(log1p)` geometric-mean under-ordering for procurement |
 | **16-Day Test Forecast** | **`3,370,464`** scored rows (`2017-08-16` → `2017-08-31`), **`12.94M`** calibrated units | Ready for Power BI dashboards, safety-stock planning & RAG queries |
+| **Promotion Impact (Model 2)** | **LightGBM T-Learner** (`Control` RMSLE **`0.5935`**, `Treated` **`0.6597`**) | Monotonic uplift lift (`+2.63` → `+16.58` units across Q0–Q4); separates gain vs. loss |
+| **Discount Decision Engine** | **`174,685`** pairs scored at `20%` discount (`35%` margin): **`42,224` Gain / `68,474` Loss** | Flags unprofitable discounts & isolates `63,987` low-baseline SKUs in Gold |
 
 ---
 
@@ -36,9 +39,10 @@ Supermarkets generate millions of daily point-of-sale records yet often rely on 
 6. [Model Benchmark & Validation Results](#6-model-benchmark--validation-results)
 7. [Feature Importance & Demand Drivers](#7-feature-importance--demand-drivers)
 8. [16-Day Test Forecast (2017-08-16 → 2017-08-31)](#8-16-day-test-forecast-2017-08-16--2017-08-31)
-9. [Honest Limitations & Future Work](#9-honest-limitations--future-work)
-10. [Decision Support Platform (Dashboard, API & RAG)](#10-decision-support-platform-dashboard-api--rag)
-11. [Repository Map & How to Reproduce](#11-repository-map--how-to-reproduce)
+9. [Promotion Impact & Discount Decision Model (Model 2)](#9-promotion-impact--discount-decision-model-model-2)
+10. [Honest Limitations & Future Work](#10-honest-limitations--future-work)
+11. [Decision Support Platform (Dashboard, API & RAG)](#11-decision-support-platform-dashboard-api--rag)
+12. [Repository Map & How to Reproduce](#12-repository-map--how-to-reproduce)
 
 ---
 
@@ -51,7 +55,7 @@ Supermarkets generate millions of daily point-of-sale records yet often rely on 
 
 ### ProcureIQ Core Pillars
 1. **16-Day Demand Forecasting Model *(Completed & Evaluated in Gold)*** — Direct Multi-Horizon LightGBM predicting daily `unit_sales` per `(store_nbr, item_nbr)` with Favorita perishable weighting (`1.25×`).
-2. **Promotion Impact & Inventory Logic** — Promotion lift estimation, reorder/safety-stock scenario modeling (`src/procureiq/inventory/`, `src/procureiq/models/promo_impact/`).
+2. **Promotion Impact & Discount Decision Model *(Completed & Evaluated in Gold)*** — LightGBM **T-Learner** (`promotion_impact_training.ipynb`) estimating counterfactual promo demand uplift + revenue/profit break-even decisions (`src/procureiq/inventory/`, `src/procureiq/models/promo_impact/`).
 3. **AI Procurement Assistant (RAG + Text-to-SQL)** — Natural-language Q&A backed by a PDF knowledge base + DuckDB warehouse (`src/procureiq/rag/`).
 4. **Interactive Analytics & BI** — Power BI semantic model + 4-page Plotly/Dash analytical dashboard (`dashboard/`).
 
@@ -244,16 +248,61 @@ All downstream outputs live under `abfss://gold@stocksensestorge.dfs.core.window
 
 ---
 
-## 9. Honest Limitations & Future Work
+## 9. Promotion Impact & Discount Decision Model (Model 2)
+
+While **Model 1** predicts expected future demand for inventory replenishment, **Model 2** (`promotion_impact_training.ipynb`) answers the commercial pricing question: *"If we run a promotion / discount (e.g. `20%`) on a specific `(store_nbr, item_nbr)`, will demand increase enough to gain or lose revenue and net profit?"*
+
+### Two-Layer Architecture
+
+1. **Counterfactual ML Layer — LightGBM T-Learner (`59` features):**
+   Consumes `Gold/Demand Forecasting Data/Training/` (dropping `future_promo_days_16` to avoid simulation conflicts; `4` categoricals `store_nbr`, `item_nbr`, `city`, `state` + `55` numeric/binary features) with a **3-week temporal embargo** (`train`: `2017-01-31` → `2017-06-13`; `val`: `>= 2017-07-04`, `1,112,274` rows):
+   - **`model_control` (`target_onpromotion == False`):** Trained on `2,494,650` sampled non-promo rows to predict baseline sales $\hat{Q}_0$. Best Validation **RMSLE = `0.5935`** (Train `0.5940`, early stopping @ `102`).
+   - **`model_treated` (`target_onpromotion == True`):** Trained on `1,559,260` sampled promo rows to predict promotional sales $\hat{Q}_1$. Best Validation **RMSLE = `0.6597`** (Train `0.5704`, early stopping @ `81`).
+   - **Demand Uplift %:** $\text{Uplift} = (\hat{Q}_1 - \hat{Q}_0) / \hat{Q}_0$.
+
+2. **Financial Decision Layer (Revenue & Net Profit Simulation):**
+   Because the historical Favorita dataset contains binary `onpromotion` (`True`/`False`) without historical `unit_price`, `cost`, or `discount_pct`, the decision engine evaluates any user-chosen discount $d$ and baseline gross margin $m$ on top of the ML-predicted demand uplift $u$:
+   - **Revenue Change %:** $\big((1 + u)(1 - d) - 1\big) \times 100$ *(price cancels out; at $d = 20\%$, break-even requires $> +25\%$ uplift)*.
+   - **Net Profit Change %:** $\big((1 + u)(1 - d / m) - 1\big) \times 100$ *(at $d = 20\%$ and $m = 35\%$, break-even requires $> +133.3\%$ uplift)*.
+
+### Validation Uplift Check (Monotonicity Across Quintiles)
+
+Grouping the `1,112,274` validation rows by predicted uplift quantile (`0` = lowest, `4` = highest) confirms that the T-Learner cleanly separates low-response from high-response cases:
+
+| Predicted Uplift Quantile | No Promo (Actual Avg) | With Promo (Actual Avg) | Actual Observed Diff |
+|---:|---:|---:|---:|
+| **0 (Lowest)** | `1.67` | `4.30` | **`+2.63`** |
+| **1** | `1.36` | `4.77` | **`+3.42`** |
+| **2** | `1.70` | `6.52` | **`+4.82`** |
+| **3** | `3.22` | `9.97` | **`+6.75`** |
+| **4 (Highest)** | `12.88` | `29.46` | **`+16.58`** |
+
+### 16-Day Test Recommendations & Gold Artifacts
+
+Scoring all **`174,685`** active `(store_nbr, item_nbr)` pairs across the 16-day `Gold/Testing/` horizon (`20%` discount, `35%` assumed baseline gross margin):
+
+| Recommendation Category | Store-Item Pairs | Meaning |
+|---|---:|---|
+| **`Promote (Profit Gain)`** | **`42,224`** | Uplift outweighs the `20%` margin cut — net profit increases |
+| **`Do Not Discount (Profit Loss)`** | **`68,474`** | Sales/revenue may rise, but net profit drops after discounting |
+| **`Low Baseline (<10 units)`** | **`63,987`** | Inactive/slow-moving SKUs excluded from % uplift ranking |
+
+- **Gold Model Artifacts:** `abfss://gold@stocksensestorge.dfs.core.windows.net/Promo_Uplift_Model/artifacts_parquet/` (serialized `model_control_str`, `model_treated_str`, and category maps `maps_json`).
+- **Gold Recommendations Table:** `abfss://gold@stocksensestorge.dfs.core.windows.net/Promo_Uplift_Model/Testing_Recommendations/` (`pred_units_no_promo`, `pred_units_with_promo`, `extra_units`, `demand_uplift_pct`, `revenue_change_at_20pct_discount`, `profit_change_at_20pct_discount`, `recommendation`).
+
+---
+
+## 10. Honest Limitations & Future Work
 
 1. **Historical `onpromotion` Selection Bias:** In Favorita `train.csv`, rows exist only when `unit_sales != 0`, so zero-sales densified rows received `target_onpromotion = False` in `Training/` and `Validation`. In `test.csv`, `onpromotion` is recorded for all rows (`5.89%` `True`), including rows that may ultimately sell `0`. Future iteration: run a promo-ablation benchmark and forward-fill multi-day promotion windows onto densified zero-sales rows.
 2. **Cold-Start Assumption (`21.10%` of Test):** Assigning `0.0` is safe when a store does not carry an item, but brand-new items launched nationwide just before `2017-08-16` could benefit from an `item_avg_rm28` / `store_family_avg_rm28` fallback.
 3. **Post-Payday Spike (Day +7):** Horizon 7 (`2017-08-01`) showed the highest calibrated under-prediction (`-17.53%` bias) right after July 31 month-end payday; adding a continuous `days_since_payday` feature is a high-value improvement.
 4. **Multi-Origin Validation & Same-Weekday Lags:** Adding `lag_7/14/21/28` aligned to the *target* weekday (rather than `origin_date`) and averaging validation across 2–3 origins would further harden generalization.
+5. **Binary `onpromotion` & Selection Bias (Model 2):** Because Favorita lacks historical `unit_price`, `cost`, and `discount_pct`, Model 2 estimates average binary promotion uplift (`True` vs. `False`) and leaves discount % / margin simulation to the financial decision layer; historical promo selection bias can also inflate T-Learner estimates on sparse SKUs (mitigated via the `<10` unit baseline guard and profit-margin hurdle).
 
 ---
 
-## 10. Decision Support Platform (Dashboard, API & RAG)
+## 11. Decision Support Platform (Dashboard, API & RAG)
 
 Beyond the Databricks forecasting pipeline, this repository integrates the decision-support application layer:
 
@@ -265,7 +314,7 @@ Beyond the Databricks forecasting pipeline, this repository integrates the decis
 
 ---
 
-## 11. Repository Map & How to Reproduce
+## 12. Repository Map & How to Reproduce
 
 ```text
 DEPI-Graduation-Project/
@@ -273,6 +322,8 @@ DEPI-Graduation-Project/
 ├── Data Preprocessing.ipynb               # Notebook 1: Bronze -> Silver cleaned (125.5M rows + oil fill)
 ├── Data Integation.ipynb                  # Notebook 2: Joins + calendar + locale-aware holidays
 ├── Prepared Data(Machine) (1).ipynb       # Notebook 3: Initial lags/rolling & Pearson correlation screen
+├── demand_forecasting_training.ipynb      # Model 1: Single Direct Multi-Horizon LightGBM (16-day forecast)
+├── promotion_impact_training.ipynb        # Model 2: LightGBM T-Learner promo uplift & discount decision engine
 ├── docs/
 │   ├── figures/                           # Benchmark, per-horizon, feature gain & 16-day forecast PNGs
 │   └── knowledge_base/                    # ProcureIQ_Knowledge_Base.pdf for RAG
@@ -288,7 +339,8 @@ DEPI-Graduation-Project/
 3. Run **`Data Integation.ipynb`** → writes `silver/data_integrated/`.
 4. Run **`Demand Forcasting Data.ipynb`** *(Gold Feature Engineering)* → writes `135.7M` training rows and `2.79M` test rows to `gold/Demand Forecasting Data/`.
 5. Run **`Demand Forecasting Training.ipynb`** *(executed output saved in `demand_forecasting_training (2).ipynb`)* on Databricks Serverless (`Environment v6`) → trains the Single Direct Multi-Horizon LightGBM model and exports all validation metrics, test forecasts, and serialized model artifacts to `gold/Demand Forecasting Predictions/`.
-6. Run the local web app & dashboard (optional):
+6. Run **`promotion_impact_training.ipynb`** on Azure Databricks → trains the LightGBM T-Learner (`Control` & `Treated`), generates learning/uplift/sensitivity diagnostics, and exports serialized models + 16-day discount recommendations to `gold/Promo_Uplift_Model/`.
+7. Run the local web app & dashboard (optional):
    ```bash
    python -m uvicorn app.api.main:app --reload --port 8000
    python dashboard/plotly_app/app.py
