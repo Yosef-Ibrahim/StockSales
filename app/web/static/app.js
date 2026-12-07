@@ -20,7 +20,7 @@ addEventListener('resize',()=>{fit();RM&&frame(0)});fit();requestAnimationFrame(
 const T=[['forecast','Demand forecast','M5 20v-7M12 20V5M19 20v-11','Predict daily unit sales for any store and product, up to 16 days ahead.'],
 ['promo','Promotion impact','M3 3h8l10 10-8 8L3 11zM8 8h.01','See how many extra units a promotion is expected to sell.'],
 ['procure','Procurement plan','M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10','Get the order quantity that avoids both stockouts and overstock.']];
-$('.brand').innerHTML=LOGO.replace('"av"','"logo"')+'ProcureIQ';
+$('.brand').innerHTML=LOGO.replace('"av"','"logo"')+'StockSense';
 $('#tabs').innerHTML=T.map(([id,l])=>`<button class="tab" data-v="${id}">${l}</button>`).join('');
 $('#cards').innerHTML=T.map(([id,l,d,x],i)=>`<button class="fc" data-v="${id}" style="animation-delay:${.5+i*.12}s"><div class="fi">${ic(d,22)}</div><b>${l}</b><span>${x}</span></button>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)location.hash='#'+b.dataset.v});
@@ -64,7 +64,7 @@ v.addEventListener('input',e=>{if(e.target.type=='range')e.target.nextElementSib
 v.addEventListener('change',async e=>{if(e.target.name!='item_nbr')return;const h=e.target.parentNode.querySelector('.hint');if(!e.target.value){h.textContent='';return}
 const r=await fetch('/api/items/'+e.target.value),i=r.ok?await r.json():null;h.textContent=i?`${i.family}${i.perishable?', perishable':''}`:'Unknown item number'});
 v.querySelector('form').onsubmit=e=>{e.preventDefault();run(id)}}
-const SUG={home:['What is ProcureIQ?','What can I do with the tools?','How do I start a new chat?'],
+const SUG={home:['What is StockSense?','What can I do with the tools?','How do I start a new chat?'],
 forecast:['What do I enter to forecast demand?','What does promotion planned mean?','How many days can I forecast?'],
 promo:['What does promotion lift mean?','What is store type?','How do I read the result?'],
 procure:['What is service level?','What is lead time?','How is the order quantity calculated?']};
@@ -84,7 +84,7 @@ function addMsg(role,html){const m=document.createElement('div');m.className='ms
 function persist(){const l=loadChats().filter(c=>c.id!=cur.id);cur.updated=Date.now();l.unshift(cur);saveChats(l)}
 function clearDom(){cur=null;hist=[];$$('#msgs .msg').forEach(n=>n.remove());$('#empty').classList.remove('gone')}
 function showView(v){const h=v=='history';$('#hp').classList.toggle('gone',!h);$('#bk').classList.toggle('gone',!h);$('#bl').classList.toggle('gone',h);$('#cf').classList.toggle('gone',h);
-$('#bttl').textContent=h?'Chat history':'ProcureIQ Guide';$('#bsub').textContent=h?'Saved in this browser':'Ask how any page or field works';if(h)renderHistory()}
+$('#bttl').textContent=h?'Chat history':'StockSense Guide';$('#bsub').textContent=h?'Saved in this browser':'Ask how any page or field works';if(h)renderHistory()}
 function newChat(){clearDom();showView('chat');setTimeout(()=>$('#cq').focus(),50)}
 function renderHistory(){const l=loadChats();$('#hp').innerHTML=l.length?l.map(c=>`<div class="hi2"><button class="pill" data-c="${c.id}" type="button"><b>${esc(c.title)}</b><small>${new Date(c.updated).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}</small></button><button class="del" data-d="${c.id}" aria-label="Delete chat" title="Delete chat" type="button">&times;</button></div>`).join('')+'<button class="lnk" id="ca" type="button">Clear all history</button>':'<p class="dim">No saved chats yet. Your conversations are saved in this browser.</p>'}
 async function send(t){if(busy)return;busy=true;showView('chat');$('#empty').classList.add('gone');addMsg('user',esc(t));

@@ -1,4 +1,4 @@
-/* ProcureIQ — Plotly dashboard chassis (mirrors dashboard/theme.json) */
+/* StockSense — Plotly dashboard chassis (mirrors dashboard/theme.json) */
 
 :root {
   --bg: #07101F;
@@ -109,6 +109,43 @@ a { color: var(--green); text-decoration: none; }
   background: var(--panel) !important; color: var(--text) !important;
   border: 1px solid var(--border) !important; border-radius: 9px;
 }
+
+/* Inside the popup Dash still ships light-theme defaults: dark navy labels on a
+   dark panel, and a white year stepper with near-white text. Both are unreadable
+   on our background, so the calendar header, weekday row and stepper are reset. */
+.dash-datepicker-calendar-month-header { color: var(--text) !important; font-weight: 600; }
+.dash-datepicker-calendar thead th span { color: var(--muted) !important; font-size: 10px; }
+.dash-datepicker-month-nav { color: var(--muted) !important; background: transparent !important; }
+.dash-datepicker-month-nav svg, .dash-datepicker-month-nav path { fill: currentColor !important; }
+.dash-datepicker-month-nav:hover { color: var(--text) !important; }
+
+/* year stepper */
+.dash-datepicker-controls .dash-input,
+.dash-datepicker-controls .dash-input-container {
+  background: #0B1428 !important; color: var(--text) !important;
+  border: 1px solid var(--border) !important; border-radius: 6px !important;
+}
+.dash-datepicker-controls .dash-input-element {
+  background: transparent !important; color: var(--text) !important;
+  font-weight: 600; text-align: center; width: 46px;
+}
+.dash-datepicker-controls .dash-input-element::-webkit-inner-spin-button,
+.dash-datepicker-controls .dash-input-element::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.dash-datepicker-controls .dash-input-stepper {
+  color: var(--muted) !important; background: transparent !important; border: none !important;
+}
+.dash-datepicker-controls .dash-input-stepper:hover { color: var(--green) !important; }
+.dash-datepicker-controls .dash-input-stepper svg,
+.dash-datepicker-controls .dash-input-stepper path { fill: currentColor !important; }
+
+/* day cells */
+.dash-datepicker-calendar-date-inside span { color: var(--text) !important; }
+.dash-datepicker-calendar-date-outside span { color: #4A5780 !important; }
+.dash-datepicker-calendar-date-highlighted { background: #14304A !important; border-radius: 4px; }
+.dash-datepicker-calendar-date-inside:hover { background: #1C2740 !important; border-radius: 4px; }
+.dash-datepicker-calendar-date-selected,
+.dash-datepicker-calendar-date-selected:hover { background: var(--green) !important; border-radius: 4px; }
+.dash-datepicker-calendar-date-selected span { color: #04121A !important; font-weight: 700; }
 
 /* Checklist (store type) */
 .type-list { display: flex; gap: 4px; height: 36px; align-items: center; }

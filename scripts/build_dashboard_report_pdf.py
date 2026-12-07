@@ -25,7 +25,7 @@ from reportlab.platypus import (BaseDocTemplate, Flowable, Frame, KeepTogether, 
                                 PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "dashboard" / "ProcureIQ_Dashboard_Report.pdf"
+OUT = ROOT / "dashboard" / "StockSense_Dashboard_Report.pdf"
 
 FONT_DIR = r"C:\Windows\Fonts"
 pdfmetrics.registerFont(TTFont("AR", os.path.join(FONT_DIR, "arial.ttf")))
@@ -450,7 +450,7 @@ def cover(canvas, doc):
     canvas.line(MARGIN, H - 210, MARGIN + 120, H - 210)
     canvas.setFillColor(colors.white)
     canvas.setFont("Helvetica-Bold", 34)
-    canvas.drawString(MARGIN + 18, H - 125, "ProcureIQ")
+    canvas.drawString(MARGIN + 18, H - 125, "StockSense")
     canvas.setFillColor(GREEN)
     canvas.setFont("Helvetica", 15)
     canvas.drawString(MARGIN + 18, H - 148, "Dashboard Data Report")
@@ -463,7 +463,7 @@ def cover(canvas, doc):
     canvas.setFont("Helvetica", 9)
     canvas.setFillColor(colors.HexColor("#93A1CC"))
     canvas.drawString(MARGIN, 60, "dashboard/data  |  dashboard/model/star_schema.bim  |  dashboard/theme.json")
-    canvas.drawRightString(W - MARGIN, 60, "ProcureIQ Analytics")
+    canvas.drawRightString(W - MARGIN, 60, "StockSense Analytics")
     canvas.restoreState()
 
 
@@ -473,7 +473,7 @@ def later(canvas, doc):
     canvas.rect(0, H - 6, W, 6, stroke=0, fill=1)
     canvas.setFillColor(colors.HexColor("#93A1CC"))
     canvas.setFont("Helvetica", 7.5)
-    canvas.drawString(MARGIN, 28, "ProcureIQ — Dashboard Data Report")
+    canvas.drawString(MARGIN, 28, "StockSense — Dashboard Data Report")
     canvas.drawRightString(W - MARGIN, 28, f"{doc.page}")
     canvas.restoreState()
 
@@ -482,8 +482,8 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc = BaseDocTemplate(str(OUT), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
                           topMargin=MARGIN, bottomMargin=MARGIN,
-                          title="ProcureIQ Dashboard Data Report", author="ProcureIQ",
-                          creator="ProcureIQ", producer="ProcureIQ")
+                          title="StockSense Dashboard Data Report", author="StockSense",
+                          creator="StockSense", producer="StockSense")
     frame_cover = Frame(MARGIN, MARGIN, USABLE, H - 2 * MARGIN, id="cover")
     frame_body = Frame(MARGIN, MARGIN + 10, USABLE, H - 2 * MARGIN - 10, id="body")
     doc.addPageTemplates([

@@ -1,4 +1,4 @@
-"""ProcureIQ — interactive Plotly/Dash dashboard.
+"""StockSense — interactive Plotly/Dash dashboard.
 
 Run:
     python dashboard/plotly_app/app.py
@@ -32,9 +32,9 @@ DEFAULT = D.Filters(start=MODEL.start, end=MODEL.end)
 def topbar(page_label: str, index: int) -> html.Div:
     return html.Div([
         html.Div([
-            html.Div("P", className="mark"),
+            html.Div("S", className="mark"),
             html.Div([
-                html.H1(["Procure", html.Span("IQ")]),
+                html.H1(["Stock", html.Span("Sense")]),
                 html.Div("Favorita retail analytics · sample: 10 stores · 237 items · "
                          "Jan 2013 – Aug 2017", className="subtitle"),
             ]),
@@ -116,7 +116,7 @@ def canvas(index: int, label: str, body: list, export: bool = False) -> html.Div
         html.Div(body, id="page-body"),
         html.Div([
             html.Span("Net units exclude returns · promotions are observed, not causal"),
-            html.Span("ProcureIQ · Power BI replica in Plotly"),
+            html.Span("StockSense · Power BI replica in Plotly"),
         ], className="footer"),
     ], className="canvas")
 
@@ -137,7 +137,7 @@ def app_shell() -> html.Div:
     ], className="app")
 
 
-app = Dash(__name__, title="ProcureIQ · Analytics", update_title=None,
+app = Dash(__name__, title="StockSense · Analytics", update_title=None,
            suppress_callback_exceptions=True)
 server = app.server
 app.layout = html.Div([dcc.Location(id="url"), html.Div(id="root")])

@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.platypus import CondPageBreak, HRFlowable, PageBreak, Paragraph, SimpleDocTemplate
 
-OUT = Path(__file__).resolve().parents[1] / "docs/knowledge_base/ProcureIQ_Knowledge_Base.pdf"
+OUT = Path(__file__).resolve().parents[1] / "docs/knowledge_base/StockSense_Knowledge_Base.pdf"
 W, H = A4
 NAVY, GREEN, AMBER, INK = (colors.HexColor(c) for c in ("#0a1226", "#1fae7c", "#f2a900", "#1c2440"))
 H1 = ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=19, leading=23, textColor=NAVY, spaceBefore=12, spaceAfter=3)
@@ -38,8 +38,8 @@ def ul(items):
 
 
 # ---------------------------------------------------------------- content
-h1("1. About ProcureIQ")
-ul(["ProcureIQ helps supermarkets and retail stores decide how much of each product to order and which products to promote. "
+h1("1. About StockSense")
+ul(["StockSense helps supermarkets and retail stores decide how much of each product to order and which products to promote. "
     "It turns past sales into demand forecasts and turns forecasts into clear order recommendations.",
     "It solves three common problems: not knowing how much of each product to order, overstocking or understocking compared with "
     "real demand, and not knowing which products make good promotion candidates or how much extra a promotion will sell.",
@@ -51,7 +51,7 @@ ul(["ProcureIQ helps supermarkets and retail stores decide how much of each prod
 
 h1("2. Using the Website")
 ul(["Start page: the first screen welcomes you. Press Get started, or choose one of the three tool cards, to open a tool.",
-    "Moving between tools: use the tabs at the top of the page. Press the ProcureIQ logo to return to the start page.",
+    "Moving between tools: use the tabs at the top of the page. Press the StockSense logo to return to the start page.",
     "Help chat: press the round icon at the bottom right to open it, type your question and press Enter or the arrow button. "
     "The suggested questions change with the page you are on.",
     "New chat: press the plus button at the top of the help chat to start a fresh conversation.",
@@ -118,8 +118,8 @@ ul(["Choose the exact store and product you are planning for.",
     "Forecast no further than 16 days ahead."])
 
 h1("8. Frequently Asked Questions")
-ul(["Q: What is ProcureIQ? A: ProcureIQ is a website that helps stores forecast demand, measure the effect of promotions and plan how much to order.",
-    "Q: What can I do with ProcureIQ? A: Use Demand Forecast to predict daily sales, Promotion Impact to see how many extra units a "
+ul(["Q: What is StockSense? A: StockSense is a website that helps stores forecast demand, measure the effect of promotions and plan how much to order.",
+    "Q: What can I do with StockSense? A: Use Demand Forecast to predict daily sales, Promotion Impact to see how many extra units a "
     "promotion will sell, and Procurement Plan to find out how much to order.",
     "Q: Do I need to type anything? A: Only numbers such as stock and lead time. Everything else is chosen from lists and date pickers.",
     "Q: How many days can I forecast? A: Up to 16 days at a time.",
@@ -132,7 +132,7 @@ ul(["Q: What is ProcureIQ? A: ProcureIQ is a website that helps stores forecast 
     "Your entries are fine, so try again later.",
     "Q: How do I start a new chat or see old chats? A: Use the plus button for a new chat and the clock button for your history. "
     "Chats are saved in this browser.",
-    "Q: Why does the help chat not answer my question? A: It only knows about ProcureIQ. Try asking about a tool, a field or a term "
+    "Q: Why does the help chat not answer my question? A: It only knows about StockSense. Try asking about a tool, a field or a term "
     "such as lift or safety stock."])
 
 
@@ -145,7 +145,7 @@ def cover(c, d):
         c.setFillColor(AMBER if i % 6 == 0 else GREEN); c.setFillAlpha(.55)
         c.roundRect(i * W / n + 3, 0, W / n - 6, h, 3, stroke=0, fill=1)
     c.setFillAlpha(1); c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 46)
-    c.drawString(2.2 * cm, H - 9 * cm, "ProcureIQ")
+    c.drawString(2.2 * cm, H - 9 * cm, "StockSense")
     c.setFillColor(AMBER); c.setFont("Helvetica", 20); c.drawString(2.2 * cm, H - 10.4 * cm, "Guide")
     c.setFillColor(colors.HexColor("#c9d3f5")); c.setFont("Helvetica", 11)
     c.drawString(2.2 * cm, H - 12.2 * cm, "Forecast demand, measure promotion impact and plan what to order.")
@@ -157,6 +157,6 @@ def later(c, d):
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2 * cm, bottomMargin=2 * cm,
-                  title="ProcureIQ Guide", author="ProcureIQ", creator="ProcureIQ", producer="ProcureIQ").build(
+                  title="StockSense Guide", author="StockSense", creator="StockSense", producer="StockSense").build(
     [PageBreak()] + S, onFirstPage=cover, onLaterPages=later)
 print("Wrote", OUT)

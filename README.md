@@ -1,4 +1,4 @@
-# ProcureIQ — Data Pipeline Documentation
+# StockSense — Data Pipeline Documentation
 
 **Domain:** grocery sales forecasting (Corporación Favorita, Ecuador)
 **Data window:** 2013-01-01 → 2017-08-31

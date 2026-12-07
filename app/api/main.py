@@ -1,4 +1,4 @@
-"""FastAPI backend: the ProcureIQ website, the model gateway and the help chatbot.
+"""FastAPI backend: the StockSense website, the model gateway and the help chatbot.
 
 Run from the project root:  python -m uvicorn app.api.main:app --reload --port 8000
 Interactive API docs (the model input contract):  http://localhost:8000/docs
@@ -13,14 +13,14 @@ from fastapi import FastAPI, HTTPException  # noqa: E402
 from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
-from procureiq.rag import ProcureAssistant  # noqa: E402
+from stocksense.rag import ProcureAssistant  # noqa: E402
 
 from . import model_client as models  # noqa: E402
 from . import reference as ref  # noqa: E402
 from .schemas import (AskRequest, AskResponse, ForecastRequest, ProcurementRequest,  # noqa: E402
                       PromoImpactRequest)
 
-app = FastAPI(title="ProcureIQ", version="0.4.0")
+app = FastAPI(title="StockSense", version="0.4.0")
 assistant = ProcureAssistant()  # also loads .env, so model and LLM settings are available below
 app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
 

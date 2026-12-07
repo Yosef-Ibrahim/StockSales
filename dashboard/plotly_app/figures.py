@@ -1,4 +1,4 @@
-"""Plotly figures for the ProcureIQ dashboard (shared by the app and the PDF)."""
+"""Plotly figures for the StockSense dashboard (shared by the app and the PDF)."""
 
 from __future__ import annotations
 
