@@ -1,0 +1,25 @@
+{
+  "name": "StockSense Dark",
+  "source": "dashboard/plotly_app/theme.py and dashboard/plotly_app/assets/style.css",
+  "font": {
+    "family": "Segoe UI",
+    "origin": "dashboard/plotly_app/theme.py:15"
+  },
+  "tokens": {
+    "background": {"hex": "#07101F", "origin": "dashboard/plotly_app/theme.py:3"},
+    "surface": {"hex": "#0F1730", "origin": "dashboard/plotly_app/theme.py:4"},
+    "surface-raised": {"hex": "#12182B", "origin": "dashboard/plotly_app/assets/style.css:6"},
+    "border": {"hex": "#1C2740", "origin": "dashboard/plotly_app/theme.py:5"},
+    "text": {"hex": "#E8ECFF", "origin": "dashboard/plotly_app/theme.py:6"},
+    "text-muted": {"hex": "#93A1CC", "origin": "dashboard/plotly_app/theme.py:7"},
+    "accent": {"hex": "#35E0A1", "origin": "dashboard/plotly_app/theme.py:8"},
+    "accent-soft": {"hex": "#0FB5A0", "origin": "dashboard/plotly_app/theme.py:12"},
+    "positive": {"hex": "#35E0A1", "origin": "dashboard/plotly_app/theme.py:8"},
+    "warning": {"hex": "#FFC53D", "origin": "dashboard/plotly_app/theme.py:9"},
+    "negative": {"hex": "#FF5D8F", "origin": "dashboard/plotly_app/theme.py:10"}
+  },
+  "series": {
+    "colors": ["#35E0A1", "#FFC53D", "#FF5D8F", "#5B3DF0", "#0FB5A0", "#8FB3FF"],
+    "origin": "dashboard/plotly_app/theme.py:8-13"
+  }
+}
