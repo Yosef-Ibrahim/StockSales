@@ -14,6 +14,7 @@ from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from procureiq.rag import ProcureAssistant  # noqa: E402
+from procureiq.rag.explain_rag import explain_forecast, explain_promo_decision  # noqa: E402
 
 from . import model_client as models  # noqa: E402
 from . import reference as ref  # noqa: E402
@@ -72,3 +73,22 @@ def ask(req: AskRequest):
         return assistant.ask(req.question, req.history)  # sources stay internal: the response model leaves them out
     except Exception as e:
         raise HTTPException(500, str(e))
+
+
+@app.get("/api/explain/forecast")
+def api_explain_forecast(
+    store_nbr: int,
+    item_nbr: int,
+    target_date: str,
+    question: str = "ليه الكمية المتوقعة كده في اليوم ده؟",
+):
+    return explain_forecast(store_nbr, item_nbr, target_date, question)
+
+
+@app.get("/api/explain/promo")
+def api_explain_promo(
+    store_nbr: int,
+    item_nbr: int,
+    question: str = "ليه قرار الخصم طلع كده؟",
+):
+    return explain_promo_decision(store_nbr, item_nbr, question)
