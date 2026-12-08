@@ -1,6 +1,8 @@
 # StockSense — Intelligent Retail Demand Forecasting & Procurement Decision Support System
 
 > **DEPI Graduation Project** · Built on the **Corporación Favorita Grocery Sales** dataset (`125.5M+` historical records, `54` stores, `4,036` active SKUs) using **Azure Data Lake Storage Gen2**, **Azure Databricks (PySpark + Serverless)**, **LightGBM**, **FastAPI + Tabular RAG**, and **Power BI / Plotly Dash**.
+>
+> **Team:** Eng Fatma · Eng Yasmin · Eng Kerollos · Eng Mina · Eng Esraa and Eng Youssef Ibrahim
 
 [![Data Window](https://img.shields.io/badge/Data_Window-2013--01--01_to_2017--08--31-0284C7)](#2-dataset--lakehouse-architecture)
 [![Forecast Horizon](https://img.shields.io/badge/Forecast_Horizon-16_Days_Direct-059669)](#5-demand-forecasting-model-single-model-lightgbm)
@@ -31,6 +33,7 @@ Supermarkets generate millions of daily point-of-sale records yet often rely on 
 
 ## Table of Contents
 
+0. [Presentation Decks](#0-presentation-decks)
 1. [Problem Statement & Project Scope](#1-problem-statement--project-scope)
 2. [Dataset & Lakehouse Architecture](#2-dataset--lakehouse-architecture)
 3. [Data Engineering Pipeline (Bronze → Silver → Gold)](#3-data-engineering-pipeline-bronze--silver--gold)
@@ -43,6 +46,41 @@ Supermarkets generate millions of daily point-of-sale records yet often rely on 
 10. [Honest Limitations & Future Work](#10-honest-limitations--future-work)
 11. [Decision Support Platform (Dashboard, API & RAG)](#11-decision-support-platform-dashboard-api--rag)
 12. [Repository Map & How to Reproduce](#12-repository-map--how-to-reproduce)
+
+---
+
+## 0. Presentation Decks
+
+Three decks ship at the repository root. They are **generated, not hand-edited** — a changed number or a reworded sentence means editing `build_presentation.py` and rebuilding.
+
+| File | Slides | What it covers |
+|---|---|---|
+| **`StockSense_EcoScan_Deck.pptx`** | `37` | The whole graduation story in one file. **Part one (1–28) — StockSense from the merchant's side:** the shelf, the order, the discount. **Part two (29–37) — EcoScan from the shopper's side:** the aisle, the pack, the habit. |
+| `StockSense_Project_Deck.pptx` | `29` | StockSense on its own, with its own closing slide. |
+| `EcoScan_Deck.pptx` | `7` | EcoScan on its own, as the companion project. |
+
+### What is inside every slide
+
+- **A painted background, unique per slide** — mesh gradients, cartographic contours, orbit rings, a perspective grid, a bar silhouette, layered area waves, a halftone field, a node graph, a spiral, soft light beams or a colour mosaic, all drawn in the project palette (`#07101F` base, mint `#35E0A1`, amber `#FFC53D`, pink `#FF5D8F`, blue `#2E8BFF`).
+- **A looping ambient layer** — the background drifts slowly, two soft glow orbs float in opposite directions and a thin ring rotates 360°; the entrance animations on top are ordinary click groups.
+- **A PowerPoint 2010/2013 preset transition** per slide (Prestige, Fracture, Conveyor, Gallery, Reveal, Prism, Flip, Switch, Doors, Window, Peel Off, Page Curl, Origami, Wind, Fly Through, Warp, Ripple …) at `1.2–1.8 s`, each slide different.
+- **Speaker notes** on every slide, citing the README section or notebook output behind each number.
+
+> Transitions and animations only play in **Slide Show → From Beginning** (`F5`), never in editing view. PowerPoint 2016+ recommended; 2010+ required for the newer transitions.
+
+### Rebuilding the decks
+
+```bash
+python build_presentation.py
+```
+
+| File | Role |
+|---|---|
+| `build_presentation.py` | Slide layout, copy, speaker notes and the matplotlib chart variants for all `37 / 29 / 7` slides. Writes the three `.pptx` files into the repo root. |
+| `deck_art.py` | One generative painting per slide plus the glow-orb and ring PNGs, written to `assets/deck_bg/`. |
+| `assets/deck_ss/` | Chart images (benchmark, per-horizon, feature gain, uplift, decision donut, funnel) regenerated on every build. |
+
+Both asset folders are build output and are git-ignored; the decks embed the images, so a clone only needs the two scripts to reproduce them.
 
 ---
 
@@ -319,6 +357,11 @@ Beyond the Databricks forecasting pipeline, this repository integrates the decis
 ```text
 DEPI-Graduation-Project/
 ├── README.md                              # Project documentation & ML results (this file)
+├── StockSense_EcoScan_Deck.pptx           # 37 slides: StockSense (merchant side) + EcoScan (shopper side)
+├── StockSense_Project_Deck.pptx           # 29 slides: StockSense deck on its own
+├── EcoScan_Deck.pptx                      # 7 slides: EcoScan companion deck
+├── build_presentation.py                  # generates all three decks (layout, copy, notes)
+├── deck_art.py                            # generative slide backgrounds + glow/ring layers
 ├── Data Preprocessing.ipynb               # Notebook 1: Bronze -> Silver cleaned (125.5M rows + oil fill)
 ├── Data Integation.ipynb                  # Notebook 2: Joins + calendar + locale-aware holidays
 ├── Prepared Data(Machine) (1).ipynb       # Notebook 3: Initial lags/rolling & Pearson correlation screen
