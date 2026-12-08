@@ -183,7 +183,7 @@ def build(data_dir: Path) -> dict:
     tables.append(dim_date())
 
     return {
-        "name": "ProcureIQ",
+        "name": "StockSense",
         "compatibilityLevel": 1600,
         "model": {
             "culture": "en-US",

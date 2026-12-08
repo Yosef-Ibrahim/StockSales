@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ProcureIQ</title>
+<title>StockSense</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
@@ -16,7 +16,7 @@
 <main>
   <section class="view on" id="v-home">
     <div class="lh">
-      <h1>Let's start with ProcureIQ</h1>
+      <h1>Let's start with StockSense</h1>
       <p class="sub">Forecast demand, measure promotion lift and plan what to order, from a few simple inputs.</p>
       <button class="cta" data-v="forecast">Get started <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="cards" id="cards"></div>
@@ -27,10 +27,10 @@
   <section class="view" id="v-procure"></section>
 </main>
 <!-- help chatbot -->
-<div id="tip">Need help using ProcureIQ? <span>Ask me</span></div>
+<div id="tip">Need help using StockSense? <span>Ask me</span></div>
 <button id="fab" aria-label="Open help chat"><svg class="i1" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg><svg class="i2" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<section id="bot" class="closed" aria-label="ProcureIQ Guide">
-  <div class="bh"><button id="bk" class="ib gone" type="button" aria-label="Back to chat" title="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span id="bl"></span><div class="bt"><b id="bttl">ProcureIQ Guide</b><small id="bsub">Ask how any page or field works</small></div><button id="nc" class="ib" type="button" aria-label="New chat" title="New chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="hb" class="ib" type="button" aria-label="Chat history" title="Chat history"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button id="x" class="ib" type="button" aria-label="Close help chat" title="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hp" class="gone"></div>
+<section id="bot" class="closed" aria-label="StockSense Guide">
+  <div class="bh"><button id="bk" class="ib gone" type="button" aria-label="Back to chat" title="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span id="bl"></span><div class="bt"><b id="bttl">StockSense Guide</b><small id="bsub">Ask how any page or field works</small></div><button id="nc" class="ib" type="button" aria-label="New chat" title="New chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="hb" class="ib" type="button" aria-label="Chat history" title="Chat history"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button id="x" class="ib" type="button" aria-label="Close help chat" title="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hp" class="gone"></div>
   <div id="msgs"><div id="empty"><p>Hi! I can explain what each page and input means.</p><div id="qs" style="display:grid;gap:8px"></div></div></div>
   <form id="cf"><input id="cq" placeholder="Ask about this page" aria-label="Your question" maxlength="600" autocomplete="off"><button class="send" aria-label="Send"></button></form>
 </section>

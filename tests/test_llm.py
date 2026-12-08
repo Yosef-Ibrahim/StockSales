@@ -1,7 +1,7 @@
 import sys
 import types
 
-from procureiq.rag import llm
+from stocksense.rag import llm
 
 
 def test_no_key_means_no_llm(monkeypatch):

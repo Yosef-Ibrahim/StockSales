@@ -45,7 +45,7 @@ def test_answers_have_no_references():
 
 
 def test_typed_questions_get_related_answers():
-    cases = [("what is procureiq ?", "supermarkets"), ("how many days can i forecast", "16"), ("explain safety stock", "extra stock"),
+    cases = [("what is stocksense ?", "supermarkets"), ("how many days can i forecast", "16"), ("explain safety stock", "extra stock"),
              ("how do i see old chats", "clock"), ("what is promo lift", "extra sales"), ("hello", "what would you like"),
              ("what do i enter to forecast demand", "days to forecast"), ("what is the capital of France?", "don't have information")]
     for q, word in cases:

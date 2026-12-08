@@ -1,4 +1,4 @@
-"""ProcureIQ data layer — one star model, two consumers (Dash app + PDF).
+"""StockSense data layer — one star model, two consumers (Dash app + PDF).
 
 The six Favorita files in ``dashboard/data`` are loaded once, merged into a
 single fact frame (sales x items x stores) plus the transaction / oil /

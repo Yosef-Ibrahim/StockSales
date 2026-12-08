@@ -1,6 +1,6 @@
 import pytest
 
-from procureiq.rag.guardrails import check_question, validate_sql
+from stocksense.rag.guardrails import check_question, validate_sql
 
 
 def test_select_gets_limit():

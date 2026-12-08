@@ -1,4 +1,4 @@
-# Data Model — ProcureIQ Dashboard
+# Data Model — StockSense Dashboard
 
 ستار سكيما على بيانات Favorita (Corporación Favorita، الإكوادور) جاهزة لموديل Power BI.
 الـ CSV في `dashboard/data/` والـ Tabular model في `dashboard/model/star_schema.bim`.

@@ -1,5 +1,5 @@
-knowledge_base_pdf: docs/knowledge_base/ProcureIQ_Knowledge_Base.pdf
-warehouse_path: data/warehouse/procureiq.duckdb   # optional: enables text-to-SQL when the file exists
+knowledge_base_pdf: docs/knowledge_base/StockSense_Knowledge_Base.pdf
+warehouse_path: data/warehouse/stocksense.duckdb   # optional: enables text-to-SQL when the file exists
 top_k: 4
 min_score: 0.8
 max_history_turns: 4

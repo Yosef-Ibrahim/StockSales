@@ -1,4 +1,4 @@
-"""FastAPI backend: the ProcureIQ website, the model gateway and the help chatbot.
+"""FastAPI backend: the StockSense website, the model gateway and the help chatbot.
 
 Run from the project root:  python -m uvicorn app.api.main:app --reload --port 8000
 Interactive API docs (the model input contract):  http://localhost:8000/docs
@@ -13,15 +13,15 @@ from fastapi import FastAPI, HTTPException  # noqa: E402
 from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
-from procureiq.rag import ProcureAssistant  # noqa: E402
-from procureiq.rag.explain_rag import explain_forecast, explain_promo_decision  # noqa: E402
+from stocksense.rag import ProcureAssistant  # noqa: E402
+from stocksense.rag.explain_rag import explain_forecast, explain_promo_decision  # noqa: E402
 
 from . import model_client as models  # noqa: E402
 from . import reference as ref  # noqa: E402
 from .schemas import (AskRequest, AskResponse, ForecastRequest, ProcurementRequest,  # noqa: E402
                       PromoImpactRequest)
 
-app = FastAPI(title="ProcureIQ", version="0.4.0")
+app = FastAPI(title="StockSense", version="0.4.0")
 assistant = ProcureAssistant()  # also loads .env, so model and LLM settings are available below
 app.mount("/static", StaticFiles(directory=ROOT / "app/web/static"), name="static")
 
@@ -73,6 +73,37 @@ def ask(req: AskRequest):
         return assistant.ask(req.question, req.history)  # sources stay internal: the response model leaves them out
     except Exception as e:
         raise HTTPException(500, str(e))
+
+
+EXPLAIN_DB = ROOT / "data/warehouse/stocksense.duckdb"
+
+
+def _require_explain_db() -> None:
+    if not EXPLAIN_DB.exists():
+        raise HTTPException(503, {"message": "The explain warehouse is not built yet. Export the gold parquet "
+                                            "tables and run load_gold_to_duckdb() to create it.",
+                                 "expected": str(EXPLAIN_DB)})
+
+
+@app.get("/api/explain/forecast")
+def api_explain_forecast(
+    store_nbr: int,
+    item_nbr: int,
+    target_date: str,
+    question: str = "Why is the predicted quantity for this day what it is?",
+):
+    _require_explain_db()
+    return explain_forecast(store_nbr, item_nbr, target_date, question)
+
+
+@app.get("/api/explain/promo")
+def api_explain_promo(
+    store_nbr: int,
+    item_nbr: int,
+    question: str = "Why did the model recommend this discount decision?",
+):
+    _require_explain_db()
+    return explain_promo_decision(store_nbr, item_nbr, question)
 
 
 @app.get("/api/explain/forecast")

@@ -1,4 +1,4 @@
-"""ProcureIQ visual identity — shared by the Dash app and the PDF report."""
+"""StockSense visual identity — shared by the Dash app and the PDF report."""
 
 BG = "#07101F"
 PANEL = "#0F1730"
@@ -41,7 +41,7 @@ AXIS = dict(
 
 
 def style(fig, title: str | None = None, height: int | None = None, legend: bool = True):
-    """Apply the ProcureIQ chassis to any figure."""
+    """Apply the StockSense chassis to any figure."""
     fig.update_layout(**LAYOUT)
     if title:
         fig.update_layout(title=dict(text=title))

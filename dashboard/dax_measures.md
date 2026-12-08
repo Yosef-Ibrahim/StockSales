@@ -1,4 +1,4 @@
-# DAX Measures — ProcureIQ Analytics
+# DAX Measures — StockSense Analytics
 
 كل المقاسات مكتوبة على الموديل في `dashboard/model/star_schema.bim`
 (`Sales`, `Items`, `Stores`, `Transactions`, `Oil`, `Holidays`, `DimDate`).

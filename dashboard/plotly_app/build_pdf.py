@@ -1,4 +1,4 @@
-"""Render the four ProcureIQ dashboard pages into one PDF.
+"""Render the four StockSense dashboard pages into one PDF.
 
 Requires the Dash app to be running (python dashboard/plotly_app/app.py) and
 Chrome or Edge installed.  Each page is printed on its own and the four PDFs
@@ -17,7 +17,7 @@ from pathlib import Path
 import pypdf
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "ProcureIQ_Dashboard_Plotly.pdf"
+OUT = ROOT / "StockSense_Dashboard_Plotly.pdf"
 PAGES = 4
 URL = "http://127.0.0.1:8050/?export&page={page}"
 

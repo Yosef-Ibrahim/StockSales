@@ -1,4 +1,4 @@
-"""The four ProcureIQ pages, rendered from the shared data layer.
+"""The four StockSense pages, rendered from the shared data layer.
 
 Everything here is plain Dash HTML: the running app and the static PDF export
 call the same four functions, so what you see on screen is what gets printed.

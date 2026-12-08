@@ -1,1 +1,1 @@
-"""ProcureIQ — Plotly/Dash dashboard package."""
+"""StockSense — Plotly/Dash dashboard package."""
